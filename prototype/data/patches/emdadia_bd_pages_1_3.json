@@ -1,0 +1,111 @@
+{
+  "edition": "emdadia-bd-15-line-prototype",
+  "base_mushaf": "QUL Indopak 15 lines (Qudratullah, mushaf=6)",
+  "notes": [
+    "Page 1: Same page boundary (1:1..1:7) as Qudratullah. Basmalah is displayed centered and unnumbered above the 7 ruled lines (Hanafi/Bangladeshi convention); Al-Fatihah verses display numbers 1..5, pause on 6, 7 with Ruku ع.",
+    "Page 2: Qudratullah ends Page 2 after 2:5, whereas the Bangladeshi Emdadia scan ends Page 2 after 2:4 (7 ruled lines + Basmalah).",
+    "Page 3: Qudratullah starts Page 3 at 2:6 and ends at 2:16, whereas the Bangladeshi Emdadia scan starts at 2:5 and ends at 2:15 (15 ruled lines)."
+  ],
+  "pages": {
+    "1": {
+      "layout_kind": "opening",
+      "total_lines": 7,
+      "side": "right",
+      "juz_number": 1,
+      "surah_number": 1,
+      "surah_block": {
+        "ayahs_label": "اٰیَاتُہَا ٧",
+        "title_line": "(١) سُوْرَۃُ الْفَاتِحَۃِ مَکِّیَّۃٌ (٥)",
+        "rukus_label": "رُکُوْعُہَا ١"
+      },
+      "basmalah_range": ["1:1:1", "1:1:4"],
+      "header": null,
+      "footer": null,
+      "margin_annotations": [
+        { "type": "manzil", "line_anchor": 3.5, "text": "المنزل ١" },
+        { "type": "ruku", "line_anchor": 6.8, "ruku_tiers": ["١", "٧", "١"], "label": "ع" }
+      ],
+      "ayah_display_overrides": {
+        "1:2": "١",
+        "1:3": "٢",
+        "1:4": "٣",
+        "1:5": "٤",
+        "1:6": "٥",
+        "1:7": "٧"
+      },
+      "lines": [
+        { "line_number": 1, "is_centered": false, "range": ["1:2:1", "1:2:5"] },
+        { "line_number": 2, "is_centered": false, "range": ["1:3:1", "1:4:2"] },
+        { "line_number": 3, "is_centered": false, "range": ["1:4:3", "1:5:3"] },
+        { "line_number": 4, "is_centered": false, "range": ["1:5:4", "1:6:2"] },
+        { "line_number": 5, "is_centered": false, "range": ["1:6:3", "1:7:2"] },
+        { "line_number": 6, "is_centered": false, "range": ["1:7:3", "1:7:6"] },
+        { "line_number": 7, "is_centered": false, "range": ["1:7:7", "1:7:10"] }
+      ]
+    },
+    "2": {
+      "layout_kind": "opening",
+      "total_lines": 7,
+      "side": "left",
+      "juz_number": 1,
+      "surah_number": 2,
+      "surah_block": {
+        "ayahs_label": "اٰیَاتُہَا ٢٨٦",
+        "title_line": "(٢) سُوْرَۃُ الْبَقَرَۃِ مَدَنِیَّۃٌ (٨٧)",
+        "rukus_label": "رُکُوْعَاتُہَا ٤٠"
+      },
+      "basmalah_range": ["1:1:1", "1:1:4"],
+      "header": null,
+      "footer": null,
+      "margin_annotations": [
+        { "type": "juz", "line_anchor": 3.5, "text": "الجزء ١" }
+      ],
+      "ayah_display_overrides": {},
+      "lines": [
+        { "line_number": 1, "is_centered": false, "range": ["2:1:1", "2:2:5"] },
+        { "line_number": 2, "is_centered": false, "range": ["2:2:6", "2:3:1"] },
+        { "line_number": 3, "is_centered": false, "range": ["2:3:2", "2:3:5"] },
+        { "line_number": 4, "is_centered": false, "range": ["2:3:6", "2:3:9"] },
+        { "line_number": 5, "is_centered": false, "range": ["2:4:1", "2:4:4"] },
+        { "line_number": 6, "is_centered": false, "range": ["2:4:5", "2:4:9"] },
+        { "line_number": 7, "is_centered": false, "range": ["2:4:10", "2:4:13"] }
+      ]
+    },
+    "3": {
+      "layout_kind": "body",
+      "total_lines": 15,
+      "side": "right",
+      "juz_number": 1,
+      "surah_number": 2,
+      "surah_block": null,
+      "basmalah_range": null,
+      "header": {
+        "right": "الٓمّٓ ١",
+        "center": "٣",
+        "left": "البقرة ٢"
+      },
+      "footer": "منزل ١",
+      "margin_annotations": [
+        { "type": "ruku_waqf", "line_anchor": 4.2, "ruku_tiers": ["١", "٧", "١"], "label": "ع", "note": "وقف لازم" }
+      ],
+      "ayah_display_overrides": {},
+      "lines": [
+        { "line_number": 1, "is_centered": false, "range": ["2:5:1", "2:5:9"] },
+        { "line_number": 2, "is_centered": false, "range": ["2:6:1", "2:6:9"] },
+        { "line_number": 3, "is_centered": false, "range": ["2:6:10", "2:7:7"] },
+        { "line_number": 4, "is_centered": false, "range": ["2:7:8", "2:8:2"] },
+        { "line_number": 5, "is_centered": false, "range": ["2:8:3", "2:8:12"] },
+        { "line_number": 6, "is_centered": false, "range": ["2:9:1", "2:9:8"] },
+        { "line_number": 7, "is_centered": false, "range": ["2:9:9", "2:10:6"] },
+        { "line_number": 8, "is_centered": false, "range": ["2:10:7", "2:11:2"] },
+        { "line_number": 9, "is_centered": false, "range": ["2:11:3", "2:11:12"] },
+        { "line_number": 10, "is_centered": false, "range": ["2:12:1", "2:13:1"] },
+        { "line_number": 11, "is_centered": false, "range": ["2:13:2", "2:13:11"] },
+        { "line_number": 12, "is_centered": false, "range": ["2:13:12", "2:13:20"] },
+        { "line_number": 13, "is_centered": false, "range": ["2:14:1", "2:14:9"] },
+        { "line_number": 14, "is_centered": false, "range": ["2:14:10", "2:14:17"] },
+        { "line_number": 15, "is_centered": false, "range": ["2:15:1", "2:15:8"] }
+      ]
+    }
+  }
+}

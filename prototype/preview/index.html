@@ -1,0 +1,1303 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Unicode Hafezi Mushaf — Vector Prototype Preview (Pages 1–3)</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2314532d'/%3E%3Ccircle cx='16' cy='16' r='8' fill='none' stroke='%23ffffff' stroke-width='2'/%3E%3C/svg%3E">
+  <style>
+    /* Local fonts fetched into prototype/fonts/ */
+    @font-face {
+      font-family: "AlQuran IndoPak by QuranWBW";
+      src: url("../fonts/indopak-nastaleeq-waqf-lazim.woff2") format("woff2"),
+           url("../fonts/indopak-nastaleeq-waqf-lazim.ttf") format("truetype");
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "noorehuda";
+      src: url("../fonts/noorehuda.ttf") format("truetype");
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "_PDMS_Saleem_QuranFont";
+      src: url("../fonts/pdms-saleem.ttf") format("truetype");
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Al Qalam Quran Majeed";
+      src: url("../fonts/al-qalam-quran-majeed.ttf") format("truetype");
+      font-display: swap;
+    }
+
+    :root {
+      color-scheme: light dark;
+
+      --ui-bg-light: #f3f4f6;
+      --ui-bg-dark: #101215;
+      --ui-surface-light: #ffffff;
+      --ui-surface-dark: #181b20;
+      --ui-border-light: #d7dbe2;
+      --ui-border-dark: #2c313a;
+      --ui-text-light: #16181d;
+      --ui-text-dark: #e9ecf1;
+      --ui-muted-light: #525866;
+      --ui-muted-dark: #9ca4b3;
+      --brand-light: #14532d;
+      --brand-dark: #4ade80;
+      --brand-ink-light: #ffffff;
+      --brand-ink-dark: #06210f;
+      --stage-light: #e5e7eb;
+      --stage-dark: #0a0c0e;
+
+      --ui-bg: var(--ui-bg-light);
+      --ui-surface: var(--ui-surface-light);
+      --ui-border: var(--ui-border-light);
+      --ui-text: var(--ui-text-light);
+      --ui-muted: var(--ui-muted-light);
+      --brand: var(--brand-light);
+      --brand-ink: var(--brand-ink-light);
+      --stage-bg: var(--stage-light);
+
+      @media (prefers-color-scheme: dark) {
+        --ui-bg: var(--ui-bg-dark);
+        --ui-surface: var(--ui-surface-dark);
+        --ui-border: var(--ui-border-dark);
+        --ui-text: var(--ui-text-dark);
+        --ui-muted: var(--ui-muted-dark);
+        --brand: var(--brand-dark);
+        --brand-ink: var(--brand-ink-dark);
+        --stage-bg: var(--stage-dark);
+      }
+
+      @supports (color: light-dark(white, black)) {
+        --ui-bg: light-dark(var(--ui-bg-light), var(--ui-bg-dark));
+        --ui-surface: light-dark(var(--ui-surface-light), var(--ui-surface-dark));
+        --ui-border: light-dark(var(--ui-border-light), var(--ui-border-dark));
+        --ui-text: light-dark(var(--ui-text-light), var(--ui-text-dark));
+        --ui-muted: light-dark(var(--ui-muted-light), var(--ui-muted-dark));
+        --brand: light-dark(var(--brand-light), var(--brand-dark));
+        --brand-ink: light-dark(var(--brand-ink-light), var(--brand-ink-dark));
+        --stage-bg: light-dark(var(--stage-light), var(--stage-dark));
+      }
+
+      accent-color: var(--brand);
+      scrollbar-color: var(--ui-muted) var(--ui-bg);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--ui-bg);
+      color: var(--ui-text);
+      line-height: 1.45;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    :where(a:any-link, button, select, input):focus-visible {
+      outline: 2.5px solid var(--brand);
+      outline-offset: 2px;
+    }
+
+    .skip-link:where(:not(:focus-within, :active)) {
+      position: absolute !important;
+      clip-path: inset(50%) !important;
+      overflow: hidden !important;
+      width: 1px !important;
+      height: 1px !important;
+      margin: -1px !important;
+      padding: 0 !important;
+      border: 0 !important;
+      white-space: nowrap !important;
+    }
+    .skip-link:focus {
+      position: fixed;
+      top: 0.75rem;
+      left: 0.75rem;
+      z-index: 100;
+      background: var(--brand);
+      color: var(--brand-ink);
+      padding: 0.5rem 0.9rem;
+      border-radius: 0.4rem;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    header.app-header {
+      background: var(--ui-surface);
+      border-bottom: 1px solid var(--ui-border);
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .brand-block h1 {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .brand-block p {
+      margin: 0.1rem 0 0;
+      font-size: 0.8rem;
+      color: var(--ui-muted);
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .pill-group {
+      display: inline-flex;
+      border: 1px solid var(--ui-border);
+      border-radius: 0.5rem;
+      overflow: hidden;
+      background: var(--ui-bg);
+    }
+    .pill-group button {
+      border: 0;
+      background: transparent;
+      color: var(--ui-text);
+      font-size: 0.8rem;
+      font-weight: 500;
+      padding: 0.42rem 0.78rem;
+      cursor: pointer;
+      min-block-size: 32px;
+    }
+    .pill-group button[aria-pressed="true"] {
+      background: var(--brand);
+      color: var(--brand-ink);
+      font-weight: 600;
+    }
+    .pill-group button + button {
+      border-left: 1px solid var(--ui-border);
+    }
+
+    .workspace {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 290px minmax(0, 1fr);
+      min-height: 0;
+    }
+
+    @media (max-width: 920px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+      aside.controls {
+        border-right: 0;
+        border-bottom: 1px solid var(--ui-border);
+      }
+    }
+
+    aside.controls {
+      background: var(--ui-surface);
+      border-right: 1px solid var(--ui-border);
+      padding: 1rem 1.1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      overflow-y: auto;
+    }
+
+    .control-section {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+    .control-section + .control-section {
+      border-top: 1px solid var(--ui-border);
+      padding-top: 0.85rem;
+    }
+    .section-title {
+      margin: 0;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ui-muted);
+      font-weight: 700;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.22rem;
+    }
+    .field label {
+      font-size: 0.82rem;
+      font-weight: 500;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .field label .val {
+      color: var(--ui-muted);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.76rem;
+    }
+    select, input[type="range"] {
+      width: 100%;
+    }
+    select {
+      font: inherit;
+      font-size: 0.83rem;
+      padding: 0.42rem 0.55rem;
+      border-radius: 0.4rem;
+      border: 1px solid var(--ui-border);
+      background: var(--ui-bg);
+      color: var(--ui-text);
+      min-block-size: 36px;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-size: 0.82rem;
+      cursor: pointer;
+      min-block-size: 28px;
+    }
+    .toggle-row input[type="checkbox"] {
+      cursor: pointer;
+      margin: 0;
+      min-width: 18px;
+      min-height: 18px;
+    }
+
+    .downloads {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+    .downloads a {
+      font-size: 0.78rem;
+      color: var(--brand);
+      text-decoration: none;
+      padding: 0.25rem 0;
+    }
+    .downloads a:hover {
+      text-decoration: underline;
+    }
+
+    /* Main Preview Stage */
+    main.stage {
+      background: var(--stage-bg);
+      padding: 1.5rem 1.25rem 5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+      overflow: auto;
+      container-type: inline-size;
+    }
+
+    .spread {
+      display: flex;
+      flex-direction: row-reverse; /* RTL spread: Page 1 on RIGHT, Page 2 on LEFT */
+      align-items: flex-start;
+      justify-content: center;
+      gap: 0.85rem;
+      flex-wrap: nowrap;
+      max-width: 100%;
+    }
+    @container (max-width: 720px) {
+      .spread.two-up {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+
+    /* Individual Mushaf Page Sheet */
+    .mushaf-sheet {
+      position: relative;
+      background: var(--paper-bg, #ffffff);
+      color: var(--paper-ink, #111111);
+      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.16), 0 1px 4px rgba(0, 0, 0, 0.12);
+      border-radius: 2px;
+      overflow: hidden;
+      flex-shrink: 0;
+      user-select: text;
+      transition: background-color 160ms ease, color 160ms ease;
+    }
+    .mushaf-sheet[data-theme="eink"] {
+      --paper-bg: #FFFFFF;
+      --paper-ink: #111111;
+      --paper-rule: #222222;
+      --paper-muted: #333333;
+      --word-hl: rgba(20, 83, 45, 0.14);
+      --word-hl-border: rgba(20, 83, 45, 0.55);
+    }
+    .mushaf-sheet[data-theme="sepia"] {
+      --paper-bg: #F6EFE1;
+      --paper-ink: #241911;
+      --paper-rule: #6B5744;
+      --paper-muted: #5A4634;
+      --word-hl: rgba(120, 74, 24, 0.16);
+      --word-hl-border: rgba(120, 74, 24, 0.55);
+    }
+    .mushaf-sheet[data-theme="dark"] {
+      --paper-bg: #0B0D10;
+      --paper-ink: #EAE6DF;
+      --paper-rule: #4A4F57;
+      --paper-muted: #C4BEB3;
+      --word-hl: rgba(74, 222, 128, 0.18);
+      --word-hl-border: rgba(74, 222, 128, 0.65);
+    }
+
+    .frame-layer {
+      position: absolute;
+      pointer-events: none;
+    }
+    .frame-layer.minimal {
+      border: 1.5px solid var(--paper-ink);
+    }
+    .frame-layer.minimal::after {
+      content: "";
+      position: absolute;
+      inset: 3px;
+      border: 0.7px solid var(--paper-ink);
+    }
+    .frame-tile {
+      position: absolute;
+      display: block;
+      pointer-events: none;
+    }
+
+    .running-header, .running-footer {
+      position: absolute;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      direction: rtl;
+      color: var(--paper-ink);
+      pointer-events: none;
+      line-height: 1;
+    }
+    .running-footer {
+      justify-content: center;
+    }
+
+    .surah-meta-block {
+      position: absolute;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      direction: rtl;
+      text-align: center;
+      color: var(--paper-ink);
+      gap: 0.3em;
+    }
+
+    .basmalah-block {
+      position: absolute;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      direction: rtl;
+      color: var(--paper-ink);
+    }
+
+    .h-rule {
+      position: absolute;
+      height: 0;
+      border-top: 0.85px solid var(--paper-rule);
+      pointer-events: none;
+    }
+
+    .mushaf-line {
+      position: absolute;
+      display: flex;
+      flex-direction: row;
+      direction: rtl;
+      align-items: center;
+      justify-content: space-between;
+      white-space: nowrap;
+      color: var(--paper-ink);
+      line-height: 1;
+    }
+    .mushaf-line.centered {
+      justify-content: center;
+      gap: 0.28em;
+    }
+
+    .word-cluster {
+      display: inline-flex;
+      flex-direction: row;
+      direction: rtl;
+      align-items: center;
+      gap: 0.14em;
+      flex-shrink: 0;
+    }
+
+    .mushaf-word {
+      cursor: pointer;
+      border-radius: 3px;
+      padding: 0 0.04em;
+      border: 1px solid transparent;
+      transition: background-color 110ms ease, border-color 110ms ease;
+    }
+    .mushaf-word:hover {
+      background: var(--word-hl);
+    }
+    .mushaf-word.selected {
+      background: var(--word-hl);
+      border-color: var(--word-hl-border);
+    }
+
+    .ayah-medallion {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 0.94em;
+      height: 0.94em;
+      flex-shrink: 0;
+      color: var(--paper-ink);
+      user-select: none;
+    }
+    .ayah-medallion svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+    .ayah-medallion .ayah-digit {
+      position: relative;
+      z-index: 1;
+      line-height: 1;
+      font-weight: 400;
+    }
+    .ayah-medallion .ruku-cap {
+      position: absolute;
+      top: -0.52em;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.48em;
+      line-height: 1;
+    }
+
+    .margin-ann {
+      position: absolute;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--paper-muted);
+      pointer-events: none;
+      direction: rtl;
+      white-space: nowrap;
+    }
+    .margin-ann.rotated {
+      transform: translate(-50%, -50%) rotate(-90deg);
+    }
+    .margin-ann.ruku-vertical {
+      transform: translate(-50%, -50%);
+      flex-direction: column;
+      line-height: 1.05;
+      gap: 0.1em;
+    }
+    .ruku-bar {
+      width: 0.9em;
+      border-top: 0.7px solid var(--paper-ink);
+      margin: 0.06em 0;
+    }
+
+    /* Word Inspector Docked Bar (never covers Mushaf lines) */
+    .inspector {
+      position: sticky;
+      bottom: 0.75rem;
+      margin-top: 0.25rem;
+      background: var(--ui-surface);
+      border: 1px solid var(--ui-border);
+      border-radius: 0.75rem;
+      padding: 0.55rem 0.9rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.16);
+      z-index: 40;
+      max-width: min(780px, 100%);
+      font-size: 0.82rem;
+    }
+    .inspector[hidden] {
+      display: none !important;
+    }
+    .inspector .arabic-sample {
+      font-size: 1.35rem;
+      direction: rtl;
+      padding: 0 0.2rem;
+      line-height: 1.2;
+    }
+    .inspector .meta-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.76rem;
+      background: var(--ui-bg);
+      border: 1px solid var(--ui-border);
+      padding: 0.18rem 0.48rem;
+      border-radius: 0.35rem;
+    }
+    .inspector button {
+      border: 1px solid var(--ui-border);
+      background: var(--brand);
+      color: var(--brand-ink);
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 0.32rem 0.65rem;
+      border-radius: 0.4rem;
+      cursor: pointer;
+    }
+    .inspector button.secondary {
+      background: var(--ui-bg);
+      color: var(--ui-text);
+    }
+
+    .edition-note {
+      max-width: 780px;
+      width: 100%;
+      font-size: 0.78rem;
+      color: var(--ui-muted);
+      background: var(--ui-surface);
+      border: 1px solid var(--ui-border);
+      border-radius: 0.5rem;
+      padding: 0.65rem 0.85rem;
+    }
+
+    @media (forced-colors: active) {
+      .mushaf-word.selected {
+        outline: 2px solid Highlight;
+      }
+      .frame-layer.minimal {
+        border-color: CanvasText;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#preview-stage" class="skip-link">Skip to Mushaf preview</a>
+
+  <header class="app-header">
+    <div class="brand-block">
+      <h1>Unicode Hafezi Mushaf — Vector Prototype</h1>
+      <p>Pages 1–3 · 9-slice SVG borders · Selectable Indo-Pak Unicode text · Bangladeshi Emdadia 15-line patch</p>
+    </div>
+    <div class="header-actions">
+      <div class="pill-group" role="group" aria-label="View mode">
+        <button type="button" data-view="p1" aria-pressed="false">Page 1</button>
+        <button type="button" data-view="p2" aria-pressed="false">Page 2</button>
+        <button type="button" data-view="p3" aria-pressed="true">Page 3</button>
+        <button type="button" data-view="spread12" aria-pressed="false">Spread 1–2 (RTL)</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="workspace">
+    <aside class="controls" aria-label="Mushaf configuration controls">
+      <section class="control-section">
+        <h2 class="section-title">Device &amp; Dimensions</h2>
+        <div class="field">
+          <label for="preset-select">Screen preset</label>
+          <select id="preset-select">
+            <option value="a5" selected>Classic Print (A5 · 148 × 210 mm)</option>
+            <option value="kindle">Kindle Paperwhite 6.8" (107 × 142 mm)</option>
+            <option value="ipad">iPad 11" (166 × 238 mm)</option>
+            <option value="phone">Smartphone 9:19.5 (68 × 148 mm)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="width-range">Width <span class="val" id="width-val">148 mm</span></label>
+          <input id="width-range" type="range" min="60" max="210" step="1" value="148">
+        </div>
+        <div class="field">
+          <label for="height-range">Height <span class="val" id="height-val">210 mm</span></label>
+          <input id="height-range" type="range" min="110" max="297" step="1" value="210">
+        </div>
+        <div class="field">
+          <label for="zoom-range">Preview zoom <span class="val" id="zoom-val">100%</span></label>
+          <input id="zoom-range" type="range" min="60" max="150" step="5" value="100">
+        </div>
+      </section>
+
+      <section class="control-section">
+        <h2 class="section-title">Style &amp; Typography</h2>
+        <div class="field">
+          <label for="frame-select">Border frame</label>
+          <select id="frame-select">
+            <option value="classic" selected>Classic Hafezi (Arabesque + Scrolled)</option>
+            <option value="modern">Modern Islamic (Geometric Ribbon)</option>
+            <option value="minimal">Minimal Double Hairline</option>
+            <option value="borderless">Borderless (Max Text Size)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="font-select">Unicode font</label>
+          <select id="font-select">
+            <option value="indopak-nastaleeq" selected>IndoPak Nastaleeq (QUL Default)</option>
+            <option value="noorehuda">Noorehuda (Bold Naskh)</option>
+            <option value="pdms-saleem">PDMS Saleem QuranFont</option>
+            <option value="al-qalam-majeed">Al Qalam Quran Majeed</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="theme-select">Page theme</label>
+          <select id="theme-select">
+            <option value="eink" selected>E-Ink Pure White</option>
+            <option value="sepia">Warm Sepia</option>
+            <option value="dark">AMOLED Dark</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="diacritics-select">Diacritics &amp; study mode</label>
+          <select id="diacritics-select">
+            <option value="full" selected>Full Mushaf (All Harakat &amp; Waqf)</option>
+            <option value="no-waqf">Hide Waqf Pause Marks</option>
+            <option value="hifz-blank">Hifz Blank (Consonantal Rasm)</option>
+          </select>
+        </div>
+      </section>
+
+      <section class="control-section">
+        <h2 class="section-title">Authentic Print Layers</h2>
+        <label class="toggle-row" for="toggle-rules">
+          <span>Horizontal line rules</span>
+          <input id="toggle-rules" type="checkbox" switch checked>
+        </label>
+        <label class="toggle-row" for="toggle-headers">
+          <span>Running header &amp; footer</span>
+          <input id="toggle-headers" type="checkbox" switch checked>
+        </label>
+        <label class="toggle-row" for="toggle-margins">
+          <span>Side-margin markers (ع / وقف لازم)</span>
+          <input id="toggle-margins" type="checkbox" switch checked>
+        </label>
+        <label class="toggle-row" for="toggle-mirror">
+          <span>Mirrored odd/even margins</span>
+          <input id="toggle-mirror" type="checkbox" switch checked>
+        </label>
+      </section>
+
+      <section class="control-section">
+        <h2 class="section-title">Pre-compiled Vector PDFs</h2>
+        <div class="downloads">
+          <a href="../output/hafezi-classic-print.pdf" target="_blank">Classic Print A5 (IndoPak Nastaleeq) ↗</a>
+          <a href="../output/hafezi-classic-noorehuda.pdf" target="_blank">Classic Print A5 (Noorehuda Bold) ↗</a>
+          <a href="../output/hafezi-classic-pdms-saleem.pdf" target="_blank">Classic Print A5 (PDMS Saleem) ↗</a>
+          <a href="../output/hafezi-kindle-6.8.pdf" target="_blank">Kindle Paperwhite 6.8" ↗</a>
+          <a href="../output/hafezi-phone-sepia.pdf" target="_blank">Smartphone 9:19.5 (Sepia Modern) ↗</a>
+        </div>
+      </section>
+    </aside>
+
+    <main id="preview-stage" class="stage" tabindex="-1">
+      <div id="spread-host" class="spread"></div>
+      <div id="word-inspector" class="inspector" hidden role="status" aria-live="polite">
+        <span id="insp-word" class="arabic-sample" lang="ar"></span>
+        <span id="insp-loc" class="meta-pill"></span>
+        <span id="insp-pos" class="meta-pill"></span>
+        <button type="button" id="copy-word-btn">Copy Word</button>
+        <button type="button" id="copy-ayah-btn" class="secondary">Copy Ayah</button>
+        <button type="button" id="close-insp-btn" class="secondary" aria-label="Close word inspector">✕</button>
+      </div>
+      <div class="edition-note">
+        <strong>Dataset note:</strong> Click any Arabic word above to inspect its canonical <code>surah:ayah:word</code> index (the exact hook apps like GreenTech's GTAF use for word-by-word translations &amp; audio sync). Line breaks reflect the attached Bangladeshi Emdadia 15-line scan patched cleanly atop verbatim Quran Foundation / QUL <code>mushaf=6</code> tokens.
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const PRESETS = {
+      a5:     { w: 148, h: 210, mt: 11, mb: 9, mi: 8, mo: 14 },
+      kindle: { w: 107, h: 142, mt: 5.5, mb: 4.5, mi: 3.5, mo: 8.5 },
+      ipad:   { w: 166, h: 238, mt: 12, mb: 10, mi: 9, mo: 15 },
+      phone:  { w: 68,  h: 148, mt: 6, mb: 6, mi: 3.5, mo: 6.5 },
+    };
+
+    const THEMES = {
+      eink:  { bg: "#FFFFFF", ink: "#111111", rule: "#222222", muted: "#333333" },
+      sepia: { bg: "#F6EFE1", ink: "#241911", rule: "#6B5744", muted: "#5A4634" },
+      dark:  { bg: "#0B0D10", ink: "#EAE6DF", rule: "#4A4F57", muted: "#C4BEB3" },
+    };
+
+    const PACK_META = {
+      "classic-opening": { ruleInset: 0.97, textInset: 1.07, tileDivisor: 7.4 },
+      "classic-body":    { ruleInset: 0.72, textInset: 0.94, tileDivisor: 14.2 },
+      "modern-islamic":  { ruleInset: 0.79, textInset: 0.96, tileDivisor: 15.0 },
+    };
+
+    const WAQF_RE = /[\u06D6-\u06DC\u06DF-\u06E4\u06E7-\u06E8\u06EA-\u06ED\uE000-\uF8FF]/g;
+    const HARAKAT_RE = /[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06DC\u06DF-\u06E4\u06E7-\u06E8\u06EA-\u06ED\uE000-\uF8FF]/g;
+
+    const easternToUrdu = (s) => s.replace(/[\u0660-\u0669]/g, (ch) => String.fromCharCode(ch.charCodeAt(0) + 0x90));
+    const urduToEastern = (s) => s.replace(/[\u06F0-\u06F9]/g, (ch) => String.fromCharCode(ch.charCodeAt(0) - 0x90));
+
+    let dataset = null;
+    const svgCache = new Map();
+    const state = {
+      view: "p3",
+      preset: "a5",
+      w: 148,
+      h: 210,
+      zoom: 1.0,
+      frame: "classic",
+      fontId: "indopak-nastaleeq",
+      theme: "eink",
+      diacritics: "full",
+      showRules: true,
+      showHeaders: true,
+      showMargins: true,
+      mirrorMargins: true,
+      selectedLoc: null,
+      selectedText: "",
+      selectedAyahText: "",
+    };
+
+    function getFontMeta() {
+      return dataset.meta.fonts.find((f) => f.id === state.fontId) || dataset.meta.fonts[0];
+    }
+
+    function fmtDigits(str, family) {
+      return family === "noorehuda" ? urduToEastern(str) : easternToUrdu(str);
+    }
+
+    function filterArabic(str) {
+      if (state.diacritics === "no-waqf") return str.replace(WAQF_RE, "").trim();
+      if (state.diacritics === "hifz-blank") return str.replace(HARAKAT_RE, "").trim();
+      return str;
+    }
+
+    async function loadSvgPack(packKey) {
+      if (svgCache.has(packKey)) return svgCache.get(packKey);
+      const [corner, edgeH, edgeV] = await Promise.all([
+        fetch(`../svg/frames/${packKey}/corner.svg`).then((r) => r.text()),
+        fetch(`../svg/frames/${packKey}/edge-h.svg`).then((r) => r.text()),
+        fetch(`../svg/frames/${packKey}/edge-v.svg`).then((r) => r.text()),
+      ]);
+      const pack = { corner, edgeH, edgeV };
+      svgCache.set(packKey, pack);
+      return pack;
+    }
+
+    function svgDataUri(rawSvg, theme) {
+      const pal = THEMES[theme] || THEMES.eink;
+      const themed = rawSvg.replaceAll("#111111", pal.ink).replaceAll("#FFFFFF", pal.bg);
+      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(themed);
+    }
+
+    function computeMarginsMm() {
+      const p = PRESETS[state.preset] || PRESETS.a5;
+      const scale = Math.min(state.w / p.w, state.h / p.h);
+      const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+      return {
+        mt: clamp(p.mt * scale, 4, 14),
+        mb: clamp(p.mb * scale, 4, 12),
+        mi: clamp(p.mi * scale, 3, 10),
+        mo: clamp(p.mo * scale, 5.5, 16),
+      };
+    }
+
+    function ayahMedallionEl(numStr, szPx, family, endsRuku) {
+      const wrap = document.createElement("span");
+      wrap.className = "ayah-medallion";
+      const cleanNum = fmtDigits(numStr, family);
+      const isMulti = cleanNum.length >= 2;
+      const factor = family === "_PDMS_Saleem_QuranFont"
+        ? (isMulti ? 1.15 : 1.45)
+        : family === "noorehuda"
+          ? (isMulti ? 0.42 : 0.52)
+          : (isMulti ? 0.60 : 0.72);
+      wrap.style.fontSize = `${szPx}px`;
+      wrap.innerHTML = `
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <circle cx="24" cy="24" r="19" fill="var(--paper-bg)" stroke="var(--paper-ink)" stroke-width="2.5"/>
+          <circle cx="24" cy="24" r="15" fill="none" stroke="var(--paper-ink)" stroke-width="1.05"/>
+          <circle cx="24" cy="2.8" r="2.0" fill="var(--paper-ink)"/>
+          <circle cx="24" cy="45.2" r="2.0" fill="var(--paper-ink)"/>
+        </svg>
+      `;
+      const digit = document.createElement("span");
+      digit.className = "ayah-digit";
+      digit.style.fontFamily = `"${family}"`;
+      digit.style.fontSize = `${(szPx * factor).toFixed(2)}px`;
+      digit.textContent = cleanNum;
+      wrap.appendChild(digit);
+      if (endsRuku) {
+        const cap = document.createElement("span");
+        cap.className = "ruku-cap";
+        cap.style.fontFamily = `"${family}"`;
+        cap.textContent = "ع";
+        wrap.appendChild(cap);
+      }
+      return wrap;
+    }
+
+    function buildAyahTextMap(pg, textField) {
+      const map = new Map();
+      for (const ln of pg.lines) {
+        for (const w of ln.words) {
+          if (w.char_type !== "word") continue;
+          const key = `${w.surah}:${w.ayah}`;
+          const cur = map.get(key) || [];
+          cur.push(filterArabic(w[textField] || w.text_raw));
+          map.set(key, cur);
+        }
+      }
+      return map;
+    }
+
+    async function renderPageSheet(pg, pxPerMm) {
+      const font = getFontMeta();
+      const family = font.family;
+      const textField = font.text_field || "text_raw";
+      const ayahMap = buildAyahTextMap(pg, textField);
+
+      const m = computeMarginsMm();
+      const isOdd = pg.page_number % 2 === 1;
+      const mLeftMm = state.mirrorMargins ? (isOdd ? m.mi : m.mo) : m.mo;
+      const mRightMm = state.mirrorMargins ? (isOdd ? m.mo : m.mi) : m.mi;
+
+      const sheetW = state.w * pxPerMm;
+      const sheetH = state.h * pxPerMm;
+      const sheet = document.createElement("article");
+      sheet.className = "mushaf-sheet";
+      sheet.dataset.theme = state.theme;
+      sheet.dataset.page = String(pg.page_number);
+      sheet.style.width = `${sheetW}px`;
+      sheet.style.height = `${sheetH}px`;
+      sheet.setAttribute("aria-label", `Mushaf page ${pg.page_number}`);
+
+      const isOpening = pg.layout_kind === "opening";
+      const hdrReserve = state.showHeaders && !isOpening ? Math.max(5.5 * pxPerMm, sheetH * 0.036) : 0;
+      const ftrReserve = state.showHeaders && !isOpening ? Math.max(5.0 * pxPerMm, sheetH * 0.032) : 0;
+
+      const frameX = mLeftMm * pxPerMm;
+      const frameY = m.mt * pxPerMm + hdrReserve;
+      const fw = sheetW - (mLeftMm + mRightMm) * pxPerMm;
+      const fh = sheetH - (m.mt + m.mb) * pxPerMm - hdrReserve - ftrReserve;
+
+      // 1. Border frame layer
+      let ruleInset = 0;
+      let textInsetX = 1.5 * pxPerMm;
+      let textInsetY = 1.2 * pxPerMm;
+
+      if (state.frame === "minimal") {
+        const div = document.createElement("div");
+        div.className = "frame-layer minimal";
+        div.style.left = `${frameX}px`;
+        div.style.top = `${frameY}px`;
+        div.style.width = `${fw}px`;
+        div.style.height = `${fh}px`;
+        sheet.appendChild(div);
+        ruleInset = 0.6 * pxPerMm;
+        textInsetX = 2.4 * pxPerMm;
+        textInsetY = 1.8 * pxPerMm;
+      } else if (state.frame === "classic" || state.frame === "modern") {
+        const packKey = state.frame === "modern" ? "modern-islamic" : (isOpening ? "classic-opening" : "classic-body");
+        const meta = PACK_META[packKey];
+        const pack = await loadSvgPack(packKey);
+        const approxTile = fw / meta.tileDivisor;
+        const nx = Math.max(2, Math.round((fw - 2 * approxTile) / approxTile));
+        const tileW = fw / (nx + 2);
+        const innerH = fh - 2 * tileW;
+        const ny = Math.max(2, Math.round(innerH / tileW));
+        const tileH = innerH / ny;
+
+        const layer = document.createElement("div");
+        layer.className = "frame-layer";
+        layer.style.left = `${frameX}px`;
+        layer.style.top = `${frameY}px`;
+        layer.style.width = `${fw}px`;
+        layer.style.height = `${fh}px`;
+
+        const cUri = svgDataUri(pack.corner, state.theme);
+        const hUri = svgDataUri(pack.edgeH, state.theme);
+        const vUri = svgDataUri(pack.edgeV, state.theme);
+
+        const addTile = (src, x, y, w, h, rotDeg = 0) => {
+          const img = document.createElement("img");
+          img.src = src;
+          img.alt = "";
+          img.className = "frame-tile";
+          img.style.left = `${x}px`;
+          img.style.top = `${y}px`;
+          img.style.width = `${w}px`;
+          img.style.height = `${h}px`;
+          if (rotDeg) img.style.transform = `rotate(${rotDeg}deg)`;
+          layer.appendChild(img);
+        };
+
+        addTile(cUri, 0, 0, tileW, tileW, 0);
+        addTile(cUri, fw - tileW, 0, tileW, tileW, 90);
+        addTile(cUri, fw - tileW, fh - tileW, tileW, tileW, 180);
+        addTile(cUri, 0, fh - tileW, tileW, tileW, 270);
+
+        for (let i = 0; i < nx; i++) {
+          const x = tileW + i * tileW;
+          addTile(hUri, x - 0.3, 0, tileW + 0.6, tileW, 0);
+          addTile(hUri, x - 0.3, fh - tileW, tileW + 0.6, tileW, 180);
+        }
+        for (let j = 0; j < ny; j++) {
+          const y = tileW + j * tileH;
+          addTile(vUri, 0, y - 0.3, tileW, tileH + 0.6, 0);
+          addTile(vUri, fw - tileW, y - 0.3, tileW, tileH + 0.6, 180);
+        }
+        sheet.appendChild(layer);
+        ruleInset = tileW * meta.ruleInset;
+        textInsetX = tileW * meta.textInset;
+        textInsetY = tileW * meta.textInset;
+      }
+
+      const ruleX = frameX + ruleInset;
+      const ruleW = fw - 2 * ruleInset;
+      const textX = frameX + textInsetX;
+      const textW = fw - 2 * textInsetX;
+      const textY = frameY + textInsetY;
+      const textH = fh - 2 * textInsetY;
+
+      const hdrFontFamily = family === "_PDMS_Saleem_QuranFont"
+        ? `"AlQuran IndoPak by QuranWBW", "${family}"`
+        : `"${family}", "_PDMS_Saleem_QuranFont"`;
+
+      // 2. Running header / footer
+      if (state.showHeaders && !isOpening && pg.header) {
+        const hdrSz = Math.max(9, Math.min(18, fw * 0.068));
+        const hdr = document.createElement("div");
+        hdr.className = "running-header";
+        hdr.style.left = `${frameX + 2 * pxPerMm}px`;
+        hdr.style.top = `${m.mt * pxPerMm - 0.5 * pxPerMm}px`;
+        hdr.style.width = `${fw - 4 * pxPerMm}px`;
+        hdr.style.height = `${hdrReserve}px`;
+        hdr.style.fontFamily = hdrFontFamily;
+        hdr.style.fontSize = `${hdrSz}px`;
+        hdr.innerHTML = `<span lang="ar">${fmtDigits(pg.header.right, family)}</span><span lang="ar" style="font-size:1.1em">${fmtDigits(pg.header.center, family)}</span><span lang="ar">${fmtDigits(pg.header.left, family)}</span>`;
+        sheet.appendChild(hdr);
+      }
+      if (state.showHeaders && !isOpening && pg.footer) {
+        const ftrSz = Math.max(8.5, Math.min(17, fw * 0.064));
+        const ftr = document.createElement("div");
+        ftr.className = "running-footer";
+        ftr.style.left = `${frameX}px`;
+        ftr.style.top = `${frameY + fh + 0.3 * pxPerMm}px`;
+        ftr.style.width = `${fw}px`;
+        ftr.style.height = `${ftrReserve}px`;
+        ftr.style.fontFamily = hdrFontFamily;
+        ftr.style.fontSize = `${ftrSz}px`;
+        ftr.textContent = fmtDigits(pg.footer, family);
+        sheet.appendChild(ftr);
+      }
+
+      // 3. Lines area geometry
+      let linesY0 = textY;
+      let slotH = textH / pg.total_lines;
+      let targetSz = Math.min(slotH * 0.62, textW / 13.5);
+
+      if (isOpening) {
+        const surahH = textH * 0.28;
+        const basmalahH = textH * 0.145;
+        const linesAreaH = textH - surahH - basmalahH;
+        slotH = linesAreaH / pg.total_lines;
+        targetSz = Math.min(slotH * 0.58, textW / 8.8);
+        linesY0 = textY + surahH + basmalahH;
+
+        const metaSz = targetSz * 0.78;
+        const sb = document.createElement("div");
+        sb.className = "surah-meta-block";
+        sb.style.left = `${textX}px`;
+        sb.style.top = `${textY + surahH * 0.20}px`;
+        sb.style.width = `${textW}px`;
+        sb.style.height = `${surahH * 0.70}px`;
+        sb.style.fontFamily = hdrFontFamily;
+        sb.setAttribute("lang", "ar");
+        const titleClean = fmtDigits(pg.surah_block.title_line, family).replaceAll("(", "﴾").replaceAll(")", "﴿");
+        sb.innerHTML = `
+          <div style="font-size:${metaSz * 0.92}px">${fmtDigits(pg.surah_block.ayahs_label, family)}</div>
+          <div style="font-size:${metaSz * 1.14}px">${titleClean}</div>
+          <div style="font-size:${metaSz * 0.92}px">${fmtDigits(pg.surah_block.rukus_label, family)}</div>
+        `;
+        sheet.appendChild(sb);
+
+        const bm = document.createElement("div");
+        bm.className = "basmalah-block";
+        bm.style.left = `${textX}px`;
+        bm.style.top = `${textY + surahH}px`;
+        bm.style.width = `${textW}px`;
+        bm.style.height = `${basmalahH}px`;
+        bm.style.fontFamily = `"${family}"`;
+        bm.style.fontSize = `${targetSz * 1.08}px`;
+        bm.setAttribute("lang", "ar");
+        bm.textContent = filterArabic(pg.basmalah[textField] || pg.basmalah.text_raw);
+        sheet.appendChild(bm);
+
+        if (state.showRules) {
+          const hr = document.createElement("div");
+          hr.className = "h-rule";
+          hr.style.left = `${ruleX}px`;
+          hr.style.top = `${linesY0}px`;
+          hr.style.width = `${ruleW}px`;
+          sheet.appendChild(hr);
+        }
+      }
+
+      const lineEls = [];
+      pg.lines.forEach((ln, li) => {
+        const ly = linesY0 + li * slotH;
+        const lineEl = document.createElement("div");
+        lineEl.className = "mushaf-line" + (ln.is_centered ? " centered" : "");
+        lineEl.style.left = `${textX}px`;
+        lineEl.style.top = `${ly}px`;
+        lineEl.style.width = `${textW}px`;
+        lineEl.style.height = `${slotH}px`;
+        lineEl.style.fontFamily = `"${family}"`;
+        lineEl.style.fontSize = `${targetSz}px`;
+        lineEl.setAttribute("lang", "ar");
+
+        const words = ln.words;
+        let i = 0;
+        while (i < words.length) {
+          const w = words[i];
+          if (w.char_type === "end") {
+            lineEl.appendChild(ayahMedallionEl(w.display_number || w.text_raw, targetSz, family, Boolean(w.ends_ruku)));
+            i++;
+          } else {
+            const cluster = document.createElement("span");
+            cluster.className = "word-cluster";
+            const wSpan = document.createElement("span");
+            wSpan.className = "mushaf-word" + (state.selectedLoc === w.location ? " selected" : "");
+            const txt = filterArabic(w[textField] || w.text_raw);
+            wSpan.textContent = txt;
+            wSpan.dataset.location = w.location;
+            wSpan.dataset.page = String(pg.page_number);
+            wSpan.dataset.line = String(ln.line_number);
+            wSpan.addEventListener("click", () => {
+              const ayahKey = `${w.surah}:${w.ayah}`;
+              state.selectedLoc = w.location;
+              state.selectedText = txt;
+              state.selectedAyahText = (ayahMap.get(ayahKey) || []).join(" ");
+              document.querySelectorAll(".mushaf-word.selected").forEach((el) => el.classList.remove("selected"));
+              wSpan.classList.add("selected");
+              updateInspector(pg.page_number, ln.line_number, w.location, txt);
+            });
+            cluster.appendChild(wSpan);
+
+            if (i + 1 < words.length && words[i + 1].char_type === "end") {
+              const ew = words[i + 1];
+              cluster.appendChild(ayahMedallionEl(ew.display_number || ew.text_raw, targetSz, family, Boolean(ew.ends_ruku)));
+              i += 2;
+            } else {
+              i++;
+            }
+            lineEl.appendChild(cluster);
+          }
+        }
+        sheet.appendChild(lineEl);
+        lineEls.push({ el: lineEl, targetSz, maxW: textW });
+
+        if (state.showRules && (isOpening || li < pg.total_lines - 1)) {
+          const hr = document.createElement("div");
+          hr.className = "h-rule";
+          hr.style.left = `${ruleX}px`;
+          hr.style.top = `${ly + slotH}px`;
+          hr.style.width = `${ruleW}px`;
+          sheet.appendChild(hr);
+        }
+      });
+
+      // 4. Outer side-margin annotations
+      if (state.showMargins) {
+        const annSz = Math.max(8, Math.min(13.5, fw * 0.056));
+        const outerCenterX = pg.side === "right"
+          ? frameX + fw + (sheetW - (frameX + fw)) / 2
+          : frameX / 2;
+
+        for (const ann of pg.margin_annotations || []) {
+          const ay = linesY0 + (ann.line_anchor - 1) * slotH;
+          const el = document.createElement("div");
+          el.setAttribute("lang", "ar");
+          el.style.fontFamily = hdrFontFamily;
+          el.style.left = `${outerCenterX}px`;
+          el.style.top = `${ay}px`;
+
+          if (ann.type === "manzil" || ann.type === "juz") {
+            el.className = "margin-ann rotated";
+            el.style.fontSize = `${annSz}px`;
+            el.textContent = fmtDigits(ann.text, family);
+          } else if (ann.type === "ruku") {
+            el.className = "margin-ann ruku-vertical";
+            el.style.fontSize = `${annSz * 0.92}px`;
+            el.innerHTML = `
+              <span style="font-size:0.78em">${fmtDigits(ann.ruku_tiers[0], family)}</span>
+              <span style="font-size:1.15em;color:var(--paper-ink)">ع</span>
+              <span style="font-size:0.78em">${fmtDigits(ann.ruku_tiers[1], family)}</span>
+              <span class="ruku-bar"></span>
+              <span style="font-size:0.78em">${fmtDigits(ann.ruku_tiers[2], family)}</span>
+            `;
+          } else if (ann.type === "ruku_waqf") {
+            el.className = "margin-ann rotated";
+            el.style.fontSize = `${annSz * 0.88}px`;
+            el.style.gap = "0.5em";
+            el.innerHTML = `<span>— ${ann.note}</span><span style="font-size:1.25em;color:var(--paper-ink)">ع</span>`;
+          }
+          sheet.appendChild(el);
+        }
+      }
+
+      // Attach metadata for post-layout zero-wrap auto-fit pass
+      sheet._lineEls = lineEls;
+      return sheet;
+    }
+
+    function autoFitSheetLines(sheet) {
+      for (const item of sheet._lineEls || []) {
+        let sz = item.targetSz;
+        const el = item.el;
+        el.style.fontSize = `${sz}px`;
+        const fitWidth = item.maxW;
+        // Shrink ONLY overflowing lines so zero lines wrap or clip horizontally
+        let guard = 0;
+        while (el.scrollWidth > fitWidth + 0.5 && sz > 6 && guard < 10) {
+          const ratio = fitWidth / el.scrollWidth;
+          sz = sz * ratio * 0.985;
+          el.style.fontSize = `${sz.toFixed(2)}px`;
+          el.querySelectorAll(".ayah-medallion").forEach((m) => {
+            m.style.fontSize = `${sz.toFixed(2)}px`;
+            const d = m.querySelector(".ayah-digit");
+            if (d) {
+              const fam = d.style.fontFamily.replaceAll('"', "");
+              const multi = d.textContent.length >= 2;
+              const f = fam === "_PDMS_Saleem_QuranFont" ? (multi ? 1.15 : 1.45) : fam === "noorehuda" ? (multi ? 0.42 : 0.52) : (multi ? 0.60 : 0.72);
+              d.style.fontSize = `${(sz * f).toFixed(2)}px`;
+            }
+          });
+          guard++;
+        }
+      }
+    }
+
+    function updateInspector(pageNum, lineNum, location, wordText) {
+      const bar = document.getElementById("word-inspector");
+      document.getElementById("insp-word").textContent = wordText;
+      document.getElementById("insp-loc").textContent = location;
+      document.getElementById("insp-pos").textContent = `Page ${pageNum} · Line ${lineNum}`;
+      bar.hidden = false;
+    }
+
+    let renderSeq = 0;
+
+    async function render() {
+      if (!dataset) return;
+      const seq = ++renderSeq;
+      const host = document.getElementById("spread-host");
+
+      // Scale preview sheet comfortably inside stage
+      const basePxPerMm = (state.view === "spread12" ? 2.65 : 3.45) * state.zoom;
+      const pageNums = state.view === "spread12" ? [1, 2] : [Number(state.view.slice(1))];
+      const sheets = [];
+      for (const pn of pageNums) {
+        const pg = dataset.pages.find((p) => p.page_number === pn);
+        if (!pg) continue;
+        const sh = await renderPageSheet(pg, basePxPerMm);
+        if (seq !== renderSeq) return; // Discard stale concurrent render
+        sheets.push(sh);
+      }
+
+      if (seq !== renderSeq) return;
+      host.classList.toggle("two-up", state.view === "spread12");
+      host.replaceChildren(...sheets);
+
+      if (document.fonts?.ready) {
+        await document.fonts.ready;
+      }
+      if (seq !== renderSeq) return;
+      requestAnimationFrame(() => {
+        if (seq !== renderSeq) return;
+        sheets.forEach(autoFitSheetLines);
+      });
+    }
+
+    function wireControls() {
+      document.querySelectorAll("[data-view]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.view = btn.dataset.view;
+          document.querySelectorAll("[data-view]").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+          render();
+        });
+      });
+
+      const presetSel = document.getElementById("preset-select");
+      const wRange = document.getElementById("width-range");
+      const hRange = document.getElementById("height-range");
+      const wVal = document.getElementById("width-val");
+      const hVal = document.getElementById("height-val");
+
+      presetSel.addEventListener("change", () => {
+        state.preset = presetSel.value;
+        const p = PRESETS[state.preset];
+        state.w = p.w;
+        state.h = p.h;
+        wRange.value = String(p.w);
+        hRange.value = String(p.h);
+        wVal.textContent = `${p.w} mm`;
+        hVal.textContent = `${p.h} mm`;
+        render();
+      });
+
+      wRange.addEventListener("input", () => {
+        state.w = Number(wRange.value);
+        wVal.textContent = `${state.w} mm`;
+        render();
+      });
+      hRange.addEventListener("input", () => {
+        state.h = Number(hRange.value);
+        hVal.textContent = `${state.h} mm`;
+        render();
+      });
+      document.getElementById("zoom-range").addEventListener("input", (e) => {
+        state.zoom = Number(e.target.value) / 100;
+        document.getElementById("zoom-val").textContent = `${e.target.value}%`;
+        render();
+      });
+
+      document.getElementById("frame-select").addEventListener("change", (e) => { state.frame = e.target.value; render(); });
+      document.getElementById("font-select").addEventListener("change", (e) => { state.fontId = e.target.value; render(); });
+      document.getElementById("theme-select").addEventListener("change", (e) => { state.theme = e.target.value; render(); });
+      document.getElementById("diacritics-select").addEventListener("change", (e) => { state.diacritics = e.target.value; render(); });
+
+      document.getElementById("toggle-rules").addEventListener("change", (e) => { state.showRules = e.target.checked; render(); });
+      document.getElementById("toggle-headers").addEventListener("change", (e) => { state.showHeaders = e.target.checked; render(); });
+      document.getElementById("toggle-margins").addEventListener("change", (e) => { state.showMargins = e.target.checked; render(); });
+      document.getElementById("toggle-mirror").addEventListener("change", (e) => { state.mirrorMargins = e.target.checked; render(); });
+
+      document.getElementById("copy-word-btn").addEventListener("click", async () => {
+        await navigator.clipboard?.writeText(state.selectedText);
+      });
+      document.getElementById("copy-ayah-btn").addEventListener("click", async () => {
+        await navigator.clipboard?.writeText(state.selectedAyahText);
+      });
+      document.getElementById("close-insp-btn").addEventListener("click", () => {
+        state.selectedLoc = null;
+        document.querySelectorAll(".mushaf-word.selected").forEach((el) => el.classList.remove("selected"));
+        document.getElementById("word-inspector").hidden = true;
+      });
+    }
+
+    (async () => {
+      dataset = await fetch("../data/pages_1_3.json").then((r) => r.json());
+      wireControls();
+      await render();
+    })();
+  </script>
+</body>
+</html>
