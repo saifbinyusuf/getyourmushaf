@@ -7,6 +7,7 @@ from pathlib import Path
 
 FONTS_DIR = Path(__file__).parent
 
+# Pilot ships with QUL's default IndoPak Nastaleeq font only; additional fonts are deferred post-pilot.
 FONT_SOURCES = [
     (
         "indopak-nastaleeq-waqf-lazim.ttf",
@@ -18,27 +19,6 @@ FONT_SOURCES = [
         "indopak-nastaleeq-waqf-lazim.woff2",
         [
             "https://verses.quran.foundation/fonts/quran/hafs/nastaleeq/indopak/indopak-nastaleeq-waqf-lazim-v4.2.1.woff2",
-        ],
-    ),
-    (
-        "noorehuda.ttf",
-        [
-            "https://cdn.jsdelivr.net/gh/fawazahmed0/quran-api@1/fonts/noorehuda-org.ttf",
-            "https://github.com/GlobalQuran/mushaf/raw/master/mushaf/noorehuda.ttf",
-        ],
-    ),
-    (
-        "pdms-saleem.ttf",
-        [
-            "https://raw.githubusercontent.com/fawazahmed0/quran-api/1/fonts/pdms-saleem-quran-org.ttf",
-            "https://cdn.jsdelivr.net/gh/fawazahmed0/quran-api@1/fonts/pdms-saleem-quran-org.ttf",
-        ],
-    ),
-    (
-        "al-qalam-quran-majeed.ttf",
-        [
-            "https://cdn.jsdelivr.net/gh/fawazahmed0/quran-api@1/fonts/al-qalam-quran-majeed-org.ttf",
-            "https://cdn.jsdelivr.net/gh/fawazahmed0/quran-api@1/fonts/al-qalam-quran-majeed-1-org.ttf",
         ],
     ),
 ]
@@ -84,6 +64,20 @@ def main() -> None:
                 print(f"ERR  {filename:38s} {e} <- {url}")
         if not ok:
             print(f"FAIL {filename}")
+
+    # Apply space-free waqf GPOS patch so WebKit/Safari/Apple Books matches HarfBuzz
+    try:
+        from patch_waqf_gpos import patch_font_file
+
+        patch_font_file(
+            FONTS_DIR / "indopak-nastaleeq-waqf-lazim.ttf",
+            FONTS_DIR / "indopak-nastaleeq-waqf-lazim.woff2",
+        )
+    except ImportError as e:
+        print(
+            f"WARN Skipping waqf GPOS patch ({e}). "
+            "Run prototype/fonts/patch_waqf_gpos.py with fontTools + brotli installed."
+        )
 
 
 if __name__ == "__main__":

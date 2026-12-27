@@ -14,21 +14,6 @@
            url("../fonts/indopak-nastaleeq-waqf-lazim.ttf") format("truetype");
       font-display: swap;
     }
-    @font-face {
-      font-family: "noorehuda";
-      src: url("../fonts/noorehuda.ttf") format("truetype");
-      font-display: swap;
-    }
-    @font-face {
-      font-family: "_PDMS_Saleem_QuranFont";
-      src: url("../fonts/pdms-saleem.ttf") format("truetype");
-      font-display: swap;
-    }
-    @font-face {
-      font-family: "Al Qalam Quran Majeed";
-      src: url("../fonts/al-qalam-quran-majeed.ttf") format("truetype");
-      font-display: swap;
-    }
 
     :root {
       color-scheme: light dark;
@@ -183,6 +168,105 @@
     }
     .pill-group button + button {
       border-left: 1px solid var(--ui-border);
+    }
+
+    .export-group {
+      display: inline-flex;
+      gap: 0.45rem;
+      align-items: center;
+    }
+    .export-btn {
+      border: 1px solid var(--ui-border);
+      background: var(--ui-bg);
+      color: var(--ui-text);
+      font: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.42rem 0.82rem;
+      border-radius: 0.5rem;
+      cursor: pointer;
+      min-block-size: 34px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: background-color 120ms ease, border-color 120ms ease, opacity 120ms ease;
+    }
+    .export-btn:hover:not(:disabled) {
+      border-color: var(--brand);
+    }
+    .export-btn.primary {
+      background: var(--brand);
+      color: var(--brand-ink);
+      border-color: var(--brand);
+    }
+    .export-btn:disabled {
+      opacity: 0.55;
+      cursor: wait;
+    }
+
+    .export-status {
+      max-width: 780px;
+      width: 100%;
+      font-size: 0.8rem;
+      background: var(--ui-surface);
+      border: 1px solid var(--brand);
+      color: var(--ui-text);
+      border-radius: 0.5rem;
+      padding: 0.5rem 0.85rem;
+      text-align: center;
+    }
+    .export-status[hidden] {
+      display: none !important;
+    }
+    .export-status.error {
+      border-color: #b91c1c;
+      color: #b91c1c;
+    }
+
+    #print-export-pages {
+      display: none;
+    }
+
+    @media print {
+      html, body {
+        margin: 0 !important;
+        padding: 0 !important;
+        background: var(--print-bg, #ffffff) !important;
+        print-color-adjust: exact !important;
+        -webkit-print-color-adjust: exact !important;
+        min-height: 0 !important;
+        display: block !important;
+      }
+      .skip-link,
+      header.app-header,
+      aside.controls,
+      main.stage {
+        display: none !important;
+      }
+      #print-export-pages {
+        display: block !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      #print-export-pages .print-page-wrap {
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: hidden !important;
+        break-after: page;
+        page-break-after: always;
+        break-inside: avoid;
+      }
+      #print-export-pages .print-page-wrap:last-child {
+        break-after: auto;
+        page-break-after: auto;
+      }
+      #print-export-pages .mushaf-sheet {
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        margin: 0 !important;
+        print-color-adjust: exact !important;
+        -webkit-print-color-adjust: exact !important;
+      }
     }
 
     .workspace {
@@ -399,7 +483,13 @@
       direction: rtl;
       text-align: center;
       color: var(--paper-ink);
-      gap: 0.3em;
+      gap: 0.22em;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+    .surah-meta-block > div {
+      white-space: nowrap;
+      line-height: 1.1;
     }
 
     .basmalah-block {
@@ -409,6 +499,16 @@
       justify-content: center;
       direction: rtl;
       color: var(--paper-ink);
+      white-space: nowrap;
+      line-height: 1;
+    }
+    .basmalah-block img.basmalah-svg {
+      display: block;
+      height: auto;
+      max-height: 100%;
+      width: auto;
+      max-width: 100%;
+      pointer-events: none;
     }
 
     .h-rule {
@@ -421,17 +521,22 @@
     .mushaf-line {
       position: absolute;
       display: flex;
-      flex-direction: row;
-      direction: rtl;
       align-items: center;
-      justify-content: space-between;
+      justify-content: center;
+      padding-top: 0.08em;
       white-space: nowrap;
       color: var(--paper-ink);
       line-height: 1;
     }
-    .mushaf-line.centered {
+    .line-inner {
+      display: inline-flex;
+      flex-direction: row;
+      direction: rtl;
+      align-items: center;
       justify-content: center;
-      gap: 0.28em;
+      white-space: nowrap;
+      transform-origin: center center;
+      line-height: 1;
     }
 
     .word-cluster {
@@ -450,6 +555,12 @@
       border: 1px solid transparent;
       transition: background-color 110ms ease, border-color 110ms ease;
     }
+    .mushaf-word.has-overhang-waqf {
+      padding-inline-end: 0.27em;
+    }
+    .mushaf-word.has-overhang-waqf-wide {
+      padding-inline-end: 0.36em;
+    }
     .mushaf-word:hover {
       background: var(--word-hl);
     }
@@ -458,36 +569,32 @@
       border-color: var(--word-hl-border);
     }
 
-    .ayah-medallion {
+    .native-end {
       position: relative;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 0.94em;
-      height: 0.94em;
-      flex-shrink: 0;
-      color: var(--paper-ink);
+      line-height: 1;
       user-select: none;
     }
-    .ayah-medallion svg {
+    .native-end .waqf-cap {
       position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-    }
-    .ayah-medallion .ayah-digit {
-      position: relative;
-      z-index: 1;
-      line-height: 1;
-      font-weight: 400;
-    }
-    .ayah-medallion .ruku-cap {
-      position: absolute;
-      top: -0.52em;
       left: 50%;
       transform: translateX(-50%);
-      font-size: 0.48em;
       line-height: 1;
+      color: var(--paper-ink);
+      pointer-events: none;
+      font-family: "AlQuran IndoPak by QuranWBW";
+    }
+    .native-end .waqf-cap.is-ruku {
+      top: auto;
+      bottom: 78%;
+      font-size: 0.34em;
+    }
+    .native-end .waqf-cap.is-waqf-lazim {
+      top: auto;
+      bottom: 70%;
+      font-size: 0.48em;
     }
 
     .margin-ann {
@@ -593,7 +700,7 @@
   <header class="app-header">
     <div class="brand-block">
       <h1>Unicode Hafezi Mushaf — Vector Prototype</h1>
-      <p>Pages 1–3 · 9-slice SVG borders · Selectable Indo-Pak Unicode text · Bangladeshi Emdadia 15-line patch</p>
+      <p>Pages 1–3 · 9-slice SVG borders · Selectable Indo-Pak Unicode text · Direct QUL Qudratullah JSON</p>
     </div>
     <div class="header-actions">
       <div class="pill-group" role="group" aria-label="View mode">
@@ -601,6 +708,10 @@
         <button type="button" data-view="p2" aria-pressed="false">Page 2</button>
         <button type="button" data-view="p3" aria-pressed="true">Page 3</button>
         <button type="button" data-view="spread12" aria-pressed="false">Spread 1–2 (RTL)</button>
+      </div>
+      <div class="export-group" role="group" aria-label="Export Mushaf">
+        <button type="button" id="export-pdf-btn" class="export-btn primary" title="Export Pages 1–3 as exact-size PDF">Export PDF</button>
+        <button type="button" id="export-epub-btn" class="export-btn" title="Export Pages 1–3 as Fixed-Layout RTL EPUB3">Export EPUB</button>
       </div>
     </div>
   </header>
@@ -627,6 +738,10 @@
           <input id="height-range" type="range" min="110" max="297" step="1" value="210">
         </div>
         <div class="field">
+          <label for="margin-range">Page margin (zoom) <span class="val" id="margin-val">7.0 mm</span></label>
+          <input id="margin-range" type="range" min="0" max="22" step="0.5" value="7">
+        </div>
+        <div class="field">
           <label for="zoom-range">Preview zoom <span class="val" id="zoom-val">100%</span></label>
           <input id="zoom-range" type="range" min="60" max="150" step="5" value="100">
         </div>
@@ -644,13 +759,22 @@
           </select>
         </div>
         <div class="field">
-          <label for="font-select">Unicode font</label>
-          <select id="font-select">
-            <option value="indopak-nastaleeq" selected>IndoPak Nastaleeq (QUL Default)</option>
-            <option value="noorehuda">Noorehuda (Bold Naskh)</option>
-            <option value="pdms-saleem">PDMS Saleem QuranFont</option>
-            <option value="al-qalam-majeed">Al Qalam Quran Majeed</option>
+          <label for="basmalah-select">Basmalah style</label>
+          <select id="basmalah-select">
+            <option value="basmalah-10" selected>Calligraphic — Sweeping (#10 · CC0)</option>
+            <option value="basmalah-03">Calligraphic — Ornate Thuluth (#03 · CC0)</option>
+            <option value="basmalah-16">Calligraphic — Curved (#16 · CC BY-SA)</option>
+            <option value="basmalah-29">Calligraphic — Compact (#29 · CC BY-SA)</option>
+            <option value="text">Plain Font Text</option>
           </select>
+        </div>
+        <div class="field">
+          <label for="font-scale-range">Font size <span class="val" id="font-scale-val">100%</span></label>
+          <input id="font-scale-range" type="range" min="70" max="130" step="2" value="100">
+        </div>
+        <div class="field">
+          <label for="tightness-range">Line spacing <span class="val" id="tightness-val">100%</span></label>
+          <input id="tightness-range" type="range" min="80" max="115" step="5" value="100">
         </div>
         <div class="field">
           <label for="theme-select">Page theme</label>
@@ -685,8 +809,8 @@
           <input id="toggle-margins" type="checkbox" switch checked>
         </label>
         <label class="toggle-row" for="toggle-mirror">
-          <span>Mirrored odd/even margins</span>
-          <input id="toggle-mirror" type="checkbox" switch checked>
+          <span>Book binding gutter (print)</span>
+          <input id="toggle-mirror" type="checkbox" switch>
         </label>
       </section>
 
@@ -694,8 +818,6 @@
         <h2 class="section-title">Pre-compiled Vector PDFs</h2>
         <div class="downloads">
           <a href="../output/hafezi-classic-print.pdf" target="_blank">Classic Print A5 (IndoPak Nastaleeq) ↗</a>
-          <a href="../output/hafezi-classic-noorehuda.pdf" target="_blank">Classic Print A5 (Noorehuda Bold) ↗</a>
-          <a href="../output/hafezi-classic-pdms-saleem.pdf" target="_blank">Classic Print A5 (PDMS Saleem) ↗</a>
           <a href="../output/hafezi-kindle-6.8.pdf" target="_blank">Kindle Paperwhite 6.8" ↗</a>
           <a href="../output/hafezi-phone-sepia.pdf" target="_blank">Smartphone 9:19.5 (Sepia Modern) ↗</a>
         </div>
@@ -703,6 +825,7 @@
     </aside>
 
     <main id="preview-stage" class="stage" tabindex="-1">
+      <div id="export-status" class="export-status" hidden role="status" aria-live="polite"></div>
       <div id="spread-host" class="spread"></div>
       <div id="word-inspector" class="inspector" hidden role="status" aria-live="polite">
         <span id="insp-word" class="arabic-sample" lang="ar"></span>
@@ -713,17 +836,20 @@
         <button type="button" id="close-insp-btn" class="secondary" aria-label="Close word inspector">✕</button>
       </div>
       <div class="edition-note">
-        <strong>Dataset note:</strong> Click any Arabic word above to inspect its canonical <code>surah:ayah:word</code> index (the exact hook apps like GreenTech's GTAF use for word-by-word translations &amp; audio sync). Line breaks reflect the attached Bangladeshi Emdadia 15-line scan patched cleanly atop verbatim Quran Foundation / QUL <code>mushaf=6</code> tokens.
+        <strong>Dataset note:</strong> Click any Arabic word above to inspect its canonical <code>surah:ayah:word</code> index (the exact hook apps like GreenTech's GTAF use for word-by-word translations &amp; audio sync). Lines and verse tokens load directly from QUL's <code>indopak-qudratullah-json</code> (Pages 1–3), with matching calligraphic Basmalahs on both opening pages.
       </div>
     </main>
   </div>
 
+  <div id="print-export-pages" aria-hidden="true"></div>
+
+  <script src="./epub-exporter.js"></script>
   <script>
     const PRESETS = {
-      a5:     { w: 148, h: 210, mt: 11, mb: 9, mi: 8, mo: 14 },
-      kindle: { w: 107, h: 142, mt: 5.5, mb: 4.5, mi: 3.5, mo: 8.5 },
-      ipad:   { w: 166, h: 238, mt: 12, mb: 10, mi: 9, mo: 15 },
-      phone:  { w: 68,  h: 148, mt: 6, mb: 6, mi: 3.5, mo: 6.5 },
+      a5:     { w: 148, h: 210, margin: 7.0 },
+      kindle: { w: 107, h: 142, margin: 2.5 },
+      ipad:   { w: 166, h: 238, margin: 8.0 },
+      phone:  { w: 68,  h: 148, margin: 2.5 },
     };
 
     const THEMES = {
@@ -733,33 +859,50 @@
     };
 
     const PACK_META = {
-      "classic-opening": { ruleInset: 0.97, textInset: 1.07, tileDivisor: 7.4 },
+      "classic-opening": { ruleInset: 0.97, textInset: 1.04, tileDivisor: 6.4 },
       "classic-body":    { ruleInset: 0.72, textInset: 0.94, tileDivisor: 14.2 },
       "modern-islamic":  { ruleInset: 0.79, textInset: 0.96, tileDivisor: 15.0 },
     };
 
-    const WAQF_RE = /[\u06D6-\u06DC\u06DF-\u06E4\u06E7-\u06E8\u06EA-\u06ED\uE000-\uF8FF]/g;
-    const HARAKAT_RE = /[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06DC\u06DF-\u06E4\u06E7-\u06E8\u06EA-\u06ED\uE000-\uF8FF]/g;
+    // All 19 waqf marks that overhang left in AlQuran IndoPak by QuranWBW (negative xMin even after +350 GPOS shift)
+    const OVERHANG_WAQF_RE = /[\u0610\u0614\u0615\u0617\u065A\u06D6-\u06DB\u06E0\u06E3\u06E5\u06E6\u06E9-\u06EC]/;
+    // Extra-wide marks (e.g., صلے U+06D6, ۥ U+06E5, ۩ U+06E9, ۪ U+06EA, ۫ U+06EB) overhanging -0.35em..-0.41em
+    const WIDE_OVERHANG_WAQF_RE = /[\u06D6\u06E0\u06E5\u06E9\u06EA\u06EB]/;
+
+    // Strip space immediately before the 19 GPOS-positioned waqf marks so WebKit (Safari / Apple Books)
+    // never splits runs at U+0020; patched GPOS lookups apply identical +350 X & downward stacking.
+    const WAQF_PRE_SPACE_RE = /\s+([\u0610\u0614\u0615\u0617\u065A\u06D6-\u06DB\u06E0\u06E3\u06E5\u06E6\u06E9-\u06EC])/g;
+
+    // Preserve QUL U+F500..U+F61E ayah medallions & U+06DF when stripping waqf/harakat
+    const WAQF_RE = /[\u0614\u0615\u0617\u06D6-\u06DC\u06E0-\u06E4\u06E7-\u06E8\u06EA-\u06ED\uF620-\uF8FF]/g;
+    const HARAKAT_RE = /[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06DC\u06E0-\u06E4\u06E7-\u06E8\u06EA-\u06ED\uF620-\uF8FF]/g;
 
     const easternToUrdu = (s) => s.replace(/[\u0660-\u0669]/g, (ch) => String.fromCharCode(ch.charCodeAt(0) + 0x90));
-    const urduToEastern = (s) => s.replace(/[\u06F0-\u06F9]/g, (ch) => String.fromCharCode(ch.charCodeAt(0) - 0x90));
 
     let dataset = null;
+    let basmalahsMeta = null;
+    const basmalahCache = new Map();
     const svgCache = new Map();
+    let rafHandle = 0;
+
     const state = {
       view: "p3",
       preset: "a5",
       w: 148,
       h: 210,
+      marginMm: 7.0,
       zoom: 1.0,
       frame: "classic",
       fontId: "indopak-nastaleeq",
+      basmalahStyle: "basmalah-10",
+      fontScale: 1.0,
+      lineTightness: 1.0,
       theme: "eink",
       diacritics: "full",
       showRules: true,
       showHeaders: true,
       showMargins: true,
-      mirrorMargins: true,
+      mirrorBinding: false,
       selectedLoc: null,
       selectedText: "",
       selectedAyahText: "",
@@ -769,26 +912,10 @@
       return dataset.meta.fonts.find((f) => f.id === state.fontId) || dataset.meta.fonts[0];
     }
 
-    function fmtDigits(str, family) {
-      return family === "noorehuda" ? urduToEastern(str) : easternToUrdu(str);
-    }
-
     function filterArabic(str) {
-      if (state.diacritics === "no-waqf") return str.replace(WAQF_RE, "").trim();
-      if (state.diacritics === "hifz-blank") return str.replace(HARAKAT_RE, "").trim();
-      return str;
-    }
-
-    async function loadSvgPack(packKey) {
-      if (svgCache.has(packKey)) return svgCache.get(packKey);
-      const [corner, edgeH, edgeV] = await Promise.all([
-        fetch(`../svg/frames/${packKey}/corner.svg`).then((r) => r.text()),
-        fetch(`../svg/frames/${packKey}/edge-h.svg`).then((r) => r.text()),
-        fetch(`../svg/frames/${packKey}/edge-v.svg`).then((r) => r.text()),
-      ]);
-      const pack = { corner, edgeH, edgeV };
-      svgCache.set(packKey, pack);
-      return pack;
+      if (state.diacritics === "no-waqf") return str.replace(WAQF_RE, "").replace(/\s+/g, " ").trim();
+      if (state.diacritics === "hifz-blank") return str.replace(HARAKAT_RE, "").replace(/\s+/g, " ").trim();
+      return str.replace(WAQF_PRE_SPACE_RE, "$1");
     }
 
     function svgDataUri(rawSvg, theme) {
@@ -797,51 +924,65 @@
       return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(themed);
     }
 
-    function computeMarginsMm() {
-      const p = PRESETS[state.preset] || PRESETS.a5;
-      const scale = Math.min(state.w / p.w, state.h / p.h);
-      const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
-      return {
-        mt: clamp(p.mt * scale, 4, 14),
-        mb: clamp(p.mb * scale, 4, 12),
-        mi: clamp(p.mi * scale, 3, 10),
-        mo: clamp(p.mo * scale, 5.5, 16),
-      };
+    async function preloadAllAssets() {
+      const [ds, bmMeta, ...packs] = await Promise.all([
+        fetch("../data/pages_1_3.json").then((r) => r.json()),
+        fetch("../svg/ornaments/basmalahs.json").then((r) => r.json()),
+        ...Object.keys(PACK_META).map(async (packKey) => {
+          const [corner, edgeH, edgeV] = await Promise.all([
+            fetch(`../svg/frames/${packKey}/corner.svg`).then((r) => r.text()),
+            fetch(`../svg/frames/${packKey}/edge-h.svg`).then((r) => r.text()),
+            fetch(`../svg/frames/${packKey}/edge-v.svg`).then((r) => r.text()),
+          ]);
+          svgCache.set(packKey, { corner, edgeH, edgeV });
+        }),
+      ]);
+      dataset = ds;
+      basmalahsMeta = bmMeta;
+      await Promise.all(
+        bmMeta.items.map(async (item) => {
+          const raw = await fetch(`../svg/ornaments/${item.file}`).then((r) => r.text());
+          basmalahCache.set(item.id, { ...item, raw });
+        })
+      );
+
+      // Sync <select id="basmalah-select"> options directly with basmalahs.json
+      const bmSel = document.getElementById("basmalah-select");
+      bmSel.innerHTML = "";
+      for (const item of bmMeta.items) {
+        const opt = document.createElement("option");
+        opt.value = item.id;
+        opt.textContent = item.label;
+        bmSel.appendChild(opt);
+      }
+      const txtOpt = document.createElement("option");
+      txtOpt.value = "text";
+      txtOpt.textContent = "Plain Font Text";
+      bmSel.appendChild(txtOpt);
+      state.basmalahStyle = bmMeta.default || "basmalah-10";
+      bmSel.value = state.basmalahStyle;
+
+      if (document.fonts?.ready) {
+        await document.fonts.ready;
+      }
     }
 
-    function ayahMedallionEl(numStr, szPx, family, endsRuku) {
-      const wrap = document.createElement("span");
-      wrap.className = "ayah-medallion";
-      const cleanNum = fmtDigits(numStr, family);
-      const isMulti = cleanNum.length >= 2;
-      const factor = family === "_PDMS_Saleem_QuranFont"
-        ? (isMulti ? 1.15 : 1.45)
-        : family === "noorehuda"
-          ? (isMulti ? 0.42 : 0.52)
-          : (isMulti ? 0.60 : 0.72);
-      wrap.style.fontSize = `${szPx}px`;
-      wrap.innerHTML = `
-        <svg viewBox="0 0 48 48" aria-hidden="true">
-          <circle cx="24" cy="24" r="19" fill="var(--paper-bg)" stroke="var(--paper-ink)" stroke-width="2.5"/>
-          <circle cx="24" cy="24" r="15" fill="none" stroke="var(--paper-ink)" stroke-width="1.05"/>
-          <circle cx="24" cy="2.8" r="2.0" fill="var(--paper-ink)"/>
-          <circle cx="24" cy="45.2" r="2.0" fill="var(--paper-ink)"/>
-        </svg>
-      `;
-      const digit = document.createElement("span");
-      digit.className = "ayah-digit";
-      digit.style.fontFamily = `"${family}"`;
-      digit.style.fontSize = `${(szPx * factor).toFixed(2)}px`;
-      digit.textContent = cleanNum;
-      wrap.appendChild(digit);
-      if (endsRuku) {
+    function nativeEndTokenEl(qulTok, szPx, family, endsRuku = false, waqfLazim = false) {
+      const span = document.createElement("span");
+      span.className = "native-end";
+      span.style.fontFamily = `"${family}"`;
+      span.style.fontSize = `${szPx}px`;
+      const glyph = document.createElement("span");
+      glyph.textContent = filterArabic(qulTok);
+      span.appendChild(glyph);
+      if (state.diacritics === "full" && (endsRuku || waqfLazim)) {
         const cap = document.createElement("span");
-        cap.className = "ruku-cap";
-        cap.style.fontFamily = `"${family}"`;
-        cap.textContent = "ع";
-        wrap.appendChild(cap);
+        cap.className = "waqf-cap " + (endsRuku ? "is-ruku" : "is-waqf-lazim");
+        cap.setAttribute("aria-hidden", "true");
+        cap.textContent = endsRuku ? "ع" : "م";
+        span.appendChild(cap);
       }
-      return wrap;
+      return span;
     }
 
     function buildAyahTextMap(pg, textField) {
@@ -851,23 +992,36 @@
           if (w.char_type !== "word") continue;
           const key = `${w.surah}:${w.ayah}`;
           const cur = map.get(key) || [];
-          cur.push(filterArabic(w[textField] || w.text_raw));
+          cur.push(filterArabic(w[textField] || w.text_standard));
           map.set(key, cur);
         }
       }
       return map;
     }
 
-    async function renderPageSheet(pg, pxPerMm) {
+    function applyLineFontSize(lineInfo, szPx) {
+      const inner = lineInfo.innerEl;
+      inner.style.fontSize = `${szPx.toFixed(3)}px`;
+      inner.querySelectorAll(".native-end").forEach((m) => {
+        m.style.fontSize = `${szPx.toFixed(3)}px`;
+      });
+    }
+
+    function renderPageSheetSync(pg, pxPerMm) {
       const font = getFontMeta();
       const family = font.family;
-      const textField = font.text_field || "text_raw";
+      const textField = font.text_field || "text_qul";
       const ayahMap = buildAyahTextMap(pg, textField);
 
-      const m = computeMarginsMm();
+      const clampNum = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+      const scaleT = clampNum((state.fontScale - 1.0) / 0.30, 0.0, 1.0);
+
+      // Dead-centered by default! Symmetric slim sidePad holds margin text snugly beside the border.
       const isOdd = pg.page_number % 2 === 1;
-      const mLeftMm = state.mirrorMargins ? (isOdd ? m.mi : m.mo) : m.mo;
-      const mRightMm = state.mirrorMargins ? (isOdd ? m.mo : m.mi) : m.mi;
+      const sidePadMm = state.showMargins ? clampNum(state.w * 0.036, 3.6, 5.2) : 0;
+      const bindMm = state.mirrorBinding ? 4.0 : 0;
+      const mLeftMm = state.marginMm + sidePadMm + (isOdd ? bindMm : 0);
+      const mRightMm = state.marginMm + sidePadMm + (!isOdd ? bindMm : 0);
 
       const sheetW = state.w * pxPerMm;
       const sheetH = state.h * pxPerMm;
@@ -880,18 +1034,20 @@
       sheet.setAttribute("aria-label", `Mushaf page ${pg.page_number}`);
 
       const isOpening = pg.layout_kind === "opening";
-      const hdrReserve = state.showHeaders && !isOpening ? Math.max(5.5 * pxPerMm, sheetH * 0.036) : 0;
-      const ftrReserve = state.showHeaders && !isOpening ? Math.max(5.0 * pxPerMm, sheetH * 0.032) : 0;
+      const hdrReserve = state.showHeaders && !isOpening ? clampNum(sheetH * 0.034, 4.6 * pxPerMm, 6.4 * pxPerMm) : 0;
+      const ftrReserve = state.showHeaders && !isOpening ? clampNum(sheetH * 0.028, 4.0 * pxPerMm, 5.6 * pxPerMm) : 0;
 
       const frameX = mLeftMm * pxPerMm;
-      const frameY = m.mt * pxPerMm + hdrReserve;
+      const frameY = state.marginMm * pxPerMm + hdrReserve;
       const fw = sheetW - (mLeftMm + mRightMm) * pxPerMm;
-      const fh = sheetH - (m.mt + m.mb) * pxPerMm - hdrReserve - ftrReserve;
+      const fh = sheetH - 2 * state.marginMm * pxPerMm - hdrReserve - ftrReserve;
 
-      // 1. Border frame layer
+      // 1. Border frame layer (synchronous from preloaded cache)
       let ruleInset = 0;
       let textInsetX = 1.5 * pxPerMm;
       let textInsetY = 1.2 * pxPerMm;
+      let tileW = 0;
+      let packKey = null;
 
       if (state.frame === "minimal") {
         const div = document.createElement("div");
@@ -902,17 +1058,21 @@
         div.style.height = `${fh}px`;
         sheet.appendChild(div);
         ruleInset = 0.6 * pxPerMm;
-        textInsetX = 2.4 * pxPerMm;
+        textInsetX = 2.2 * pxPerMm;
         textInsetY = 1.8 * pxPerMm;
+      } else if (state.frame === "borderless") {
+        ruleInset = 0;
+        textInsetX = 0.5 * pxPerMm;
+        textInsetY = 0.5 * pxPerMm;
       } else if (state.frame === "classic" || state.frame === "modern") {
-        const packKey = state.frame === "modern" ? "modern-islamic" : (isOpening ? "classic-opening" : "classic-body");
+        packKey = state.frame === "modern" ? "modern-islamic" : (isOpening ? "classic-opening" : "classic-body");
         const meta = PACK_META[packKey];
-        const pack = await loadSvgPack(packKey);
-        const approxTile = fw / meta.tileDivisor;
+        const pack = svgCache.get(packKey);
+        const approxTile = Math.min(fw / meta.tileDivisor, fh / 3.5);
         const nx = Math.max(2, Math.round((fw - 2 * approxTile) / approxTile));
-        const tileW = fw / (nx + 2);
+        tileW = fw / (nx + 2);
         const innerH = fh - 2 * tileW;
-        const ny = Math.max(2, Math.round(innerH / tileW));
+        const ny = Math.max(1, Math.round(innerH / tileW));
         const tileH = innerH / ny;
 
         const layer = document.createElement("div");
@@ -926,11 +1086,12 @@
         const hUri = svgDataUri(pack.edgeH, state.theme);
         const vUri = svgDataUri(pack.edgeV, state.theme);
 
-        const addTile = (src, x, y, w, h, rotDeg = 0) => {
+        const addTile = (src, role, x, y, w, h, rotDeg = 0) => {
           const img = document.createElement("img");
           img.src = src;
           img.alt = "";
           img.className = "frame-tile";
+          img.dataset.epubSrc = `images/${packKey}-${role}.svg`;
           img.style.left = `${x}px`;
           img.style.top = `${y}px`;
           img.style.width = `${w}px`;
@@ -939,21 +1100,22 @@
           layer.appendChild(img);
         };
 
-        addTile(cUri, 0, 0, tileW, tileW, 0);
-        addTile(cUri, fw - tileW, 0, tileW, tileW, 90);
-        addTile(cUri, fw - tileW, fh - tileW, tileW, tileW, 180);
-        addTile(cUri, 0, fh - tileW, tileW, tileW, 270);
-
+        // Draw edge tiles before corner tiles so corners overlap cleanly with zero subpixel seams.
         for (let i = 0; i < nx; i++) {
           const x = tileW + i * tileW;
-          addTile(hUri, x - 0.3, 0, tileW + 0.6, tileW, 0);
-          addTile(hUri, x - 0.3, fh - tileW, tileW + 0.6, tileW, 180);
+          addTile(hUri, "edge-h", x - 0.6, 0, tileW + 1.2, tileW, 0);
+          addTile(hUri, "edge-h", x - 0.6, fh - tileW, tileW + 1.2, tileW, 180);
         }
         for (let j = 0; j < ny; j++) {
           const y = tileW + j * tileH;
-          addTile(vUri, 0, y - 0.3, tileW, tileH + 0.6, 0);
-          addTile(vUri, fw - tileW, y - 0.3, tileW, tileH + 0.6, 180);
+          addTile(vUri, "edge-v", 0, y - 0.6, tileW, tileH + 1.2, 0);
+          addTile(vUri, "edge-v", fw - tileW, y - 0.6, tileW, tileH + 1.2, 180);
         }
+
+        addTile(cUri, "corner", 0, 0, tileW, tileW, 0);
+        addTile(cUri, "corner", fw - tileW, 0, tileW, tileW, 90);
+        addTile(cUri, "corner", fw - tileW, fh - tileW, tileW, tileW, 180);
+        addTile(cUri, "corner", 0, fh - tileW, tileW, tileW, 270);
         sheet.appendChild(layer);
         ruleInset = tileW * meta.ruleInset;
         textInsetX = tileW * meta.textInset;
@@ -962,121 +1124,177 @@
 
       const ruleX = frameX + ruleInset;
       const ruleW = fw - 2 * ruleInset;
-      const textX = frameX + textInsetX;
-      const textW = fw - 2 * textInsetX;
       const textY = frameY + textInsetY;
       const textH = fh - 2 * textInsetY;
 
-      const hdrFontFamily = family === "_PDMS_Saleem_QuranFont"
-        ? `"AlQuran IndoPak by QuranWBW", "${family}"`
-        : `"${family}", "_PDMS_Saleem_QuranFont"`;
+      const hdrFontFamily = `"${family}"`;
+      const hdrDigits = easternToUrdu;
 
-      // 2. Running header / footer
+      // 2. Running header / footer (tightly hugging the border with safe IndoPak ascent headroom!)
       if (state.showHeaders && !isOpening && pg.header) {
-        const hdrSz = Math.max(9, Math.min(18, fw * 0.068));
+        const hdrSz = Math.min(Math.max(8.0, Math.min(15.5, fw * 0.056)), hdrReserve * 0.56);
         const hdr = document.createElement("div");
         hdr.className = "running-header";
-        hdr.style.left = `${frameX + 2 * pxPerMm}px`;
-        hdr.style.top = `${m.mt * pxPerMm - 0.5 * pxPerMm}px`;
-        hdr.style.width = `${fw - 4 * pxPerMm}px`;
-        hdr.style.height = `${hdrReserve}px`;
+        hdr.style.left = `${frameX + 1.5 * pxPerMm}px`;
+        hdr.style.top = `${state.marginMm * pxPerMm}px`;
+        hdr.style.width = `${fw - 3 * pxPerMm}px`;
+        hdr.style.height = `${hdrReserve - 0.5 * pxPerMm}px`;
+        hdr.style.alignItems = "flex-end";
         hdr.style.fontFamily = hdrFontFamily;
         hdr.style.fontSize = `${hdrSz}px`;
-        hdr.innerHTML = `<span lang="ar">${fmtDigits(pg.header.right, family)}</span><span lang="ar" style="font-size:1.1em">${fmtDigits(pg.header.center, family)}</span><span lang="ar">${fmtDigits(pg.header.left, family)}</span>`;
+        hdr.innerHTML = `<span lang="ar">${hdrDigits(pg.header.right)}</span><span lang="ar" style="font-size:1.1em">${hdrDigits(pg.header.center)}</span><span lang="ar">${hdrDigits(pg.header.left)}</span>`;
         sheet.appendChild(hdr);
       }
       if (state.showHeaders && !isOpening && pg.footer) {
-        const ftrSz = Math.max(8.5, Math.min(17, fw * 0.064));
+        const ftrSz = Math.min(Math.max(7.8, Math.min(14.5, fw * 0.052)), ftrReserve * 0.58);
         const ftr = document.createElement("div");
         ftr.className = "running-footer";
         ftr.style.left = `${frameX}px`;
-        ftr.style.top = `${frameY + fh + 0.3 * pxPerMm}px`;
+        ftr.style.top = `${frameY + fh + 0.5 * pxPerMm}px`;
         ftr.style.width = `${fw}px`;
-        ftr.style.height = `${ftrReserve}px`;
+        ftr.style.height = `${ftrReserve - 0.5 * pxPerMm}px`;
+        ftr.style.alignItems = "flex-start";
         ftr.style.fontFamily = hdrFontFamily;
         ftr.style.fontSize = `${ftrSz}px`;
-        ftr.textContent = fmtDigits(pg.footer, family);
+        ftr.textContent = hdrDigits(pg.footer);
         sheet.appendChild(ftr);
       }
 
-      // 3. Lines area geometry
-      let linesY0 = textY;
-      let slotH = textH / pg.total_lines;
-      let targetSz = Math.min(slotH * 0.62, textW / 13.5);
+      // 3. Layout geometry matching prototype/typst/mushaf.typ identically
+      let baseW, activeW, activeX, ruleBoxX, ruleBoxW, baseGapRatio, activeGapRatio, minScaleX;
+      let slotHRef, actualSlotH, linesY0, basmalahH = 0, surahH = 0;
 
       if (isOpening) {
-        const surahH = textH * 0.28;
-        const basmalahH = textH * 0.145;
-        const linesAreaH = textH - surahH - basmalahH;
-        slotH = linesAreaH / pg.total_lines;
-        targetSz = Math.min(slotH * 0.58, textW / 8.8);
+        const innerX = ruleX;
+        const innerW = ruleW;
+        const baseGutter = innerW * 0.055;
+        const activeGutter = innerW * (0.055 - 0.033 * scaleT);
+        baseW = innerW - 2 * baseGutter;
+        activeW = innerW - 2 * activeGutter;
+        activeX = innerX + activeGutter;
+        ruleBoxX = activeX;
+        ruleBoxW = activeW;
+        baseGapRatio = 0.20;
+        activeGapRatio = 0.20 - 0.09 * scaleT;
+        minScaleX = 0.84;
+
+        slotHRef = (textH * 0.45) / pg.total_lines;
+        const linesAreaH = textH * 0.45 * state.lineTightness;
+        actualSlotH = linesAreaH / pg.total_lines;
+        basmalahH = textH * 0.145;
+        surahH = (textH - linesAreaH - basmalahH) * 0.78;
         linesY0 = textY + surahH + basmalahH;
 
-        const metaSz = targetSz * 0.78;
         const sb = document.createElement("div");
         sb.className = "surah-meta-block";
-        sb.style.left = `${textX}px`;
-        sb.style.top = `${textY + surahH * 0.20}px`;
-        sb.style.width = `${textW}px`;
-        sb.style.height = `${surahH * 0.70}px`;
+        sb.style.left = `${innerX}px`;
+        sb.style.top = `${textY + surahH * 0.26}px`;
+        sb.style.width = `${innerW}px`;
+        sb.style.height = `${surahH * 0.64}px`;
         sb.style.fontFamily = hdrFontFamily;
         sb.setAttribute("lang", "ar");
-        const titleClean = fmtDigits(pg.surah_block.title_line, family).replaceAll("(", "﴾").replaceAll(")", "﴿");
-        sb.innerHTML = `
-          <div style="font-size:${metaSz * 0.92}px">${fmtDigits(pg.surah_block.ayahs_label, family)}</div>
-          <div style="font-size:${metaSz * 1.14}px">${titleClean}</div>
-          <div style="font-size:${metaSz * 0.92}px">${fmtDigits(pg.surah_block.rukus_label, family)}</div>
-        `;
+        const titleClean = hdrDigits(pg.surah_block.title_line).replaceAll("(", "﴾").replaceAll(")", "﴿");
+        const metaLines = [
+          { txt: hdrDigits(pg.surah_block.ayahs_label), factor: 0.92 },
+          { txt: titleClean, factor: 1.14 },
+          { txt: hdrDigits(pg.surah_block.rukus_label), factor: 0.92 },
+        ];
+        const metaEls = metaLines.map((ml) => {
+          const d = document.createElement("div");
+          d.textContent = ml.txt;
+          sb.appendChild(d);
+          return { el: d, factor: ml.factor };
+        });
         sheet.appendChild(sb);
 
         const bm = document.createElement("div");
         bm.className = "basmalah-block";
-        bm.style.left = `${textX}px`;
+        bm.style.left = `${activeX}px`;
         bm.style.top = `${textY + surahH}px`;
-        bm.style.width = `${textW}px`;
+        bm.style.width = `${activeW}px`;
         bm.style.height = `${basmalahH}px`;
-        bm.style.fontFamily = `"${family}"`;
-        bm.style.fontSize = `${targetSz * 1.08}px`;
         bm.setAttribute("lang", "ar");
-        bm.textContent = filterArabic(pg.basmalah[textField] || pg.basmalah.text_raw);
         sheet.appendChild(bm);
 
         if (state.showRules) {
           const hr = document.createElement("div");
           hr.className = "h-rule";
-          hr.style.left = `${ruleX}px`;
+          hr.style.left = `${ruleBoxX}px`;
           hr.style.top = `${linesY0}px`;
-          hr.style.width = `${ruleW}px`;
+          hr.style.width = `${ruleBoxW}px`;
           sheet.appendChild(hr);
         }
+
+        sheet._openingMeta = {
+          innerW,
+          activeW,
+          basmalahH,
+          bmEl: bm,
+          metaEls,
+          pg,
+          family,
+          textField,
+        };
+      } else {
+        baseW = fw - 2 * textInsetX;
+        let activeInsetX = textInsetX;
+        if (packKey !== null) {
+          const meta = PACK_META[packKey];
+          const relaxedInsetX = tileW * (meta.ruleInset + 0.12);
+          activeInsetX = textInsetX - (textInsetX - relaxedInsetX) * scaleT;
+        }
+        activeX = frameX + activeInsetX;
+        activeW = fw - 2 * activeInsetX;
+        ruleBoxX = ruleX;
+        ruleBoxW = ruleW;
+        baseGapRatio = 0.12;
+        activeGapRatio = 0.12 - 0.05 * scaleT;
+        minScaleX = 0.82;
+
+        slotHRef = textH / pg.total_lines;
+        const bodyLinesH = Math.min(textH, textH * state.lineTightness);
+        linesY0 = textY + (textH - bodyLinesH) / 2;
+        actualSlotH = bodyLinesH / pg.total_lines;
       }
 
-      const lineEls = [];
+      const lineInfos = [];
       pg.lines.forEach((ln, li) => {
-        const ly = linesY0 + li * slotH;
+        const ly = linesY0 + li * actualSlotH;
         const lineEl = document.createElement("div");
-        lineEl.className = "mushaf-line" + (ln.is_centered ? " centered" : "");
-        lineEl.style.left = `${textX}px`;
+        lineEl.className = "mushaf-line";
+        lineEl.style.left = `${activeX}px`;
         lineEl.style.top = `${ly}px`;
-        lineEl.style.width = `${textW}px`;
-        lineEl.style.height = `${slotH}px`;
-        lineEl.style.fontFamily = `"${family}"`;
-        lineEl.style.fontSize = `${targetSz}px`;
-        lineEl.setAttribute("lang", "ar");
+        lineEl.style.width = `${activeW}px`;
+        lineEl.style.height = `${actualSlotH}px`;
+
+        const innerEl = document.createElement("div");
+        innerEl.className = "line-inner";
+        innerEl.style.fontFamily = `"${family}"`;
+        innerEl.setAttribute("lang", "ar");
 
         const words = ln.words;
         let i = 0;
+        let clusterCount = 0;
         while (i < words.length) {
           const w = words[i];
           if (w.char_type === "end") {
-            lineEl.appendChild(ayahMedallionEl(w.display_number || w.text_raw, targetSz, family, Boolean(w.ends_ruku)));
+            innerEl.appendChild(
+              nativeEndTokenEl(w.text_qul, 20, family, Boolean(w.ends_ruku), Boolean(w.has_waqf_lazim))
+            );
+            clusterCount++;
             i++;
           } else {
             const cluster = document.createElement("span");
             cluster.className = "word-cluster";
+            cluster.style.gap = "0.07em";
             const wSpan = document.createElement("span");
             wSpan.className = "mushaf-word" + (state.selectedLoc === w.location ? " selected" : "");
-            const txt = filterArabic(w[textField] || w.text_raw);
+            const txt = filterArabic(w[textField] || w.text_standard);
+            if (WIDE_OVERHANG_WAQF_RE.test(txt)) {
+              wSpan.classList.add("has-overhang-waqf-wide");
+            } else if (OVERHANG_WAQF_RE.test(txt)) {
+              wSpan.classList.add("has-overhang-waqf");
+            }
             wSpan.textContent = txt;
             wSpan.dataset.location = w.location;
             wSpan.dataset.page = String(pg.page_number);
@@ -1094,36 +1312,46 @@
 
             if (i + 1 < words.length && words[i + 1].char_type === "end") {
               const ew = words[i + 1];
-              cluster.appendChild(ayahMedallionEl(ew.display_number || ew.text_raw, targetSz, family, Boolean(ew.ends_ruku)));
+              cluster.appendChild(
+                nativeEndTokenEl(ew.text_qul, 20, family, Boolean(ew.ends_ruku), Boolean(ew.has_waqf_lazim))
+              );
               i += 2;
             } else {
               i++;
             }
-            lineEl.appendChild(cluster);
+            innerEl.appendChild(cluster);
+            clusterCount++;
           }
         }
+        lineEl.appendChild(innerEl);
         sheet.appendChild(lineEl);
-        lineEls.push({ el: lineEl, targetSz, maxW: textW });
+        lineInfos.push({
+          el: lineEl,
+          innerEl,
+          clusterCount,
+          isCentered: Boolean(ln.is_centered),
+        });
 
         if (state.showRules && (isOpening || li < pg.total_lines - 1)) {
           const hr = document.createElement("div");
           hr.className = "h-rule";
-          hr.style.left = `${ruleX}px`;
-          hr.style.top = `${ly + slotH}px`;
-          hr.style.width = `${ruleW}px`;
+          hr.style.left = `${ruleBoxX}px`;
+          hr.style.top = `${ly + actualSlotH}px`;
+          hr.style.width = `${ruleBoxW}px`;
           sheet.appendChild(hr);
         }
       });
 
-      // 4. Outer side-margin annotations
+      // 4. Outer side-margin annotations (snugly hugging the frame!)
       if (state.showMargins) {
-        const annSz = Math.max(8, Math.min(13.5, fw * 0.056));
+        const annSz = Math.max(7.5, Math.min(12, fw * 0.050));
+        const sidePadPx = sidePadMm * pxPerMm;
         const outerCenterX = pg.side === "right"
-          ? frameX + fw + (sheetW - (frameX + fw)) / 2
-          : frameX / 2;
+          ? frameX + fw + sidePadPx / 2 + 0.3 * pxPerMm
+          : frameX - sidePadPx / 2 - 0.3 * pxPerMm;
 
         for (const ann of pg.margin_annotations || []) {
-          const ay = linesY0 + (ann.line_anchor - 1) * slotH;
+          const ay = linesY0 + (ann.line_anchor - 1) * actualSlotH;
           const el = document.createElement("div");
           el.setAttribute("lang", "ar");
           el.style.fontFamily = hdrFontFamily;
@@ -1133,16 +1361,16 @@
           if (ann.type === "manzil" || ann.type === "juz") {
             el.className = "margin-ann rotated";
             el.style.fontSize = `${annSz}px`;
-            el.textContent = fmtDigits(ann.text, family);
+            el.textContent = easternToUrdu(ann.text);
           } else if (ann.type === "ruku") {
             el.className = "margin-ann ruku-vertical";
             el.style.fontSize = `${annSz * 0.92}px`;
             el.innerHTML = `
-              <span style="font-size:0.78em">${fmtDigits(ann.ruku_tiers[0], family)}</span>
+              <span style="font-size:0.78em">${easternToUrdu(ann.ruku_tiers[0])}</span>
               <span style="font-size:1.15em;color:var(--paper-ink)">ع</span>
-              <span style="font-size:0.78em">${fmtDigits(ann.ruku_tiers[1], family)}</span>
+              <span style="font-size:0.78em">${easternToUrdu(ann.ruku_tiers[1])}</span>
               <span class="ruku-bar"></span>
-              <span style="font-size:0.78em">${fmtDigits(ann.ruku_tiers[2], family)}</span>
+              <span style="font-size:0.78em">${easternToUrdu(ann.ruku_tiers[2])}</span>
             `;
           } else if (ann.type === "ruku_waqf") {
             el.className = "margin-ann rotated";
@@ -1154,34 +1382,149 @@
         }
       }
 
-      // Attach metadata for post-layout zero-wrap auto-fit pass
-      sheet._lineEls = lineEls;
+      sheet._fit = {
+        isOpening,
+        family,
+        lineInfos,
+        baseW,
+        activeW,
+        slotHRef,
+        actualSlotH,
+        baseGapRatio,
+        activeGapRatio,
+        minScaleX,
+      };
       return sheet;
     }
 
-    function autoFitSheetLines(sheet) {
-      for (const item of sheet._lineEls || []) {
-        let sz = item.targetSz;
-        const el = item.el;
-        el.style.fontSize = `${sz}px`;
-        const fitWidth = item.maxW;
-        // Shrink ONLY overflowing lines so zero lines wrap or clip horizontally
-        let guard = 0;
-        while (el.scrollWidth > fitWidth + 0.5 && sz > 6 && guard < 10) {
-          const ratio = fitWidth / el.scrollWidth;
-          sz = sz * ratio * 0.985;
-          el.style.fontSize = `${sz.toFixed(2)}px`;
-          el.querySelectorAll(".ayah-medallion").forEach((m) => {
-            m.style.fontSize = `${sz.toFixed(2)}px`;
-            const d = m.querySelector(".ayah-digit");
-            if (d) {
-              const fam = d.style.fontFamily.replaceAll('"', "");
-              const multi = d.textContent.length >= 2;
-              const f = fam === "_PDMS_Saleem_QuranFont" ? (multi ? 1.15 : 1.45) : fam === "noorehuda" ? (multi ? 0.42 : 0.52) : (multi ? 0.60 : 0.72);
-              d.style.fontSize = `${(sz * f).toFixed(2)}px`;
+    // Two-pass uniform page-fit typography (identical math to prototype/typst/mushaf.typ)
+    function fitSheetsUniformly(sheets) {
+      const refSz = 20;
+
+      // Pass 1: Measure every line at refSz = 20px and compute per-sheet uniform pageSz
+      for (const sheet of sheets) {
+        const f = sheet._fit;
+        let minBaseFit = 9999;
+        let minActiveFit = 9999;
+
+        for (const li of f.lineInfos) {
+          applyLineFontSize(li, refSz);
+          li.innerEl.style.width = "auto";
+          li.innerEl.style.justifyContent = "center";
+          li.innerEl.style.columnGap = "0px";
+          li.innerEl.style.transform = "none";
+
+          const rawW = li.innerEl.getBoundingClientRect().width;
+          const n = li.clusterCount;
+          const baseNeeded = rawW + (n > 1 ? (n - 1) * refSz * f.baseGapRatio : 0);
+          const activeNeeded = rawW + (n > 1 ? (n - 1) * refSz * f.activeGapRatio : 0);
+          if (baseNeeded > 0) {
+            minBaseFit = Math.min(minBaseFit, refSz * (f.baseW / baseNeeded) * 0.99);
+          }
+          if (activeNeeded > 0) {
+            // Slight 0.97 safety margin handles small-size browser font-hinting drift (e.g. 68 mm phone @ 130%)
+            minActiveFit = Math.min(minActiveFit, refSz * (f.activeW / activeNeeded) * 0.97);
+          }
+        }
+
+        const slotCapFactor = f.isOpening ? 0.72 : 0.74;
+        const baseSz = Math.min(minBaseFit * 1.02, f.slotHRef * slotCapFactor);
+        const maxUniformSz = Math.min(minActiveFit / f.minScaleX, f.actualSlotH * 0.90);
+        f.pageSz = Math.min(baseSz * state.fontScale, maxUniformSz);
+      }
+
+      // Opening spread uniformity: Pages 1 & 2 share exact same pageSz!
+      const openingSheets = sheets.filter((s) => s._fit.isOpening);
+      if (openingSheets.length > 1) {
+        const sharedSz = Math.min(...openingSheets.map((s) => s._fit.pageSz));
+        for (const s of openingSheets) {
+          s._fit.pageSz = sharedSz;
+        }
+      }
+
+      // Pass 2: Apply uniform pageSz to every line, Surah metadata, and Basmalah
+      for (const sheet of sheets) {
+        const f = sheet._fit;
+        const pageSz = f.pageSz;
+        sheet.dataset.pageFontSize = pageSz.toFixed(2);
+
+        for (const li of f.lineInfos) {
+          const inner = li.innerEl;
+          applyLineFontSize(li, pageSz);
+          inner.style.width = "auto";
+          inner.style.justifyContent = "center";
+          inner.style.columnGap = "0px";
+          inner.style.transform = "none";
+
+          const naturalW = inner.getBoundingClientRect().width;
+          const n = li.clusterCount;
+          const minGapPx = pageSz * f.activeGapRatio;
+          const neededW = naturalW + (n > 1 ? (n - 1) * minGapPx : 0);
+
+          if (li.isCentered || n <= 1) {
+            const centerGap = pageSz * 0.22;
+            const cNeeded = naturalW + (n > 1 ? (n - 1) * centerGap : 0);
+            inner.style.columnGap = `${centerGap.toFixed(2)}px`;
+            if (cNeeded > f.activeW && cNeeded > 0) {
+              const sx = Math.max(f.minScaleX, (f.activeW / cNeeded) * 0.995);
+              inner.style.transform = `scaleX(${sx.toFixed(4)})`;
             }
-          });
-          guard++;
+          } else if (neededW <= f.activeW) {
+            inner.style.width = "100%";
+            inner.style.justifyContent = "space-between";
+            inner.style.columnGap = "0px";
+            inner.style.transform = "none";
+          } else {
+            const sx = Math.max(f.minScaleX, (f.activeW / neededW) * 0.995);
+            inner.style.width = "auto";
+            inner.style.columnGap = `${minGapPx.toFixed(2)}px`;
+            inner.style.transform = `scaleX(${sx.toFixed(4)})`;
+          }
+        }
+
+        // Opening page Surah metadata & Basmalah synchronized to uniform pageSz
+        if (sheet._openingMeta) {
+          const om = sheet._openingMeta;
+          const metaSz = pageSz * 0.72;
+          for (const m of om.metaEls) {
+            let sz = metaSz * m.factor;
+            m.el.style.fontSize = `${sz.toFixed(2)}px`;
+            const w = m.el.getBoundingClientRect().width;
+            if (w > om.innerW * 0.94 && w > 0) {
+              sz = sz * ((om.innerW * 0.94) / w) * 0.97;
+              m.el.style.fontSize = `${sz.toFixed(2)}px`;
+            }
+          }
+
+          const bm = om.bmEl;
+          bm.innerHTML = "";
+          const maxBmW = om.activeW * 0.94;
+          const bmAsset = state.basmalahStyle !== "text" ? basmalahCache.get(state.basmalahStyle) : null;
+
+          if (bmAsset) {
+            const ratio = bmAsset.aspect_ratio;
+            const img = document.createElement("img");
+            img.className = "basmalah-svg";
+            img.src = svgDataUri(bmAsset.raw, state.theme);
+            img.dataset.epubSrc = `images/${state.basmalahStyle}.svg`;
+            img.alt = om.pg.basmalah.text_standard;
+            const baseH = Math.min(om.basmalahH * 0.68, maxBmW / ratio);
+            const clampedH = Math.min(baseH * state.fontScale, om.basmalahH * 0.92, maxBmW / ratio);
+            img.style.height = `${clampedH.toFixed(2)}px`;
+            img.style.width = `${(clampedH * ratio).toFixed(2)}px`;
+            bm.appendChild(img);
+          } else {
+            bm.style.fontFamily = `"${om.family}"`;
+            const bmSpan = document.createElement("span");
+            bmSpan.style.fontSize = `${pageSz.toFixed(2)}px`;
+            bmSpan.style.whiteSpace = "nowrap";
+            bmSpan.textContent = filterArabic(om.pg.basmalah[om.textField] || om.pg.basmalah.text_standard);
+            bm.appendChild(bmSpan);
+            const natW = bmSpan.getBoundingClientRect().width;
+            const shrinkR = natW > maxBmW && natW > 0 ? (maxBmW / natW) * 0.97 : 1.0;
+            const bmSz = pageSz * shrinkR;
+            bmSpan.style.fontSize = `${bmSz.toFixed(2)}px`;
+          }
         }
       }
     }
@@ -1194,91 +1537,355 @@
       bar.hidden = false;
     }
 
-    let renderSeq = 0;
-
-    async function render() {
-      if (!dataset) return;
-      const seq = ++renderSeq;
+    function renderNow() {
+      if (!dataset || !basmalahsMeta) return;
       const host = document.getElementById("spread-host");
-
-      // Scale preview sheet comfortably inside stage
       const basePxPerMm = (state.view === "spread12" ? 2.65 : 3.45) * state.zoom;
       const pageNums = state.view === "spread12" ? [1, 2] : [Number(state.view.slice(1))];
       const sheets = [];
       for (const pn of pageNums) {
         const pg = dataset.pages.find((p) => p.page_number === pn);
         if (!pg) continue;
-        const sh = await renderPageSheet(pg, basePxPerMm);
-        if (seq !== renderSeq) return; // Discard stale concurrent render
-        sheets.push(sh);
+        sheets.push(renderPageSheetSync(pg, basePxPerMm));
       }
-
-      if (seq !== renderSeq) return;
       host.classList.toggle("two-up", state.view === "spread12");
       host.replaceChildren(...sheets);
+      // Synchronous two-pass fit in the very same frame — zero flicker or mid-drag jumps!
+      fitSheetsUniformly(sheets);
+    }
 
-      if (document.fonts?.ready) {
-        await document.fonts.ready;
-      }
-      if (seq !== renderSeq) return;
-      requestAnimationFrame(() => {
-        if (seq !== renderSeq) return;
-        sheets.forEach(autoFitSheetLines);
+    function scheduleRender() {
+      if (rafHandle) return;
+      rafHandle = requestAnimationFrame(() => {
+        rafHandle = 0;
+        renderNow();
       });
     }
 
+    let pdfBackendEngine = null; // "chromium" | "typst" | null
+
+    function setExportStatus(msg, isError = false) {
+      const el = document.getElementById("export-status");
+      if (!msg) {
+        el.hidden = true;
+        el.textContent = "";
+        el.classList.remove("error");
+        return;
+      }
+      el.hidden = false;
+      el.textContent = msg;
+      el.classList.toggle("error", isError);
+    }
+
+    function triggerDownload(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+    }
+
+    function buildTypstConfig() {
+      const font = getFontMeta();
+      return {
+        page_width_mm: state.w,
+        page_height_mm: state.h,
+        page_margin_mm: state.marginMm,
+        mirror_binding_mm: state.mirrorBinding ? 4.0 : 0.0,
+        frame_style: state.frame,
+        font_family: font.family,
+        text_field: font.text_field || "text_standard",
+        use_native_qul_glyphs: Boolean(font.use_native_qul_glyphs),
+        theme: state.theme,
+        show_line_rules: state.showRules,
+        show_headers: state.showHeaders,
+        show_margins: state.showMargins,
+        basmalah_style: state.basmalahStyle,
+        diacritics_mode: state.diacritics,
+        font_scale: state.fontScale,
+        line_tightness: state.lineTightness,
+      };
+    }
+
+    function buildAllThreeFittedSheets(pxPerMm = 96 / 25.4) {
+      const scratch = document.createElement("div");
+      scratch.style.position = "fixed";
+      scratch.style.left = "-99999px";
+      scratch.style.top = "0";
+      scratch.style.visibility = "hidden";
+      scratch.style.pointerEvents = "none";
+      const sheets = [];
+      for (const pn of [1, 2, 3]) {
+        const pg = dataset.pages.find((p) => p.page_number === pn);
+        if (!pg) continue;
+        const sh = renderPageSheetSync(pg, pxPerMm);
+        scratch.appendChild(sh);
+        sheets.push(sh);
+      }
+      document.body.appendChild(scratch);
+      fitSheetsUniformly(sheets);
+      return {
+        sheets,
+        cleanup: () => scratch.remove(),
+      };
+    }
+
+    function preparePrintExport() {
+      const host = document.getElementById("print-export-pages");
+      const themeBg = (THEMES[state.theme] || THEMES.eink).bg;
+      document.documentElement.style.setProperty("--print-bg", themeBg);
+      const { sheets, cleanup } = buildAllThreeFittedSheets(96 / 25.4);
+      const wraps = sheets.map((sh) => {
+        const wrap = document.createElement("div");
+        wrap.className = "print-page-wrap";
+        wrap.style.width = `${state.w}mm`;
+        wrap.style.height = `${state.h}mm`;
+        sh.style.width = `${state.w}mm`;
+        sh.style.height = `${state.h}mm`;
+        wrap.appendChild(sh);
+        return wrap;
+      });
+      host.replaceChildren(...wraps);
+      cleanup();
+
+      let styleTag = document.getElementById("dynamic-print-page");
+      if (!styleTag) {
+        styleTag = document.createElement("style");
+        styleTag.id = "dynamic-print-page";
+        document.head.appendChild(styleTag);
+      }
+      styleTag.textContent = `@page { size: ${state.w}mm ${state.h}mm; margin: 0 !important; }`;
+      return { sheetCount: sheets.length, pageCss: styleTag.textContent };
+    }
+
+    async function applyConfigAndPreparePrint(cfg = {}) {
+      if (cfg.page_width_mm !== undefined) state.w = Number(cfg.page_width_mm);
+      if (cfg.page_height_mm !== undefined) state.h = Number(cfg.page_height_mm);
+      if (cfg.page_margin_mm !== undefined) state.marginMm = Number(cfg.page_margin_mm);
+      if (cfg.mirror_binding_mm !== undefined) state.mirrorBinding = Number(cfg.mirror_binding_mm) > 0;
+      if (cfg.frame_style !== undefined) state.frame = String(cfg.frame_style);
+      if (cfg.theme !== undefined) state.theme = String(cfg.theme);
+      if (cfg.basmalah_style !== undefined) state.basmalahStyle = String(cfg.basmalah_style);
+      if (cfg.diacritics_mode !== undefined) state.diacritics = String(cfg.diacritics_mode);
+      if (cfg.font_scale !== undefined) state.fontScale = Number(cfg.font_scale);
+      if (cfg.line_tightness !== undefined) state.lineTightness = Number(cfg.line_tightness);
+      if (cfg.show_line_rules !== undefined) state.showRules = Boolean(cfg.show_line_rules);
+      if (cfg.show_headers !== undefined) state.showHeaders = Boolean(cfg.show_headers);
+      if (cfg.show_margins !== undefined) state.showMargins = Boolean(cfg.show_margins);
+
+      if (cfg.font_id) {
+        const matched = dataset.meta.fonts.find((f) => f.id === cfg.font_id);
+        if (matched) state.fontId = matched.id;
+      } else if (cfg.font_family) {
+        const matched = dataset.meta.fonts.find((f) => f.family === cfg.font_family);
+        if (matched) state.fontId = matched.id;
+      }
+
+      // Ensure the IndoPak Nastaleeq font is loaded before measuring widths.
+      const fm = getFontMeta();
+      await document.fonts.load(`20px "${fm.family}"`);
+      await document.fonts.ready;
+
+      const res = preparePrintExport();
+      const imgs = Array.from(document.querySelectorAll("#print-export-pages img"));
+      await Promise.all(imgs.map((img) => (img.decode ? img.decode().catch(() => {}) : Promise.resolve())));
+      await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      return {
+        ...res,
+        w_mm: state.w,
+        h_mm: state.h,
+        font_id: state.fontId,
+        font_family: fm.family,
+        theme: state.theme,
+      };
+    }
+
+    async function exportEpubBlob() {
+      if (!window.exportFixedLayoutEpub) {
+        throw new Error("EPUB exporter script not loaded");
+      }
+      const { sheets, cleanup } = buildAllThreeFittedSheets(96 / 25.4);
+      try {
+        return await window.exportFixedLayoutEpub({
+          sheets,
+          state,
+          fontMeta: getFontMeta(),
+          dataset,
+          themes: THEMES,
+          svgCache,
+          basmalahCache,
+          pxPerMm: 96 / 25.4,
+        });
+      } finally {
+        cleanup();
+      }
+    }
+
+    async function handleExportPdf() {
+      const btn = document.getElementById("export-pdf-btn");
+      btn.disabled = true;
+      try {
+        if (pdfBackendEngine) {
+          const engineLabel = pdfBackendEngine === "chromium" ? "exact Chromium vector PDF" : "Typst vector PDF";
+          setExportStatus(`Rendering ${engineLabel} (Pages 1–3)…`);
+          const resp = await fetch("/api/export/pdf", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(buildTypstConfig()),
+          });
+          if (!resp.ok) {
+            const err = await resp.json().catch(() => ({ error: `HTTP ${resp.status}` }));
+            throw new Error(err.error || `HTTP ${resp.status}`);
+          }
+          const usedEngine = resp.headers.get("X-PDF-Engine") || pdfBackendEngine;
+          const usedLabel = usedEngine === "chromium" ? "exact Chromium vector PDF" : "Typst vector PDF";
+          const blob = await resp.blob();
+          const fname = `hafezi-mushaf-${state.preset}-${state.frame}-${state.theme}.pdf`;
+          triggerDownload(blob, fname);
+          setExportStatus(`Downloaded ${fname} (${(blob.size / 1024).toFixed(1)} KB · ${state.w} × ${state.h} mm · 3 pages · ${usedLabel}).`);
+        } else {
+          preparePrintExport();
+          setExportStatus(`Using browser Print-to-PDF (${state.w} × ${state.h} mm). Note: macOS Print defaults to Letter/A4 (which adds wide blank margins around Kindle/Phone sizes). Set Margins to "None" & matching paper size, or run: uv run --with pypdf python3 prototype/serve.py for 1-click exact-size vector PDFs.`);
+          const clearPrint = () => {
+            document.getElementById("print-export-pages").replaceChildren();
+            window.removeEventListener("afterprint", clearPrint);
+          };
+          window.addEventListener("afterprint", clearPrint);
+          setTimeout(() => {
+            window.print();
+            setTimeout(clearPrint, 2000);
+          }, 80);
+        }
+      } catch (err) {
+        setExportStatus(`PDF export failed: ${err.message}`, true);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function handleExportEpub() {
+      const btn = document.getElementById("export-epub-btn");
+      btn.disabled = true;
+      try {
+        setExportStatus("Building Fixed-Layout RTL EPUB3 (Pages 1–3)…");
+        const res = await exportEpubBlob();
+        triggerDownload(res.blob, res.filename);
+        setExportStatus(`Downloaded ${res.filename} (${(res.bytes.length / 1024).toFixed(1)} KB · ${res.vw} × ${res.vh} px · Fixed-Layout RTL EPUB3).`);
+      } catch (err) {
+        setExportStatus(`EPUB export failed: ${err.message}`, true);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function probePdfBackend() {
+      const pdfBtn = document.getElementById("export-pdf-btn");
+      try {
+        const resp = await fetch("/api/health", { cache: "no-store" });
+        if (resp.ok) {
+          const j = await resp.json();
+          if (j.ok && (j.engine === "chromium" || j.engine === "typst")) {
+            pdfBackendEngine = j.engine;
+          }
+        }
+      } catch {
+        pdfBackendEngine = null;
+      }
+      pdfBtn.textContent = pdfBackendEngine ? "Export PDF" : "Print PDF (Browser)";
+      if (pdfBackendEngine === "chromium") {
+        pdfBtn.title = "Export exact-size vector PDF matching this HTML preview (Pages 1–3, Headless Chromium)";
+      } else if (pdfBackendEngine === "typst") {
+        pdfBtn.title = "Compile & download exact-size live Typst vector PDF (Pages 1–3)";
+      } else {
+        pdfBtn.title = "Browser Print-to-PDF fallback (run uv run --with pypdf python3 prototype/serve.py for 1-click exact-size vector PDF)";
+      }
+    }
+
+    window.__mushafExportHelpers = {
+      buildTypstConfig,
+      buildAllThreeFittedSheets,
+      preparePrintExport,
+      applyConfigAndPreparePrint,
+      exportEpubBlob,
+    };
+
     function wireControls() {
+      document.getElementById("export-pdf-btn").addEventListener("click", handleExportPdf);
+      document.getElementById("export-epub-btn").addEventListener("click", handleExportEpub);
       document.querySelectorAll("[data-view]").forEach((btn) => {
         btn.addEventListener("click", () => {
           state.view = btn.dataset.view;
           document.querySelectorAll("[data-view]").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
-          render();
+          renderNow();
         });
       });
 
       const presetSel = document.getElementById("preset-select");
       const wRange = document.getElementById("width-range");
       const hRange = document.getElementById("height-range");
+      const mRange = document.getElementById("margin-range");
       const wVal = document.getElementById("width-val");
       const hVal = document.getElementById("height-val");
+      const mVal = document.getElementById("margin-val");
 
       presetSel.addEventListener("change", () => {
         state.preset = presetSel.value;
         const p = PRESETS[state.preset];
         state.w = p.w;
         state.h = p.h;
+        state.marginMm = p.margin;
         wRange.value = String(p.w);
         hRange.value = String(p.h);
+        mRange.value = String(p.margin);
         wVal.textContent = `${p.w} mm`;
         hVal.textContent = `${p.h} mm`;
-        render();
+        mVal.textContent = `${p.margin.toFixed(1)} mm`;
+        renderNow();
       });
 
       wRange.addEventListener("input", () => {
         state.w = Number(wRange.value);
         wVal.textContent = `${state.w} mm`;
-        render();
+        scheduleRender();
       });
       hRange.addEventListener("input", () => {
         state.h = Number(hRange.value);
         hVal.textContent = `${state.h} mm`;
-        render();
+        scheduleRender();
+      });
+      mRange.addEventListener("input", () => {
+        state.marginMm = Number(mRange.value);
+        mVal.textContent = `${state.marginMm.toFixed(1)} mm`;
+        scheduleRender();
       });
       document.getElementById("zoom-range").addEventListener("input", (e) => {
         state.zoom = Number(e.target.value) / 100;
         document.getElementById("zoom-val").textContent = `${e.target.value}%`;
-        render();
+        scheduleRender();
+      });
+      document.getElementById("font-scale-range").addEventListener("input", (e) => {
+        state.fontScale = Number(e.target.value) / 100;
+        document.getElementById("font-scale-val").textContent = `${e.target.value}%`;
+        scheduleRender();
+      });
+      document.getElementById("tightness-range").addEventListener("input", (e) => {
+        state.lineTightness = Number(e.target.value) / 100;
+        document.getElementById("tightness-val").textContent = `${e.target.value}%`;
+        scheduleRender();
       });
 
-      document.getElementById("frame-select").addEventListener("change", (e) => { state.frame = e.target.value; render(); });
-      document.getElementById("font-select").addEventListener("change", (e) => { state.fontId = e.target.value; render(); });
-      document.getElementById("theme-select").addEventListener("change", (e) => { state.theme = e.target.value; render(); });
-      document.getElementById("diacritics-select").addEventListener("change", (e) => { state.diacritics = e.target.value; render(); });
+      document.getElementById("frame-select").addEventListener("change", (e) => { state.frame = e.target.value; renderNow(); });
+      document.getElementById("basmalah-select").addEventListener("change", (e) => { state.basmalahStyle = e.target.value; renderNow(); });
+      document.getElementById("theme-select").addEventListener("change", (e) => { state.theme = e.target.value; renderNow(); });
+      document.getElementById("diacritics-select").addEventListener("change", (e) => { state.diacritics = e.target.value; renderNow(); });
 
-      document.getElementById("toggle-rules").addEventListener("change", (e) => { state.showRules = e.target.checked; render(); });
-      document.getElementById("toggle-headers").addEventListener("change", (e) => { state.showHeaders = e.target.checked; render(); });
-      document.getElementById("toggle-margins").addEventListener("change", (e) => { state.showMargins = e.target.checked; render(); });
-      document.getElementById("toggle-mirror").addEventListener("change", (e) => { state.mirrorMargins = e.target.checked; render(); });
+      document.getElementById("toggle-rules").addEventListener("change", (e) => { state.showRules = e.target.checked; renderNow(); });
+      document.getElementById("toggle-headers").addEventListener("change", (e) => { state.showHeaders = e.target.checked; renderNow(); });
+      document.getElementById("toggle-margins").addEventListener("change", (e) => { state.showMargins = e.target.checked; renderNow(); });
+      document.getElementById("toggle-mirror").addEventListener("change", (e) => { state.mirrorBinding = e.target.checked; renderNow(); });
 
       document.getElementById("copy-word-btn").addEventListener("click", async () => {
         await navigator.clipboard?.writeText(state.selectedText);
@@ -1294,9 +1901,10 @@
     }
 
     (async () => {
-      dataset = await fetch("../data/pages_1_3.json").then((r) => r.json());
+      await preloadAllAssets();
+      await probePdfBackend();
       wireControls();
-      await render();
+      renderNow();
     })();
   </script>
 </body>

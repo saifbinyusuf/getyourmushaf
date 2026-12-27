@@ -1,31 +1,42 @@
 // Parametric 15-Line Hafezi Qur'an Vector Template (Pages 1-3 Prototype)
-// Uses 9-slice SVG borders, native HarfBuzz Indo-Pak shaping, and per-line zero-wrap justification.
+// Sources directly from QUL indopak-qudratullah-json/{1,2,3}.json.
+// Centered pages by default; page_margin_mm zooms the Mushaf; font_scale & line_tightness tune density.
+// Two-pass uniform page-fit typography ensures all lines on a page (and both opening pages)
+// share one consistent font size and respond smoothly across the full font_scale range.
 
 #let data = json("../data/pages_1_3.json")
+#let basmalahs-meta = json("../svg/ornaments/basmalahs.json")
 
 #let cfg-raw = sys.inputs.at("config", default: "{}")
 #let cfg = json(bytes(cfg-raw))
 
 #let page-w = cfg.at("page_width_mm", default: 148) * 1mm
 #let page-h = cfg.at("page_height_mm", default: 210) * 1mm
-#let margin-top = cfg.at("margin_top_mm", default: 12) * 1mm
-#let margin-bottom = cfg.at("margin_bottom_mm", default: 11) * 1mm
-#let margin-inner = cfg.at("margin_inner_mm", default: 9) * 1mm
-#let margin-outer = cfg.at("margin_outer_mm", default: 13) * 1mm
-#let mirror-margins = cfg.at("mirror_margins", default: true)
+#let page-margin = cfg.at("page_margin_mm", default: 7.5) * 1mm
+#let mirror-binding = cfg.at("mirror_binding_mm", default: 0) * 1mm
 
 #let frame-style = cfg.at("frame_style", default: "classic") // classic | modern | minimal | borderless
 #let font-family = cfg.at("font_family", default: "AlQuran IndoPak by QuranWBW")
-#let text-field = cfg.at("text_field", default: "text_raw") // text_raw | text_standard
+#let text-field = cfg.at("text_field", default: "text_qul") // text_qul | text_standard
+#let use-native-qul = cfg.at("use_native_qul_glyphs", default: true)
 #let theme-name = cfg.at("theme", default: "eink") // eink | sepia | dark
 
 #let show-line-rules = cfg.at("show_line_rules", default: true)
 #let show-headers = cfg.at("show_headers", default: true)
 #let show-margins = cfg.at("show_margins", default: true)
+#let basmalah-style = if "basmalah_style" in cfg {
+  cfg.at("basmalah_style")
+} else if cfg.at("calligraphic_basmalah", default: true) {
+  basmalahs-meta.default
+} else {
+  "text"
+}
 #let diacritics-mode = cfg.at("diacritics_mode", default: "full") // full | no-waqf | hifz-blank
 #let base-font-scale = cfg.at("font_scale", default: 1.0)
+#let line-tightness = cfg.at("line_tightness", default: 1.0) // 0.80..1.15 (smaller = tighter lines)
 
 #let clamp-len(v, lo, hi) = calc.max(lo, calc.min(hi, v))
+#let scale-t = calc.max(0.0, calc.min(1.0, (base-font-scale - 1.0) / 0.30))
 
 // Color theme palette
 #let themes = (
@@ -46,22 +57,20 @@
   bytes(themed)
 }
 
-// Normalize Eastern Arabic-Indic digits (0660-0669) -> Extended Arabic-Indic / Indo-Pak (06F0-06F9)
-// because AlQuran IndoPak, PDMS Saleem, and Al Qalam have EMPTY outlines for 0660-0669.
-// Noorehuda uses plain digits at 0660-0669 (its 06F0-06F9 include built-in circles).
+// Build themed map of all normalized Basmalah SVGs from basmalahs.json
+#let basmalah-assets = (:)
+#for item in basmalahs-meta.items {
+  basmalah-assets.insert(item.id, (
+    svg: load-themed-svg("../svg/ornaments/" + item.file),
+    ratio: item.aspect_ratio,
+  ))
+}
+
+// Digit normalization for header/footer/surah metadata & vector medallions
 #let eastern-to-urdu(s) = {
   s.replace("٠", "۰").replace("١", "۱").replace("٢", "۲").replace("٣", "۳").replace("٤", "۴").replace("٥", "۵").replace("٦", "۶").replace("٧", "۷").replace("٨", "۸").replace("٩", "۹")
 }
-#let urdu-to-eastern(s) = {
-  s.replace("۰", "٠").replace("۱", "١").replace("۲", "٢").replace("۳", "٣").replace("۴", "٤").replace("۵", "٥").replace("۶", "٦").replace("۷", "٧").replace("۸", "٨").replace("۹", "٩")
-}
-#let fmt-digits(s) = {
-  if font-family == "noorehuda" {
-    urdu-to-eastern(s)
-  } else {
-    eastern-to-urdu(s)
-  }
-}
+#let fmt-digits(s) = eastern-to-urdu(s)
 
 #let svg-packs = (
   classic-opening: (
@@ -69,8 +78,8 @@
     edge-h: load-themed-svg("../svg/frames/classic-opening/edge-h.svg"),
     edge-v: load-themed-svg("../svg/frames/classic-opening/edge-v.svg"),
     rule-inset-ratio: 0.97,
-    text-inset-ratio: 1.07,
-    tile-divisor: 7.4,
+    text-inset-ratio: 1.04,
+    tile-divisor: 6.4,
   ),
   classic-body: (
     corner: load-themed-svg("../svg/frames/classic-body/corner.svg"),
@@ -90,45 +99,45 @@
   ),
 )
 
-// Unicode diacritic/waqf stripping for study modes
-#let waqf-re = regex("[\u{06D6}-\u{06DC}\u{06DF}-\u{06E4}\u{06E7}-\u{06E8}\u{06EA}-\u{06ED}\u{E000}-\u{F8FF}]")
-#let harakat-re = regex("[\u{0610}-\u{061A}\u{064B}-\u{065F}\u{0670}\u{06D6}-\u{06DC}\u{06DF}-\u{06E4}\u{06E7}-\u{06E8}\u{06EA}-\u{06ED}\u{E000}-\u{F8FF}]")
+// Unicode diacritic/waqf stripping for study modes (preserves QUL U+F500..U+F61E ayah medallions & U+06DF)
+#let waqf-re = regex("[\u{0614}\u{0615}\u{0617}\u{06D6}-\u{06DC}\u{06E0}-\u{06E4}\u{06E7}-\u{06E8}\u{06EA}-\u{06ED}\u{F620}-\u{F8FF}]")
+#let harakat-re = regex("[\u{0610}-\u{061A}\u{064B}-\u{065F}\u{0670}\u{06D6}-\u{06DC}\u{06E0}-\u{06E4}\u{06E7}-\u{06E8}\u{06EA}-\u{06ED}\u{F620}-\u{F8FF}]")
+
+// Strip space immediately before the 19 GPOS-positioned waqf marks (patched font positions them directly)
+#let waqf-pre-space-re = regex("\s+([\u{0610}\u{0614}\u{0615}\u{0617}\u{065A}\u{06D6}-\u{06DB}\u{06E0}\u{06E3}\u{06E5}\u{06E6}\u{06E9}-\u{06EC}])")
 
 #let filter-arabic(s) = {
   if diacritics-mode == "no-waqf" {
-    s.replace(waqf-re, "").trim()
+    s.replace(waqf-re, "").replace(regex("\\s+"), " ").trim()
   } else if diacritics-mode == "hifz-blank" {
-    s.replace(harakat-re, "").trim()
+    s.replace(harakat-re, "").replace(regex("\\s+"), " ").trim()
   } else {
-    s
+    s.replace(waqf-pre-space-re, m => m.captures.at(0))
   }
 }
 
 // Render 9-slice SVG border cleanly at exact frame dimensions (fw, fh)
 #let draw-9slice(pack-key, fw, fh) = {
   let pack = svg-packs.at(pack-key)
-  let approx-tile = fw / pack.tile-divisor
+  let approx-tile = calc.min(fw / pack.tile-divisor, fh / 3.5)
   let nx = calc.max(2, int(calc.round((fw - 2 * approx-tile) / approx-tile)))
   let tile-w = fw / (nx + 2)
   let inner-h = fh - 2 * tile-w
-  let ny = calc.max(2, int(calc.round(inner-h / tile-w)))
+  let ny = calc.max(1, int(calc.round(inner-h / tile-w)))
   let tile-h = inner-h / ny
 
   box(width: fw, height: fh)[
-    // 4 Corners (strictly square tile-w x tile-w)
     #place(top + left, dx: 0pt, dy: 0pt, image(pack.corner, format: "svg", width: tile-w, height: tile-w, fit: "stretch"))
     #place(top + right, dx: 0pt, dy: 0pt, rotate(90deg, origin: center, image(pack.corner, format: "svg", width: tile-w, height: tile-w, fit: "stretch")))
     #place(bottom + right, dx: 0pt, dy: 0pt, rotate(180deg, origin: center, image(pack.corner, format: "svg", width: tile-w, height: tile-w, fit: "stretch")))
     #place(bottom + left, dx: 0pt, dy: 0pt, rotate(270deg, origin: center, image(pack.corner, format: "svg", width: tile-w, height: tile-w, fit: "stretch")))
 
-    // Top & bottom repeating horizontal tiles
     #for i in range(nx) {
       let x = tile-w + i * tile-w
       place(top + left, dx: x, dy: 0pt, image(pack.edge-h, format: "svg", width: tile-w, height: tile-w, fit: "stretch"))
       place(bottom + left, dx: x, dy: 0pt, rotate(180deg, origin: center, image(pack.edge-h, format: "svg", width: tile-w, height: tile-w, fit: "stretch")))
     }
 
-    // Left & right repeating vertical tiles
     #for j in range(ny) {
       let y = tile-w + j * tile-h
       place(top + left, dx: 0pt, dy: y, image(pack.edge-v, format: "svg", width: tile-w, height: tile-h, fit: "stretch"))
@@ -138,7 +147,7 @@
 }
 
 // Compute frame geometry metrics for any preset
-#let frame-metrics(layout-kind, fw) = {
+#let frame-metrics(layout-kind, fw, fh) = {
   if frame-style == "borderless" {
     (pack: none, rule-inset: 0pt, text-inset-x: 0.5mm, text-inset-y: 0.5mm)
   } else if frame-style == "minimal" {
@@ -152,7 +161,7 @@
       "classic-body"
     }
     let pack = svg-packs.at(pack-key)
-    let approx-tile = fw / pack.tile-divisor
+    let approx-tile = calc.min(fw / pack.tile-divisor, fh / 3.5)
     let nx = calc.max(2, int(calc.round((fw - 2 * approx-tile) / approx-tile)))
     let tile-w = fw / (nx + 2)
     (
@@ -165,51 +174,52 @@
   }
 }
 
-// Crisp vector ayah medallion (looks authentic and uniform across all fonts)
-// Uses top-edge/bottom-edge: "bounds" so digits sit mathematically dead-center regardless of font metrics!
-#let ayah-medallion(num-str, sz, ends-ruku: false) = {
-  let clean-num = fmt-digits(num-str)
-  let d = sz * 0.94
-  let stroke-w = calc.max(0.45pt, sz * 0.052)
+// Plain-ink waqf/ruku cap (ع or م) positioned neatly above ayah medallions — NO white-in-black box!
+#let plain-waqf-cap(label-str, sz, dy-offset) = {
+  place(top + center, dy: dy-offset, text(
+    font: font-family,
+    size: sz * 0.44,
+    fill: col-ink,
+    top-edge: "bounds",
+    bottom-edge: "bounds",
+    dir: rtl,
+    lang: "ar",
+    label-str,
+  ))
+}
+
+// Crisp vector ayah medallion (kept only as a fallback when native QUL glyphs are disabled)
+#let ayah-medallion(num-str, sz, ends-ruku: false, waqf-lazim: false, is-blank: false) = {
+  let clean-num = if is-blank { "" } else { fmt-digits(num-str) }
+  let d = sz * 0.90
+  let stroke-w = calc.max(0.45pt, sz * 0.050)
   let inner-w = calc.max(0.28pt, sz * 0.024)
   let is-multi = clean-num.clusters().len() >= 2
-  // Font-aware digit sizing (PDMS Saleem's 06F* digits are authored at ~0.35x scale for small inline ayah signs)
-  let digit-factor = if font-family == "_PDMS_Saleem_QuranFont" {
-    if is-multi { 1.15 } else { 1.45 }
-  } else if font-family == "noorehuda" {
-    if is-multi { 0.42 } else { 0.52 }
-  } else {
-    if is-multi { 0.62 } else { 0.78 }
-  }
+  let digit-factor = if is-multi { 0.60 } else { 0.74 }
   let digit-sz = sz * digit-factor
+  let show-cap = diacritics-mode == "full"
   box(width: d, height: d, baseline: 18%)[
     #place(center + horizon, circle(radius: d / 2, fill: col-bg, stroke: stroke-w + col-ink))
     #place(center + horizon, circle(radius: d / 2 - stroke-w * 1.45, fill: none, stroke: inner-w + col-ink))
-    // Tiny cardinal finials matching Hafezi print medallion
-    #place(top + center, dy: -stroke-w * 0.85, circle(radius: stroke-w * 0.62, fill: col-ink))
-    #place(bottom + center, dy: stroke-w * 0.85, circle(radius: stroke-w * 0.62, fill: col-ink))
-    #place(center + horizon, text(
-      font: font-family,
-      size: digit-sz,
-      fill: col-ink,
-      weight: "regular",
-      top-edge: "bounds",
-      bottom-edge: "bounds",
-      dir: rtl,
-      lang: "ar",
-      clean-num,
-    ))
-    #if ends-ruku {
-      place(top + center, dy: -sz * 0.50, text(
+    #place(top + center, dy: -stroke-w * 0.85, circle(radius: stroke-w * 0.60, fill: col-ink))
+    #place(bottom + center, dy: stroke-w * 0.85, circle(radius: stroke-w * 0.60, fill: col-ink))
+    #if not is-blank {
+      place(center + horizon, text(
         font: font-family,
-        size: sz * 0.46,
+        size: digit-sz,
         fill: col-ink,
+        weight: "regular",
         top-edge: "bounds",
         bottom-edge: "bounds",
         dir: rtl,
         lang: "ar",
-        "ع",
+        clean-num,
       ))
+    }
+    #if show-cap and ends-ruku {
+      plain-waqf-cap("ع", sz, -sz * 0.40)
+    } else if show-cap and waqf-lazim {
+      plain-waqf-cap("م", sz, -sz * 0.36)
     }
   ]
 }
@@ -221,18 +231,28 @@
   while i < words.len() {
     let w = words.at(i)
     if w.char_type == "end" {
-      clusters.push((kind: "end", num: w.at("display_number", default: w.text_raw), ruku: w.at("ends_ruku", default: false)))
+      clusters.push((
+        kind: "end",
+        end-qul: filter-arabic(w.text_qul),
+        num: w.at("display_number", default: ""),
+        is-blank: w.at("is_blank_end", default: false),
+        ruku: w.at("ends_ruku", default: false),
+        waqf-lazim: w.at("has_waqf_lazim", default: false),
+      ))
       i += 1
     } else {
-      let raw-t = w.at(text-field, default: w.text_raw)
+      let raw-t = w.at(text-field, default: w.text_standard)
       let t = filter-arabic(raw-t)
       if i + 1 < words.len() and words.at(i + 1).char_type == "end" {
         let ew = words.at(i + 1)
         clusters.push((
           kind: "word-end",
           text: t,
-          num: ew.at("display_number", default: ew.text_raw),
+          end-qul: filter-arabic(ew.text_qul),
+          num: ew.at("display_number", default: ""),
+          is-blank: ew.at("is_blank_end", default: false),
           ruku: ew.at("ends_ruku", default: false),
+          waqf-lazim: ew.at("has_waqf_lazim", default: false),
         ))
         i += 2
       } else {
@@ -244,75 +264,166 @@
   clusters
 }
 
-#let render-cluster(c, sz) = {
-  let t-style = (font: font-family, size: sz, fill: col-ink, dir: rtl, lang: "ar")
-  if c.kind == "word" {
-    box(text(..t-style, c.text))
-  } else if c.kind == "end" {
-    ayah-medallion(c.num, sz, ends-ruku: c.ruku)
+#let render-end-token(c, sz) = {
+  let show-cap = diacritics-mode == "full"
+  if use-native-qul {
+    box(baseline: 0pt)[
+      #text(font: font-family, size: sz, fill: col-ink, dir: rtl, lang: "ar", c.end-qul)
+      #if show-cap and c.ruku {
+        plain-waqf-cap("ع", sz * (0.36 / 0.44), sz * 0.14)
+      } else if show-cap and c.waqf-lazim {
+        plain-waqf-cap("م", sz, sz * 0.22)
+      }
+    ]
   } else {
-    // Keep ayah circle nestled close to the final word of the verse
-    box(stack(dir: rtl, spacing: sz * 0.14,
-      text(..t-style, c.text),
-      ayah-medallion(c.num, sz, ends-ruku: c.ruku),
+    ayah-medallion(c.num, sz, ends-ruku: c.ruku, waqf-lazim: c.waqf-lazim, is-blank: c.is-blank)
+  }
+}
+
+#let overhanging-waqf-re = regex("[\u{0610}\u{0614}\u{0615}\u{0617}\u{065A}\u{06D6}-\u{06DB}\u{06E0}\u{06E3}\u{06E5}\u{06E6}\u{06E9}-\u{06EC}]")
+#let wide-overhanging-waqf-re = regex("[\u{06D6}\u{06E0}\u{06E5}\u{06E9}\u{06EA}\u{06EB}]")
+
+#let render-word-text(t, sz) = {
+  let t-style = (
+    font: font-family,
+    size: sz,
+    fill: col-ink,
+    dir: rtl,
+    lang: "ar",
+    top-edge: "ascender",
+    bottom-edge: "descender",
+  )
+  if t.contains(wide-overhanging-waqf-re) {
+    box(inset: (left: sz * 0.36), text(..t-style, t))
+  } else if t.contains(overhanging-waqf-re) {
+    box(inset: (left: sz * 0.27), text(..t-style, t))
+  } else {
+    box(text(..t-style, t))
+  }
+}
+
+#let render-cluster(c, sz) = {
+  if c.kind == "word" {
+    render-word-text(c.text, sz)
+  } else if c.kind == "end" {
+    render-end-token(c, sz)
+  } else {
+    let gap = if use-native-qul { sz * 0.08 } else { sz * 0.13 }
+    box(stack(dir: rtl, spacing: gap,
+      render-word-text(c.text, sz),
+      render-end-token(c, sz),
     ))
   }
 }
 
-// Measure & render one strictly single-line justified RTL line (NEVER wraps!)
-#let render-mushaf-line(words, max-w, slot-h, target-sz, is-centered: false) = context {
+// Pass 1: compute a single uniform page font size across the provided lines (call inside `context`).
+#let compute-uniform-page-sz(
+  all-lines,
+  base-w,
+  active-w,
+  slot-h-ref,
+  actual-slot-h,
+  base-gap-ratio,
+  active-gap-ratio,
+  min-scale-x,
+  is-opening,
+) = {
+  let ref-sz = 20pt
+  let min-base-fit = 9999pt
+  let min-active-fit = 9999pt
+
+  for ln in all-lines {
+    let clusters = build-clusters(ln.words)
+    let n = clusters.len()
+    let raw-w = 0pt
+    for c in clusters {
+      raw-w += measure(render-cluster(c, ref-sz)).width
+    }
+    let base-needed = raw-w + (if n > 1 { (n - 1) * ref-sz * base-gap-ratio } else { 0pt })
+    let active-needed = raw-w + (if n > 1 { (n - 1) * ref-sz * active-gap-ratio } else { 0pt })
+    if base-needed > 0pt {
+      let bf = ref-sz * (base-w / base-needed) * 0.99
+      if bf < min-base-fit { min-base-fit = bf }
+    }
+    if active-needed > 0pt {
+      let af = ref-sz * (active-w / active-needed) * 0.97
+      if af < min-active-fit { min-active-fit = af }
+    }
+  }
+
+  let slot-cap-factor = if is-opening { 0.72 } else { 0.74 }
+  let base-sz = calc.min(min-base-fit * 1.02, slot-h-ref * slot-cap-factor)
+  let max-uniform-sz = calc.min(min-active-fit / min-scale-x, actual-slot-h * 0.78)
+  calc.min(base-sz * base-font-scale, max-uniform-sz)
+}
+
+// Pass 2: render one strictly single-line RTL Mushaf line at uniform `page-sz`.
+// Uses full justification when it fits naturally, and gentle optical horizontal condensation
+// (clamped to `min-scale-x`) only when needed — never shrinks font size inconsistently per line.
+#let render-mushaf-line-uniform(words, max-w, slot-h, page-sz, is-centered: false, active-gap-ratio: 0.12, min-scale-x: 0.82) = {
   let clusters = build-clusters(words)
   let n = clusters.len()
-  let sz = target-sz
-  let min-gap = sz * 0.16
-
-  let measure-total(s) = {
-    let total = 0pt
-    for c in clusters {
-      total += measure(render-cluster(c, s)).width
-    }
-    total
+  let natural-w = 0pt
+  for c in clusters {
+    natural-w += measure(render-cluster(c, page-sz)).width
   }
-
-  let natural-w = measure-total(sz)
+  let min-gap = page-sz * active-gap-ratio
   let min-needed = natural-w + (if n > 1 { (n - 1) * min-gap } else { 0pt })
 
-  // Shrink ONLY this line if denser than frame width so it NEVER wraps
-  if min-needed > max-w {
-    let ratio = max-w / min-needed
-    sz = sz * ratio * 0.985
-    min-gap = sz * 0.13
-    natural-w = measure-total(sz)
-    // One safety refinement pass for non-linear font hinting
-    let needed2 = natural-w + (if n > 1 { (n - 1) * min-gap } else { 0pt })
-    if needed2 > max-w {
-      sz = sz * (max-w / needed2) * 0.985
-      natural-w = measure-total(sz)
+  let inner = if is-centered or n <= 1 {
+    let center-gap = page-sz * 0.22
+    let c-needed = natural-w + (if n > 1 { (n - 1) * center-gap } else { 0pt })
+    let line-stack = stack(dir: rtl, spacing: center-gap, ..clusters.map(c => render-cluster(c, page-sz)))
+    if c-needed > max-w and c-needed > 0pt {
+      let sx = calc.max(min-scale-x, (max-w / c-needed) * 0.995)
+      scale(x: sx * 100%, y: 100%, reflow: true, line-stack)
+    } else {
+      line-stack
     }
-  }
-
-  let box-content = if is-centered or n <= 1 {
-    align(center + horizon, stack(dir: rtl, spacing: sz * 0.25, ..clusters.map(c => render-cluster(c, sz))))
+  } else if min-needed <= max-w {
+    let gap = (max-w - natural-w) / (n - 1)
+    stack(dir: rtl, spacing: gap, ..clusters.map(c => render-cluster(c, page-sz)))
   } else {
-    let gap = calc.max(0.4pt, (max-w - natural-w) / (n - 1))
-    align(center + horizon, stack(dir: rtl, spacing: gap, ..clusters.map(c => render-cluster(c, sz))))
+    let sx = calc.max(min-scale-x, (max-w / min-needed) * 0.995)
+    let line-stack = stack(dir: rtl, spacing: min-gap, ..clusters.map(c => render-cluster(c, page-sz)))
+    scale(x: sx * 100%, y: 100%, reflow: true, line-stack)
   }
 
-  box(width: max-w, height: slot-h, box-content)
+  box(width: max-w, height: slot-h, align(center + horizon, move(dy: -slot-h * 0.04, inner)))
+}
+
+// Fit a single-line content block strictly inside max-w (scales like a zoom, NEVER wraps!)
+#let fit-single-line-text(content-str, font-val, max-w, target-sz) = {
+  let sz = target-sz
+  let w = measure(text(font: font-val, size: sz, dir: rtl, lang: "ar", content-str)).width
+  if w > max-w and w > 0pt {
+    sz = sz * (max-w / w) * 0.97
+  }
+  text(font: font-val, size: sz, fill: col-ink, dir: rtl, lang: "ar", content-str)
 }
 
 // 3-tier vertical Ruku 'ع' annotation used in traditional Hafezi prints
 #let ruku-stamp(tiers, sz) = {
   let num-sz = sz * 0.72
   box[
-    #stack(dir: ttb, spacing: sz * 0.10,
+    #stack(dir: ttb, spacing: sz * 0.08,
       align(center, text(font: font-family, size: num-sz, fill: col-ink, dir: rtl, lang: "ar", fmt-digits(tiers.at(0)))),
-      align(center, text(font: font-family, size: sz * 1.18, fill: col-ink, dir: rtl, lang: "ar", "ع")),
+      align(center, text(font: font-family, size: sz * 1.15, fill: col-ink, dir: rtl, lang: "ar", "ع")),
       align(center, text(font: font-family, size: num-sz, fill: col-ink, dir: rtl, lang: "ar", fmt-digits(tiers.at(1)))),
-      align(center, line(length: sz * 0.95, stroke: 0.45pt + col-ink)),
+      align(center, line(length: sz * 0.90, stroke: 0.45pt + col-ink)),
       align(center, text(font: font-family, size: num-sz, fill: col-ink, dir: rtl, lang: "ar", fmt-digits(tiers.at(2)))),
     )
   ]
+}
+
+// Collect all opening-page lines once so Page 1 & Page 2 always share identical uniform sizing.
+#let all-opening-lines = ()
+#for p in data.pages {
+  if p.layout_kind == "opening" {
+    for ln in p.lines {
+      all-opening-lines.push(ln)
+    }
+  }
 }
 
 // Global document setup
@@ -331,24 +442,26 @@
   }
 
   let is-odd = calc.rem(pg.page_number, 2) == 1
-  // Mirrored margins: odd (right-hand) page puts wider margin on outer RIGHT; even (left-hand) on outer LEFT
-  let m-left = if mirror-margins and not is-odd { margin-outer } else if not mirror-margins { margin-outer } else { margin-inner }
-  let m-right = if mirror-margins and is-odd { margin-outer } else if not mirror-margins { margin-inner } else { margin-inner }
+  // Dead-centered by default! Symmetric slim side-pad holds margin markers snugly right beside the frame.
+  let side-pad = if show-margins { clamp-len(page-w * 0.036, 3.6mm, 5.2mm) } else { 0pt }
+  let bind-left = if mirror-binding > 0pt and is-odd { mirror-binding } else { 0pt }
+  let bind-right = if mirror-binding > 0pt and not is-odd { mirror-binding } else { 0pt }
+  let m-left = page-margin + side-pad + bind-left
+  let m-right = page-margin + side-pad + bind-right
 
   let is-opening = pg.layout_kind == "opening"
-  let header-reserve = if show-headers and not is-opening { calc.max(5.5mm, page-h * 0.036) } else { 0pt }
-  let footer-reserve = if show-headers and not is-opening { calc.max(5.0mm, page-h * 0.032) } else { 0pt }
+  // Safe header & footer bands hugging tightly beside frame edges with room for IndoPak ascent
+  let header-reserve = if show-headers and not is-opening { clamp-len(page-h * 0.034, 4.6mm, 6.4mm) } else { 0pt }
+  let footer-reserve = if show-headers and not is-opening { clamp-len(page-h * 0.028, 4.0mm, 5.6mm) } else { 0pt }
 
   let fw = page-w - m-left - m-right
-  let fh = page-h - margin-top - margin-bottom - header-reserve - footer-reserve
+  let fh = page-h - 2 * page-margin - header-reserve - footer-reserve
   let frame-x = m-left
-  let frame-y = margin-top + header-reserve
+  let frame-y = page-margin + header-reserve
 
-  let fm = frame-metrics(pg.layout_kind, fw)
+  let fm = frame-metrics(pg.layout_kind, fw, fh)
   let rule-x = frame-x + fm.rule-inset
   let rule-w = fw - 2 * fm.rule-inset
-  let text-x = frame-x + fm.text-inset-x
-  let text-w = fw - 2 * fm.text-inset-x
   let text-y = frame-y + fm.text-inset-y
   let text-h = fh - 2 * fm.text-inset-y
 
@@ -373,135 +486,225 @@
     )
   }
 
-  // 2. Top running header & bottom footer (body pages)
-  let meta-font = (font-family, "_PDMS_Saleem_QuranFont")
-  let hdr-digit-font = if font-family == "_PDMS_Saleem_QuranFont" { ("AlQuran IndoPak by QuranWBW", font-family) } else { meta-font }
+  // 2. Top running header & bottom footer (body pages, hugging tightly right against border)
+  let hdr-digit-font = font-family
   if show-headers and not is-opening and pg.header != none {
-    let hdr-sz = clamp-len(fw * 0.068, 7.2pt, 13.5pt)
-    place(top + left, dx: frame-x + 2.0mm, dy: margin-top - 0.6mm,
-      box(width: fw - 4.0mm, height: header-reserve, [
-        #place(left + horizon, text(font: hdr-digit-font, size: hdr-sz, fill: col-ink, dir: rtl, lang: "ar", fmt-digits(pg.header.left)))
-        #place(center + horizon, text(font: hdr-digit-font, size: hdr-sz * 1.12, fill: col-ink, dir: rtl, lang: "ar", fmt-digits(pg.header.center)))
-        #place(right + horizon, text(font: hdr-digit-font, size: hdr-sz, fill: col-ink, dir: rtl, lang: "ar", fmt-digits(pg.header.right)))
+    let hdr-sz = calc.min(clamp-len(fw * 0.058, 6.4pt, 12.0pt), header-reserve * 0.58)
+    place(top + left, dx: frame-x + 1.5mm, dy: page-margin,
+      box(width: fw - 3.0mm, height: header-reserve - 0.5mm, [
+        #place(left + bottom, text(font: hdr-digit-font, size: hdr-sz, fill: col-ink, top-edge: "bounds", bottom-edge: "bounds", dir: rtl, lang: "ar", eastern-to-urdu(pg.header.left)))
+        #place(center + bottom, text(font: hdr-digit-font, size: hdr-sz * 1.10, fill: col-ink, top-edge: "bounds", bottom-edge: "bounds", dir: rtl, lang: "ar", eastern-to-urdu(pg.header.center)))
+        #place(right + bottom, text(font: hdr-digit-font, size: hdr-sz, fill: col-ink, top-edge: "bounds", bottom-edge: "bounds", dir: rtl, lang: "ar", eastern-to-urdu(pg.header.right)))
       ])
     )
   }
   if show-headers and not is-opening and pg.footer != none {
-    let ftr-sz = clamp-len(fw * 0.064, 6.8pt, 12.5pt)
+    let ftr-sz = calc.min(clamp-len(fw * 0.054, 6.2pt, 11.2pt), footer-reserve * 0.60)
     place(top + left, dx: frame-x, dy: frame-y + fh + 0.5mm,
-      box(width: fw, height: footer-reserve,
-        align(center + horizon, text(font: hdr-digit-font, size: ftr-sz, fill: col-ink, dir: rtl, lang: "ar", fmt-digits(pg.footer)))
+      box(width: fw, height: footer-reserve - 0.5mm,
+        align(center + top, text(font: hdr-digit-font, size: ftr-sz, fill: col-ink, top-edge: "bounds", bottom-edge: "bounds", dir: rtl, lang: "ar", eastern-to-urdu(pg.footer)))
       )
     )
   }
 
   // 3. Page body: opening (Pages 1 & 2) vs standard 15-line body (Page 3)
   if is-opening {
-    let surah-h = text-h * 0.28
+    let inner-x = frame-x + fm.rule-inset
+    let inner-w = fw - 2 * fm.rule-inset
+    // Dynamic horizontal breathing room: relaxes smoothly from 5.5% down to 2.2% as font_scale grows 100% -> 130%
+    let base-gutter = inner-w * 0.055
+    let active-gutter = inner-w * (0.055 - 0.033 * scale-t)
+    let base-col-w = inner-w - 2 * base-gutter
+    let active-col-w = inner-w - 2 * active-gutter
+    let col-x = inner-x + active-gutter
+
+    let base-gap-ratio = 0.20
+    let active-gap-ratio = 0.20 - 0.09 * scale-t
+    let min-scale-x = 0.84
+
+    // Decouple slot-h-ref from line-tightness so tightening spacing doesn't shrink font size unnecessarily
+    let slot-h-ref = (text-h * 0.45) / pg.total_lines
+    let lines-area-h = text-h * 0.45 * line-tightness
+    let actual-slot-h = lines-area-h / pg.total_lines
     let basmalah-h = text-h * 0.145
-    let lines-area-h = text-h - surah-h - basmalah-h
-    let slot-h = lines-area-h / pg.total_lines
-
-    // Estimate base font size from line height & frame width
-    let target-sz = calc.min(slot-h * 0.58, text-w / 8.8) * base-font-scale
-
-    // Upper centered 3-line Surah metadata block (swap ASCII parens to ornate-safe glyphs via fallback)
-    let meta-sz = target-sz * 0.78
-    let title-clean = fmt-digits(pg.surah_block.title_line).replace("(", "﴾").replace(")", "﴿")
-    place(top + left, dx: text-x, dy: text-y + surah-h * 0.22,
-      box(width: text-w, height: surah-h * 0.68,
-        align(center + horizon, stack(dir: ttb, spacing: meta-sz * 0.45,
-          text(font: hdr-digit-font, size: meta-sz * 0.92, fill: col-ink, dir: rtl, lang: "ar", fmt-digits(pg.surah_block.ayahs_label)),
-          text(font: hdr-digit-font, size: meta-sz * 1.15, fill: col-ink, dir: rtl, lang: "ar", title-clean),
-          text(font: hdr-digit-font, size: meta-sz * 0.92, fill: col-ink, dir: rtl, lang: "ar", fmt-digits(pg.surah_block.rukus_label)),
-        ))
-      )
-    )
-
-    // Centered Basmalah above Line 1
-    let basmalah-txt = filter-arabic(pg.basmalah.at(text-field, default: pg.basmalah.text_raw))
-    place(top + left, dx: text-x, dy: text-y + surah-h,
-      box(width: text-w, height: basmalah-h,
-        align(center + horizon, text(font: font-family, size: target-sz * 1.10, fill: col-ink, dir: rtl, lang: "ar", basmalah-txt))
-      )
-    )
-
-    // Top rule above Line 1 (just like the scan!)
+    let remaining-h = text-h - lines-area-h - basmalah-h
+    let surah-h = remaining-h * 0.78
     let lines-y0 = text-y + surah-h + basmalah-h
+
+    // Top rule above Line 1 (inset cleanly inside white side gutters!)
     if show-line-rules {
-      place(top + left, dx: rule-x, dy: lines-y0,
-        line(length: rule-w, stroke: 0.48pt + col-rule)
+      place(top + left, dx: col-x, dy: lines-y0,
+        line(length: active-col-w, stroke: 0.48pt + col-rule)
       )
     }
 
-    // 7 ruled verse lines
-    for (li, ln) in pg.lines.enumerate() {
-      let ly = lines-y0 + li * slot-h
-      place(top + left, dx: text-x, dy: ly,
-        render-mushaf-line(ln.words, text-w, slot-h, target-sz, is-centered: ln.is_centered)
+    // Two-pass uniform page-fit typography shared across Pages 1 & 2
+    context {
+      let page-sz = compute-uniform-page-sz(
+        all-opening-lines,
+        base-col-w,
+        active-col-w,
+        slot-h-ref,
+        actual-slot-h,
+        base-gap-ratio,
+        active-gap-ratio,
+        min-scale-x,
+        true,
       )
-      if show-line-rules {
-        place(top + left, dx: rule-x, dy: ly + slot-h,
-          line(length: rule-w, stroke: 0.48pt + col-rule)
+
+      // Upper centered 3-line Surah metadata block (zoom-clamped to inner-w * 0.94)
+      let meta-sz = page-sz * 0.72
+      let title-clean = eastern-to-urdu(pg.surah_block.title_line).replace("(", "﴾").replace(")", "﴿")
+      place(top + left, dx: inner-x, dy: text-y + surah-h * 0.28,
+        box(width: inner-w, height: surah-h * 0.62,
+          align(center + horizon, stack(dir: ttb, spacing: meta-sz * 0.42,
+            fit-single-line-text(eastern-to-urdu(pg.surah_block.ayahs_label), hdr-digit-font, inner-w * 0.94, meta-sz * 0.92),
+            fit-single-line-text(title-clean, hdr-digit-font, inner-w * 0.94, meta-sz * 1.15),
+            fit-single-line-text(eastern-to-urdu(pg.surah_block.rukus_label), hdr-digit-font, inner-w * 0.94, meta-sz * 0.92),
+          ))
         )
+      )
+
+      // Centered Basmalah above Line 1 — selectable calligraphic style or plain font text, NEVER wraps!
+      let bm-asset = if basmalah-style != "text" {
+        basmalah-assets.at(basmalah-style, default: basmalah-assets.at(basmalahs-meta.default))
+      } else {
+        none
+      }
+      let basmalah-content = if bm-asset != none {
+        let max-bw = active-col-w * 0.94
+        let base-bh = calc.min(basmalah-h * 0.68, max-bw / bm-asset.ratio)
+        let clamped-bh = calc.min(base-bh * base-font-scale, calc.min(basmalah-h * 0.92, max-bw / bm-asset.ratio))
+        image(bm-asset.svg, format: "svg", height: clamped-bh, fit: "contain")
+      } else {
+        let basmalah-txt = filter-arabic(pg.basmalah.at(text-field, default: pg.basmalah.text_standard))
+        let max-bw = active-col-w * 0.94
+        let nat-w = measure(text(font: font-family, size: page-sz, dir: rtl, lang: "ar", basmalah-txt)).width
+        let shrink-r = if nat-w > max-bw and nat-w > 0pt { (max-bw / nat-w) * 0.97 } else { 1.0 }
+        let bm-sz = page-sz * shrink-r
+        text(font: font-family, size: bm-sz, fill: col-ink, dir: rtl, lang: "ar", basmalah-txt)
+      }
+      place(top + left, dx: col-x, dy: text-y + surah-h,
+        box(width: active-col-w, height: basmalah-h,
+          align(center + horizon, basmalah-content)
+        )
+      )
+
+      for (li, ln) in pg.lines.enumerate() {
+        let ly = lines-y0 + li * actual-slot-h
+        place(top + left, dx: col-x, dy: ly,
+          render-mushaf-line-uniform(
+            ln.words,
+            active-col-w,
+            actual-slot-h,
+            page-sz,
+            is-centered: ln.is_centered,
+            active-gap-ratio: active-gap-ratio,
+            min-scale-x: min-scale-x,
+          )
+        )
+        if show-line-rules {
+          place(top + left, dx: col-x, dy: ly + actual-slot-h,
+            line(length: active-col-w, stroke: 0.48pt + col-rule)
+          )
+        }
       }
     }
 
-    // Side-margin annotations (outside frame on outer side, reflow: true avoids clipping!)
+    // Side-margin annotations hugging snugly right outside the frame
     if show-margins {
-      let ann-sz = clamp-len(fw * 0.056, 5.5pt, 10pt)
-      let outer-strip-x = if pg.side == "right" { frame-x + fw + 0.8mm } else { 0.8mm }
-      let outer-strip-w = if pg.side == "right" { calc.max(4mm, page-w - frame-x - fw - 1.4mm) } else { calc.max(4mm, frame-x - 1.4mm) }
+      let ann-sz = clamp-len(fw * 0.052, 5.2pt, 9.2pt)
+      let outer-strip-x = if pg.side == "right" { frame-x + fw + 0.5mm } else { frame-x - side-pad }
+      let outer-strip-w = calc.max(3.2mm, side-pad - 0.5mm)
       for ann in pg.margin_annotations {
-        let ay = lines-y0 + (ann.line_anchor - 1.0) * slot-h
+        let ay = lines-y0 + (ann.line_anchor - 1.0) * actual-slot-h
         if ann.type == "manzil" or ann.type == "juz" {
           place(top + left, dx: outer-strip-x, dy: ay - 14mm,
             box(width: outer-strip-w, height: 28mm,
               align(center + horizon, rotate(-90deg, reflow: true,
-                text(font: font-family, size: ann-sz, fill: col-muted, dir: rtl, lang: "ar", fmt-digits(ann.text))
+                text(font: hdr-digit-font, size: ann-sz, fill: col-muted, dir: rtl, lang: "ar", eastern-to-urdu(ann.text))
               ))
             )
           )
         } else if ann.type == "ruku" {
           place(top + left, dx: outer-strip-x, dy: ay - 10mm,
             box(width: outer-strip-w, height: 20mm,
-              align(center + horizon, ruku-stamp(ann.ruku_tiers, ann-sz * 0.88))
+              align(center + horizon, ruku-stamp(ann.ruku_tiers, ann-sz * 0.85))
             )
           )
         }
       }
     }
   } else {
-    // Standard 15-line body page (Page 3..610)
-    let slot-h = text-h / pg.total_lines
-    let target-sz = calc.min(slot-h * 0.62, text-w / 13.6) * base-font-scale
+    // Standard 15-line body page (Page 3..610) — dynamic horizontal inset + uniform two-pass page-fit!
+    let base-text-w = fw - 2 * fm.text-inset-x
+    let active-inset-x = if fm.pack != none {
+      let pack = svg-packs.at(fm.pack)
+      let relaxed-inset-x = fm.tile-w * (pack.rule-inset-ratio + 0.12)
+      fm.text-inset-x - (fm.text-inset-x - relaxed-inset-x) * scale-t
+    } else {
+      fm.text-inset-x
+    }
+    let active-text-x = frame-x + active-inset-x
+    let active-text-w = fw - 2 * active-inset-x
 
-    for (li, ln) in pg.lines.enumerate() {
-      let ly = text-y + li * slot-h
-      place(top + left, dx: text-x, dy: ly,
-        render-mushaf-line(ln.words, text-w, slot-h, target-sz, is-centered: ln.is_centered)
+    let base-gap-ratio = 0.12
+    let active-gap-ratio = 0.12 - 0.05 * scale-t
+    let min-scale-x = 0.82
+
+    let slot-h-ref = text-h / pg.total_lines
+    let body-lines-h = calc.min(text-h, text-h * line-tightness)
+    let body-y0 = text-y + (text-h - body-lines-h) / 2
+    let actual-slot-h = body-lines-h / pg.total_lines
+
+    context {
+      let page-sz = compute-uniform-page-sz(
+        pg.lines,
+        base-text-w,
+        active-text-w,
+        slot-h-ref,
+        actual-slot-h,
+        base-gap-ratio,
+        active-gap-ratio,
+        min-scale-x,
+        false,
       )
-      if show-line-rules and li < pg.total_lines - 1 {
-        place(top + left, dx: rule-x, dy: ly + slot-h,
-          line(length: rule-w, stroke: 0.45pt + col-rule)
+
+      for (li, ln) in pg.lines.enumerate() {
+        let ly = body-y0 + li * actual-slot-h
+        place(top + left, dx: active-text-x, dy: ly,
+          render-mushaf-line-uniform(
+            ln.words,
+            active-text-w,
+            actual-slot-h,
+            page-sz,
+            is-centered: ln.is_centered,
+            active-gap-ratio: active-gap-ratio,
+            min-scale-x: min-scale-x,
+          )
         )
+        if show-line-rules and li < pg.total_lines - 1 {
+          place(top + left, dx: rule-x, dy: ly + actual-slot-h,
+            line(length: rule-w, stroke: 0.45pt + col-rule)
+          )
+        }
       }
     }
 
-    // Outer side-margin annotations (3-tier Ruku ع + وقف لازم)
+    // Side-margin annotations hugging snugly right outside the frame
     if show-margins {
-      let ann-sz = clamp-len(fw * 0.056, 5.2pt, 9.5pt)
-      let outer-strip-x = if pg.side == "right" { frame-x + fw + 0.6mm } else { 0.6mm }
-      let outer-strip-w = if pg.side == "right" { calc.max(4mm, page-w - frame-x - fw - 1.2mm) } else { calc.max(4mm, frame-x - 1.2mm) }
+      let ann-sz = clamp-len(fw * 0.052, 5.0pt, 8.8pt)
+      let outer-strip-x = if pg.side == "right" { frame-x + fw + 0.5mm } else { frame-x - side-pad }
+      let outer-strip-w = calc.max(3.2mm, side-pad - 0.5mm)
       for ann in pg.margin_annotations {
-        let ay = text-y + (ann.line_anchor - 1.0) * slot-h
+        let ay = body-y0 + (ann.line_anchor - 1.0) * actual-slot-h
         if ann.type == "ruku_waqf" {
           place(top + left, dx: outer-strip-x, dy: ay - 18mm,
             box(width: outer-strip-w, height: 36mm,
               align(center + horizon, rotate(-90deg, reflow: true,
-                stack(dir: rtl, spacing: 1.8mm,
-                  text(font: font-family, size: ann-sz * 0.85, fill: col-muted, dir: rtl, lang: "ar", "— " + ann.note),
-                  text(font: font-family, size: ann-sz * 1.15, fill: col-ink, dir: rtl, lang: "ar", "ع"),
+                stack(dir: rtl, spacing: 1.6mm,
+                  text(font: hdr-digit-font, size: ann-sz * 0.85, fill: col-muted, dir: rtl, lang: "ar", "— " + ann.note),
+                  text(font: hdr-digit-font, size: ann-sz * 1.15, fill: col-ink, dir: rtl, lang: "ar", "ع"),
                 )
               ))
             )

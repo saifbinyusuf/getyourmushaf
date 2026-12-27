@@ -24,12 +24,19 @@ INK = "#111111"
 PAPER = "#FFFFFF"
 
 
-def svg_wrap(size: int, body: str, width: int | None = None, height: int | None = None) -> str:
+def svg_wrap(
+    size: int,
+    body: str,
+    width: int | None = None,
+    height: int | None = None,
+    stretch: bool = False,
+) -> str:
     w = width or size
     h = height or size
+    par = ' preserveAspectRatio="none"' if stretch else ""
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" '
-        f'width="{w}" height="{h}" shape-rendering="geometricPrecision">\n'
+        f'width="{w}" height="{h}"{par} shape-rendering="geometricPrecision">\n'
         f"{body}\n"
         f"</svg>\n"
     )
@@ -200,14 +207,14 @@ def generate_classic_opening() -> None:
         f'<defs><clipPath id="clip80"><rect x="0" y="0" width="80" height="80"/></clipPath></defs>\n'
         f'<g clip-path="url(#clip80)">\n  {arabesque_tile_content()}\n</g>'
     )
-    (out / "edge-h.svg").write_text(svg_wrap(80, edge_h_body), encoding="utf-8")
+    (out / "edge-h.svg").write_text(svg_wrap(80, edge_h_body, stretch=True), encoding="utf-8")
 
     # Left vertical edge: exact diagonal transpose (x,y)->(y,x) so corner x=y meets identically
     edge_v_body = (
         f'<defs><clipPath id="clip80v"><rect x="0" y="0" width="80" height="80"/></clipPath></defs>\n'
         f'<g clip-path="url(#clip80v)" transform="matrix(0 1 1 0 0 0)">\n  {arabesque_tile_content()}\n</g>'
     )
-    (out / "edge-v.svg").write_text(svg_wrap(80, edge_v_body), encoding="utf-8")
+    (out / "edge-v.svg").write_text(svg_wrap(80, edge_v_body, stretch=True), encoding="utf-8")
 
     # Corner (Top-Left, strictly symmetric across diagonal x=y):
     # First lay down the exact top horizontal arm and exact left vertical arm so rails/bands join seamlessly,
@@ -295,7 +302,7 @@ def generate_classic_opening() -> None:
         f'<defs><clipPath id="clip80c"><rect x="0" y="0" width="80" height="80"/></clipPath></defs>\n'
         f'<g clip-path="url(#clip80c)">\n  ' + "\n  ".join(corner_parts) + "\n</g>"
     )
-    (out / "corner.svg").write_text(svg_wrap(80, corner_body), encoding="utf-8")
+    (out / "corner.svg").write_text(svg_wrap(80, corner_body, stretch=True), encoding="utf-8")
 
 
 def generate_classic_body() -> None:
@@ -357,14 +364,14 @@ def generate_classic_body() -> None:
         f'<defs><clipPath id="bh"><rect x="0" y="0" width="40" height="40"/></clipPath></defs>\n'
         f'<g clip-path="url(#bh)">\n  {body_scroll_edge_h()}\n</g>'
     )
-    (out / "edge-h.svg").write_text(svg_wrap(40, edge_h_body), encoding="utf-8")
+    (out / "edge-h.svg").write_text(svg_wrap(40, edge_h_body, stretch=True), encoding="utf-8")
 
     # Left vertical rail: exact transpose of horizontal rail for seamless corner joining
     edge_v_body = (
         f'<defs><clipPath id="bv"><rect x="0" y="0" width="40" height="40"/></clipPath></defs>\n'
         f'<g clip-path="url(#bv)" transform="matrix(0 1 1 0 0 0)">\n  {body_scroll_edge_h()}\n</g>'
     )
-    (out / "edge-v.svg").write_text(svg_wrap(40, edge_v_body), encoding="utf-8")
+    (out / "edge-v.svg").write_text(svg_wrap(40, edge_v_body, stretch=True), encoding="utf-8")
 
     # Top-left corner cartouche (strictly diagonal symmetric, matching Page 3's graceful scroll bracket)
     c: list[str] = []
@@ -418,7 +425,7 @@ def generate_classic_body() -> None:
         f'<defs><clipPath id="bc"><rect x="0" y="0" width="40" height="40"/></clipPath></defs>\n'
         f'<g clip-path="url(#bc)">\n  ' + "\n  ".join(c) + "\n</g>"
     )
-    (out / "corner.svg").write_text(svg_wrap(40, corner_body), encoding="utf-8")
+    (out / "corner.svg").write_text(svg_wrap(40, corner_body, stretch=True), encoding="utf-8")
 
 
 def generate_modern_islamic() -> None:
@@ -458,13 +465,13 @@ def generate_modern_islamic() -> None:
         f'<defs><clipPath id="mh"><rect x="0" y="0" width="40" height="40"/></clipPath></defs>\n'
         f'<g clip-path="url(#mh)">\n  {geo_edge_h()}\n</g>'
     )
-    (out / "edge-h.svg").write_text(svg_wrap(40, edge_h_body), encoding="utf-8")
+    (out / "edge-h.svg").write_text(svg_wrap(40, edge_h_body, stretch=True), encoding="utf-8")
 
     edge_v_body = (
         f'<defs><clipPath id="mv"><rect x="0" y="0" width="40" height="40"/></clipPath></defs>\n'
         f'<g clip-path="url(#mv)" transform="matrix(0 1 1 0 0 0)">\n  {geo_edge_h()}\n</g>'
     )
-    (out / "edge-v.svg").write_text(svg_wrap(40, edge_v_body), encoding="utf-8")
+    (out / "edge-v.svg").write_text(svg_wrap(40, edge_v_body, stretch=True), encoding="utf-8")
 
     # Corner with crisp Rub el Hizb (8-point Islamic star) medallion centered at (18.5, 18.5)
     c: list[str] = []
@@ -512,7 +519,7 @@ def generate_modern_islamic() -> None:
         f'<defs><clipPath id="mc"><rect x="0" y="0" width="40" height="40"/></clipPath></defs>\n'
         f'<g clip-path="url(#mc)">\n  ' + "\n  ".join(c) + "\n</g>"
     )
-    (out / "corner.svg").write_text(svg_wrap(40, corner_body), encoding="utf-8")
+    (out / "corner.svg").write_text(svg_wrap(40, corner_body, stretch=True), encoding="utf-8")
 
 
 def generate_ornaments() -> None:

@@ -1,0 +1,53 @@
+{
+  "default": "basmalah-10",
+  "items": [
+    {
+      "id": "basmalah-10",
+      "file": "basmalah-10.svg",
+      "label": "Calligraphic — Sweeping (#10 · CC0)",
+      "aspect_ratio": 4.038,
+      "width": 587.51,
+      "height": 145.51,
+      "wiki_file": "File:Bismillah Calligraphy 2.svg",
+      "artist": "Warraich Sahib",
+      "license": "CC0",
+      "source": "Wikimedia Commons"
+    },
+    {
+      "id": "basmalah-03",
+      "file": "basmalah-03.svg",
+      "label": "Calligraphic — Ornate Thuluth (#03 · CC0)",
+      "aspect_ratio": 3.072,
+      "width": 601.93,
+      "height": 195.93,
+      "wiki_file": "File:Bismillah Calligraphy.svg",
+      "artist": "Asadwarraich / Mdktb",
+      "license": "CC0",
+      "source": "Wikimedia Commons"
+    },
+    {
+      "id": "basmalah-16",
+      "file": "basmalah-16.svg",
+      "label": "Calligraphic — Curved (#16 · CC BY-SA)",
+      "aspect_ratio": 3.308,
+      "width": 311.52,
+      "height": 94.17,
+      "wiki_file": "File:Bismillah Hir Rahman Nir Raheem.svg",
+      "artist": "Warraich Sahib",
+      "license": "CC BY-SA 3.0",
+      "source": "Wikimedia Commons"
+    },
+    {
+      "id": "basmalah-29",
+      "file": "basmalah-29.svg",
+      "label": "Calligraphic — Compact (#29 · CC BY-SA)",
+      "aspect_ratio": 2.824,
+      "width": 410.28,
+      "height": 145.28,
+      "wiki_file": "File:Basmala-wiki.svg",
+      "artist": "أسـامـة",
+      "license": "CC BY-SA 4.0",
+      "source": "Wikimedia Commons"
+    }
+  ]
+}

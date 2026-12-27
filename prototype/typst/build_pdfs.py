@@ -1,17 +1,26 @@
 #!/usr/bin/env python3
-"""Compile 3-page vector PDFs + PNG preview images across device presets and verify assertions."""
+"""Build 3-page vector PDFs + 200 DPI PNG previews across device presets and verify strict invariants.
+
+Uses Headless Chromium (`prototype/pdf_engine.py`) so exported PDFs match the HTML preview identically
+with pure vectors, exact W×H mm MediaBox/CropBox, RTL `/Direction /R2L`, bookmarks, and clean Arabic text.
+"""
 
 from __future__ import annotations
 
-import json
+import shutil
+import subprocess
+import sys
+import tempfile
 from pathlib import Path
 
 import pypdf
-import typst
 
-ROOT = Path(__file__).parent.parent
-TYP_FILE = Path(__file__).parent / "mushaf.typ"
-FONTS_DIR = ROOT / "fonts"
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from pdf_engine import ChromiumPdfRenderer
+
 OUT_DIR = ROOT / "output"
 PREVIEW_DIR = OUT_DIR / "rendered_previews"
 
@@ -21,62 +30,20 @@ PRESETS = [
         "config": {
             "page_width_mm": 148,
             "page_height_mm": 210,
-            "margin_top_mm": 11,
-            "margin_bottom_mm": 9,
-            "margin_inner_mm": 8,
-            "margin_outer_mm": 14,
-            "mirror_margins": True,
+            "page_margin_mm": 7.0,
+            "mirror_binding_mm": 0.0,
             "frame_style": "classic",
             "font_family": "AlQuran IndoPak by QuranWBW",
-            "text_field": "text_raw",
+            "text_field": "text_qul",
+            "use_native_qul_glyphs": True,
             "theme": "eink",
             "show_line_rules": True,
             "show_headers": True,
             "show_margins": True,
             "diacritics_mode": "full",
+            "basmalah_style": "basmalah-10",
             "font_scale": 1.0,
-        },
-    },
-    {
-        "name": "hafezi-classic-pdms-saleem",
-        "config": {
-            "page_width_mm": 148,
-            "page_height_mm": 210,
-            "margin_top_mm": 11,
-            "margin_bottom_mm": 9,
-            "margin_inner_mm": 8,
-            "margin_outer_mm": 14,
-            "mirror_margins": True,
-            "frame_style": "classic",
-            "font_family": "_PDMS_Saleem_QuranFont",
-            "text_field": "text_raw",
-            "theme": "eink",
-            "show_line_rules": True,
-            "show_headers": True,
-            "show_margins": True,
-            "diacritics_mode": "full",
-            "font_scale": 1.0,
-        },
-    },
-    {
-        "name": "hafezi-classic-noorehuda",
-        "config": {
-            "page_width_mm": 148,
-            "page_height_mm": 210,
-            "margin_top_mm": 11,
-            "margin_bottom_mm": 9,
-            "margin_inner_mm": 8,
-            "margin_outer_mm": 14,
-            "mirror_margins": True,
-            "frame_style": "classic",
-            "font_family": "noorehuda",
-            "text_field": "text_standard",
-            "theme": "eink",
-            "show_line_rules": True,
-            "show_headers": True,
-            "show_margins": True,
-            "diacritics_mode": "full",
-            "font_scale": 1.0,
+            "line_tightness": 1.0,
         },
     },
     {
@@ -84,20 +51,20 @@ PRESETS = [
         "config": {
             "page_width_mm": 107,
             "page_height_mm": 142,
-            "margin_top_mm": 5.5,
-            "margin_bottom_mm": 4.5,
-            "margin_inner_mm": 3.5,
-            "margin_outer_mm": 8.5,
-            "mirror_margins": True,
+            "page_margin_mm": 2.5,
+            "mirror_binding_mm": 0.0,
             "frame_style": "classic",
             "font_family": "AlQuran IndoPak by QuranWBW",
-            "text_field": "text_raw",
+            "text_field": "text_qul",
+            "use_native_qul_glyphs": True,
             "theme": "eink",
             "show_line_rules": True,
             "show_headers": True,
             "show_margins": True,
             "diacritics_mode": "full",
+            "basmalah_style": "basmalah-10",
             "font_scale": 1.0,
+            "line_tightness": 1.0,
         },
     },
     {
@@ -105,70 +72,104 @@ PRESETS = [
         "config": {
             "page_width_mm": 68,
             "page_height_mm": 148,
-            "margin_top_mm": 6,
-            "margin_bottom_mm": 6,
-            "margin_inner_mm": 3.5,
-            "margin_outer_mm": 6.5,
-            "mirror_margins": False,
+            "page_margin_mm": 2.5,
+            "mirror_binding_mm": 0.0,
             "frame_style": "modern",
             "font_family": "AlQuran IndoPak by QuranWBW",
-            "text_field": "text_raw",
+            "text_field": "text_qul",
+            "use_native_qul_glyphs": True,
             "theme": "sepia",
             "show_line_rules": True,
             "show_headers": True,
             "show_margins": True,
             "diacritics_mode": "full",
+            "basmalah_style": "basmalah-10",
             "font_scale": 1.0,
+            "line_tightness": 1.0,
         },
     },
 ]
+
+
+def count_pdftotext_arabic(pdf_path: Path) -> int:
+    proc = subprocess.run(
+        ["pdftotext", str(pdf_path), "-"],
+        check=True,
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+    )
+    return sum(1 for ch in proc.stdout if "\u0600" <= ch <= "\u06FF")
 
 
 def main() -> None:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     PREVIEW_DIR.mkdir(parents=True, exist_ok=True)
 
-    for preset in PRESETS:
-        name = preset["name"]
-        cfg_json = json.dumps(preset["config"], ensure_ascii=False)
-        pdf_path = OUT_DIR / f"{name}.pdf"
+    pdftoppm_bin = shutil.which("pdftoppm")
+    pdftotext_bin = shutil.which("pdftotext")
+    if not pdftoppm_bin:
+        raise RuntimeError("pdftoppm is required to render preview PNGs")
+    if not pdftotext_bin:
+        raise RuntimeError("pdftotext is required to verify selectable Arabic text")
 
-        typst.compile(
-            str(TYP_FILE),
-            output=str(pdf_path),
-            root=str(ROOT),
-            font_paths=[str(FONTS_DIR)],
-            sys_inputs={"config": cfg_json},
-        )
+    renderer = ChromiumPdfRenderer(ROOT)
+    try:
+        for preset in PRESETS:
+            name = preset["name"]
+            cfg = preset["config"]
+            pdf_path = OUT_DIR / f"{name}.pdf"
 
-        # Render PNG previews of every page
-        png_pattern = str(PREVIEW_DIR / f"{name}-p{{p}}.png")
-        typst.compile(
-            str(TYP_FILE),
-            output=png_pattern,
-            root=str(ROOT),
-            font_paths=[str(FONTS_DIR)],
-            sys_inputs={"config": cfg_json},
-            format="png",
-            ppi=200.0,
-        )
+            pdf_bytes = renderer.render_pdf(cfg)
+            pdf_path.write_bytes(pdf_bytes)
 
-        # Automated assertions
-        reader = pypdf.PdfReader(str(pdf_path))
-        page_count = len(reader.pages)
-        assert page_count == 3, f"{name}: expected 3 pages, got {page_count}"
+            with tempfile.TemporaryDirectory(prefix="mushaf_ppm_") as tmpdir:
+                prefix = Path(tmpdir) / name
+                subprocess.run(
+                    [pdftoppm_bin, "-png", "-r", "200", str(pdf_path), str(prefix)],
+                    check=True,
+                )
+                for p_num in (1, 2, 3):
+                    src = Path(tmpdir) / f"{name}-{p_num}.png"
+                    dst = PREVIEW_DIR / f"{name}-p{p_num}.png"
+                    assert src.is_file(), f"{name}: missing rendered PNG for page {p_num}"
+                    shutil.move(str(src), str(dst))
 
-        full_text = "\n".join(p.extract_text() or "" for p in reader.pages)
-        # Check presence of real Arabic letters & key substrings (diacritics may vary in extraction order)
-        arabic_chars = sum(1 for ch in full_text if "\u0600" <= ch <= "\u06FF")
-        assert arabic_chars > 200, f"{name}: expected selectable Arabic text, found only {arabic_chars} chars"
+            reader = pypdf.PdfReader(str(pdf_path))
+            page_count = len(reader.pages)
+            assert page_count == 3, f"{name}: expected 3 pages, got {page_count}"
 
-        size_kb = pdf_path.stat().st_size / 1024
-        outlines = len(reader.outline) if reader.outline else 0
-        print(
-            f"OK  {pdf_path.name:34s} {size_kb:6.1f} KB | pages={page_count} | "
-            f"arabic_chars={arabic_chars} | outline_entries={outlines}"
-        )
+            expected_w = float(cfg["page_width_mm"])
+            expected_h = float(cfg["page_height_mm"])
+            mb = reader.pages[0].mediabox
+            actual_w = float(mb.width) * 25.4 / 72.0
+            actual_h = float(mb.height) * 25.4 / 72.0
+            assert abs(actual_w - expected_w) <= 0.05, f"{name}: width {actual_w:.2f} != {expected_w:.2f} mm"
+            assert abs(actual_h - expected_h) <= 0.05, f"{name}: height {actual_h:.2f} != {expected_h:.2f} mm"
+
+            img_count = sum(len(list(p.images)) for p in reader.pages)
+            assert img_count == 0, f"{name}: expected 0 raster images (pure vector), got {img_count}"
+
+            outlines = len(reader.outline) if reader.outline else 0
+            assert outlines == 3, f"{name}: expected 3 bookmarks, got {outlines}"
+
+            vp = reader.trailer["/Root"].get("/ViewerPreferences")
+            direction = str(vp.get("/Direction")) if vp else None
+            assert direction == "/R2L", f"{name}: expected /Direction /R2L, got {direction!r}"
+
+            arabic_chars = count_pdftotext_arabic(pdf_path)
+            assert arabic_chars > 400, f"{name}: expected >400 selectable Arabic chars, found {arabic_chars}"
+
+            size_kb = pdf_path.stat().st_size / 1024
+            print(
+                f"OK  {pdf_path.name:34s} {size_kb:6.1f} KB | "
+                f"{actual_w:.2f}x{actual_h:.2f}mm | pages={page_count} | "
+                f"images={img_count} | outlines={outlines} | R2L={direction} | "
+                f"arabic_chars={arabic_chars}"
+            )
+    finally:
+        renderer.close()
 
 
 if __name__ == "__main__":
