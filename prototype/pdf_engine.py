@@ -148,15 +148,20 @@ def postprocess_pdf(raw_pdf: bytes, cfg: dict[str, Any], proto_root: Path) -> by
     vp[NameObject("/Direction")] = NameObject("/R2L")
     writer._root_object[NameObject("/ViewerPreferences")] = vp
 
-    # Load outline bookmarks from pages_1_3.json when present.
-    data_file = proto_root / "data" / "pages_1_3.json"
+    # Load outline bookmarks from pages_prototype.json (fallback: pages_1_3.json).
+    data_file = proto_root / "data" / "pages_prototype.json"
+    if not data_file.is_file():
+        data_file = proto_root / "data" / "pages_1_3.json"
     if data_file.is_file():
         try:
             ds = json.loads(data_file.read_text(encoding="utf-8"))
             num_pages = len(writer.pages)
+            page_num_to_idx = {
+                int(pg["page_number"]): idx for idx, pg in enumerate(ds.get("pages", []))
+            }
             for bm in ds.get("meta", {}).get("bookmarks", []):
-                page_idx = int(bm["page"]) - 1
-                if 0 <= page_idx < num_pages:
+                page_idx = page_num_to_idx.get(int(bm["page"]))
+                if page_idx is not None and 0 <= page_idx < num_pages:
                     writer.add_outline_item(title=str(bm["title"]), page_number=page_idx)
         except Exception:
             pass

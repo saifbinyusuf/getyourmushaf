@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build 3-page vector PDFs + 200 DPI PNG previews across device presets and verify strict invariants.
+"""Build 5-page vector PDFs (Pages 1–3 & 50–51) + 200 DPI PNG previews across device presets and verify strict invariants.
 
 Uses Headless Chromium (`prototype/pdf_engine.py`) so exported PDFs match the HTML preview identically
 with pure vectors, exact W×H mm MediaBox/CropBox, RTL `/Direction /R2L`, bookmarks, and clean Arabic text.
@@ -42,6 +42,7 @@ PRESETS = [
             "show_margins": True,
             "diacritics_mode": "full",
             "basmalah_style": "basmalah-10",
+            "surah_banner_style": "banner-1414h",
             "font_scale": 1.0,
             "line_tightness": 1.0,
         },
@@ -63,6 +64,7 @@ PRESETS = [
             "show_margins": True,
             "diacritics_mode": "full",
             "basmalah_style": "basmalah-10",
+            "surah_banner_style": "banner-warsh",
             "font_scale": 1.0,
             "line_tightness": 1.0,
         },
@@ -84,6 +86,7 @@ PRESETS = [
             "show_margins": True,
             "diacritics_mode": "full",
             "basmalah_style": "basmalah-10",
+            "surah_banner_style": "banner-botanical",
             "font_scale": 1.0,
             "line_tightness": 1.0,
         },
@@ -91,7 +94,7 @@ PRESETS = [
 ]
 
 
-def count_pdftotext_arabic(pdf_path: Path) -> int:
+def extract_pdftotext(pdf_path: Path) -> str:
     proc = subprocess.run(
         ["pdftotext", str(pdf_path), "-"],
         check=True,
@@ -100,7 +103,11 @@ def count_pdftotext_arabic(pdf_path: Path) -> int:
         encoding="utf-8",
         errors="replace",
     )
-    return sum(1 for ch in proc.stdout if "\u0600" <= ch <= "\u06FF")
+    return proc.stdout
+
+
+def count_arabic_chars(text: str) -> int:
+    return sum(1 for ch in text if "\u0600" <= ch <= "\u06FF")
 
 
 def main() -> None:
@@ -130,15 +137,15 @@ def main() -> None:
                     [pdftoppm_bin, "-png", "-r", "200", str(pdf_path), str(prefix)],
                     check=True,
                 )
-                for p_num in (1, 2, 3):
-                    src = Path(tmpdir) / f"{name}-{p_num}.png"
+                for idx, p_num in enumerate((1, 2, 3, 50, 51), start=1):
+                    src = Path(tmpdir) / f"{name}-{idx}.png"
                     dst = PREVIEW_DIR / f"{name}-p{p_num}.png"
-                    assert src.is_file(), f"{name}: missing rendered PNG for page {p_num}"
+                    assert src.is_file(), f"{name}: missing rendered PNG for page {p_num} (index {idx})"
                     shutil.move(str(src), str(dst))
 
             reader = pypdf.PdfReader(str(pdf_path))
             page_count = len(reader.pages)
-            assert page_count == 3, f"{name}: expected 3 pages, got {page_count}"
+            assert page_count == 5, f"{name}: expected 5 pages, got {page_count}"
 
             expected_w = float(cfg["page_width_mm"])
             expected_h = float(cfg["page_height_mm"])
@@ -152,14 +159,18 @@ def main() -> None:
             assert img_count == 0, f"{name}: expected 0 raster images (pure vector), got {img_count}"
 
             outlines = len(reader.outline) if reader.outline else 0
-            assert outlines == 3, f"{name}: expected 3 bookmarks, got {outlines}"
+            assert outlines == 5, f"{name}: expected 5 bookmarks, got {outlines}"
 
             vp = reader.trailer["/Root"].get("/ViewerPreferences")
             direction = str(vp.get("/Direction")) if vp else None
             assert direction == "/R2L", f"{name}: expected /Direction /R2L, got {direction!r}"
 
-            arabic_chars = count_pdftotext_arabic(pdf_path)
-            assert arabic_chars > 400, f"{name}: expected >400 selectable Arabic chars, found {arabic_chars}"
+            extracted = extract_pdftotext(pdf_path)
+            arabic_chars = count_arabic_chars(extracted)
+            assert arabic_chars > 1200, f"{name}: expected >1200 selectable Arabic chars, found {arabic_chars}"
+            assert ("عِمْرٰنَ" in extracted) or ("الْقَیُّوْمُ" in extracted) or ("آل عمران" in extracted), (
+                f"{name}: expected Surah Ale Imran text in extracted PDF text"
+            )
 
             size_kb = pdf_path.stat().st_size / 1024
             print(

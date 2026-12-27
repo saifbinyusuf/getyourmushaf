@@ -43,6 +43,7 @@ ALLOWED_FRAMES = {"classic", "modern", "minimal", "borderless"}
 ALLOWED_THEMES = {"eink", "sepia", "dark"}
 ALLOWED_DIACRITICS = {"full", "no-waqf", "hifz-blank"}
 ALLOWED_BASMALAHS = {"basmalah-10", "basmalah-03", "basmalah-16", "basmalah-29", "text"}
+ALLOWED_SURAH_BANNERS = {"banner-1414h", "banner-warsh", "banner-botanical", "minimal", "none"}
 ALLOWED_TEXT_FIELDS = {"text_qul"}
 ALLOWED_ENGINES = {"auto", "chromium", "typst"}
 ALLOWED_FONTS = {
@@ -80,6 +81,7 @@ def validate_config(raw: dict[str, Any]) -> tuple[dict[str, Any], str]:
         "show_headers": bool(raw.get("show_headers", True)),
         "show_margins": bool(raw.get("show_margins", True)),
         "basmalah_style": choice("basmalah_style", "basmalah-10", ALLOWED_BASMALAHS),
+        "surah_banner_style": choice("surah_banner_style", "banner-1414h", ALLOWED_SURAH_BANNERS),
         "diacritics_mode": choice("diacritics_mode", "full", ALLOWED_DIACRITICS),
         "font_scale": num("font_scale", 1.0, 0.5, 1.6),
         "line_tightness": num("line_tightness", 1.0, 0.7, 1.3),

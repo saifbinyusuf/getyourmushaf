@@ -9,7 +9,7 @@ Build a configurable, word-selectable Unicode **15-line Hafezi Qur'an** (Banglad
 1. **Web Configurator (e.g., Cloudflare Pages):** Readers customize screen size (Kindle, iPad, phone, A5 print), margins, ornamental borders, fonts, themes, Basmalah calligraphy, and diacritic/study modes, then download exact-size vector PDFs or Fixed-Layout EPUBs.
 2. **Developer Dataset / API:** A clean, canonical `page → line → word` schema (preserving `surah:ayah:word` indices) so Quran apps such as GreenTech's GTAF can render word-selectable Unicode Mushaf views instead of scanned PDFs.
 
-**Current scope:** A **3-page vector emulation prototype (Pages 1–3)** visually verified against the scanned Hafezi reference PDF. The full 610-page source dump is already placed locally in `indopak-qudratullah-json/` (`1.json`–`610.json` + `info.json`).
+**Current scope:** A **5-page vector emulation prototype (Pages 1–3 & 50–51, Surah Ale Imran)** visually verified against the scanned Hafezi reference PDF. The full 610-page source dump is already placed locally in `indopak-qudratullah-json/` (`1.json`–`610.json` + `info.json`).
 
 ---
 
@@ -48,6 +48,22 @@ Build a configurable, word-selectable Unicode **15-line Hafezi Qur'an** (Banglad
 - Single-frame flicker-free `requestAnimationFrame` rendering from preloaded SVG/JSON/font assets.
 - Device presets: Classic Print A5 (`148 × 210 mm`), Kindle Paperwhite 6.8" (`107 × 142 mm`), iPad 11" (`166 × 238 mm`), Smartphone 9:19.5 (`68 × 148 mm`), plus custom width/height/margin/zoom sliders.
 - RTL Spread 1–2 view, E-Ink / Sepia / Dark themes, study modes (`Full Mushaf`, `Hide Waqf`, `Hifz Blank`), clickable word-level `surah:ayah:word` inspector, and live **Export PDF** / **Export EPUB** buttons.
+
+### Mid-Mushaf Surah Banners & Ale Imran Sample (`Pages 50–51`)
+- Extended `prototype/data/build_pages_json.py` to emit `prototype/data/pages_prototype.json` covering **Pages 1–3 & 50–51** (Surah Ale Imran start across both pages), including `line_type` (`"surah_name"`, `"basmallah"`, `"ayah"`), `surah_banner` metadata (`اٰیَاتُہَا ٢٠٠` | `﴾٣﴿ سُوْرَۃُ اٰلِ عِمْرٰنَ مَدَنِیَّۃٌ ﴾٨٩﴿` | `رُکُوْعَاتُہَا ٢٠`), `U+F651` inverted-box stripping with plain-ink `inline_waqf_plain` (`م`) on Page 50 Line 12, `waqf_note` (`وقف لازم`), and 3-tier Ruku stamp (`١ / ع / ٩ / — / ٩`) on Page 51 Line 2.
+- Curated and normalized 3 real-vector calligraphic Surah banners in **Option B2 (Full 2-Row Hafezi Arch — 3-Panel Top Band + Matching Carved Spandrels embracing the Basmalah)** plus **1-row B1 fallbacks** (for Surahs without a Basmalah such as Surah 9 At-Tawbah) via `prototype/svg/normalize_surah_banners.py`, indexed in `prototype/svg/ornaments/surah-banners.json` (default `"banner-1414h"`), plus 2-row/1-row `minimal` (`Minimal Double Hairline`) and `none` (`Plain Text Only`):
+  - `surah-banner-1414h.svg` (`863.429 × 175`, ratio `4.934`) & `surah-banner-1414h-1row.svg` (`863.429 × 100`) — `quran-ws/quran-assets` (**`LicenseRef-KFGQPC`**)
+  - `surah-banner-warsh.svg` (`863.429 × 175`, ratio `4.934`, `<use>` tags expanded to explicit paths) & `surah-banner-warsh-1row.svg` (`863.429 × 100`) — `quran-ws/quran-assets` (**`LicenseRef-KFGQPC`**)
+  - `surah-banner-botanical.svg` (`863.429 × 175`, ratio `4.934`, connected scroll brackets) & `surah-banner-botanical-1row.svg` (`863.429 × 100`) — `adelpro/open-quran-view` (**MIT**)
+- Removed the superseded procedural generator (`prototype/preview/surah-banner.js`, `surah-banner-{classic,classic-compact,modern,minimal}.svg`, and `generate_surah_banners()` from `prototype/svg/generate_frames.py`).
+- Added **Patch E** in `prototype/fonts/patch_waqf_gpos.py` populating empty `parenleft` (`U+0028`) and `parenright` (`U+0029`) with crisp calligraphic crescent parentheses (`adv=510`, `y=[-74, 1035]`, CW winding) in both `.ttf` and `.woff2`. Replaced all ornate `﴾`/`﴿` substitutions with regular `(` `)` across HTML, EPUB, and Typst — enlarging the uniform Surah title font size from **`13.92 pt` → `15.96 pt` (+14.7%)** on Classic A5.
+- Unified Option B2 layout mounts all 3 Row-1 panels (`ayahs_label` right | Surah `title_line` center | `rukus_label` left) and Row-2 calligraphic Basmalah inside one `bnW × bnH` box driven by `slots` / `slots_1row` in `surah-banners.json`. All banners dynamically recolor across E-Ink, Sepia, and Dark themes.
+- Synced `prototype/preview/index.html` (`<select id="surah-banner-select">`, defaulting to **50–51 (RTL)** spread with `banner-1414h`), `prototype/serve.py` (`ALLOWED_SURAH_BANNERS`), `prototype/preview/epub-exporter.js` (bundles `OEBPS/images/banner-*.svg` / `-1row.svg`, pure-CSS absolute Option B2 layout), `prototype/pdf_engine.py` (page-number-to-index bookmark mapping), `prototype/typst/mushaf.typ`, and `prototype/typst/build_pdfs.py`.
+- Rebuilt and strictly verified all 3 preset 5-page vector PDFs (`pages=5`, exact mm `±0.05 mm`, `images=0`, `outlines=5`, `/Direction /R2L`, `3931` selectable Arabic chars), exercising all 3 Option B2 banners with uniform **`15.96 pt`** Surah title sizing on Classic A5 (`spread=0.00 pt`, zero ornate braces):
+  - `hafezi-classic-print.pdf` (`banner-1414h`) — `792.7 KB` (`148.00 × 210.00 mm`)
+  - `hafezi-kindle-6.8.pdf` (`banner-warsh`) — `497.2 KB` (`107.00 × 142.00 mm`, `12.17 pt` title)
+  - `hafezi-phone-sepia.pdf` (`banner-botanical`) — `142.9 KB` (`68.00 × 148.00 mm`, `7.00 pt` title)
+- Verified EPUB export (`hafezi-mushaf-a5-classic-eink.epub`, `239,237 B`, `19` entries, uncompressed entry-0 `mimetype`, bundles `OEBPS/images/banner-1414h.svg`, `page-50.xhtml`, `page-51.xhtml`).
 
 ### Exact-Parity Vector PDF Pipeline (`prototype/pdf_engine.py`, `prototype/serve.py`, `prototype/typst/build_pdfs.py`)
 - Diagnosed why Typst 0.15.2 PDFs diverged from the HTML preview:
@@ -94,9 +110,9 @@ Build a configurable, word-selectable Unicode **15-line Hafezi Qur'an** (Banglad
 ```text
 indopak-qudratullah-json/          # Local full 610-page QUL dump (1.json..610.json + info.json)
 prototype/
-  data/                            # build_pages_json.py, fetch_sample_pages.py, pages_1_3.json, raw/
+  data/                            # build_pages_json.py, fetch_sample_pages.py, pages_1_3.json, pages_prototype.json, raw/
   fonts/                           # download_fonts.py + default IndoPak Nastaleeq TTF/WOFF2 (legacy test TTFs kept untouched on disk)
-  output/                          # 3 verified Nastaleeq sample PDFs + rendered_previews/*.png (200 DPI)
+  output/                          # 3 verified 5-page Nastaleeq sample PDFs + rendered_previews/*.png (200 DPI)
   pdf_engine.py                    # Zero-dependency Chromium CDP pipe renderer + pypdf post-processor
   preview/
     index.html                     # Interactive configurator + print-parity export DOM
@@ -104,10 +120,11 @@ prototype/
   serve.py                         # Local preview server + POST /api/export/pdf (Chromium primary, Typst fallback)
   svg/
     frames/                        # classic-opening, classic-body, modern-islamic 9-slice packs
-    ornaments/                     # ayah-medallion.svg, basmalah-{10,03,16,29}.svg, basmalahs.json
+    ornaments/                     # ayah-medallion.svg, basmalah-{10,03,16,29}.svg, basmalahs.json, surah-banner-{1414h,warsh,botanical}{,-1row}.svg, surah-banners.json
     tests/                         # seam-*.svg verification sheets
     generate_frames.py
     normalize_basmalahs.py
+    normalize_surah_banners.py
   typst/
     build_pdfs.py                  # Preset PDF builder + strict verification assertions
     mushaf.typ                     # Fallback parametric Typst template

@@ -1,0 +1,200 @@
+{
+  "default": "banner-1414h",
+  "items": [
+    {
+      "id": "banner-1414h",
+      "file": "surah-banner-1414h.svg",
+      "file_1row": "surah-banner-1414h-1row.svg",
+      "label": "Madinah 1414H Arabesque (KFGQPC)",
+      "aspect_ratio": 4.934,
+      "aspect_ratio_1row": 8.634,
+      "width": 863.429,
+      "height": 175.0,
+      "height_1row": 100.0,
+      "slot": {
+        "x": 0.245,
+        "y": 0.063,
+        "w": 0.51,
+        "h": 0.446
+      },
+      "slots": {
+        "center": {
+          "x": 0.245,
+          "y": 0.063,
+          "w": 0.51,
+          "h": 0.446
+        },
+        "right": {
+          "x": 0.817,
+          "y": 0.097,
+          "w": 0.169,
+          "h": 0.377
+        },
+        "left": {
+          "x": 0.014,
+          "y": 0.097,
+          "w": 0.169,
+          "h": 0.377
+        },
+        "basmalah": {
+          "x": 0.22,
+          "y": 0.566,
+          "w": 0.56,
+          "h": 0.414
+        }
+      },
+      "slots_1row": {
+        "center": {
+          "x": 0.245,
+          "y": 0.11,
+          "w": 0.51,
+          "h": 0.78
+        },
+        "right": {
+          "x": 0.817,
+          "y": 0.17,
+          "w": 0.169,
+          "h": 0.66
+        },
+        "left": {
+          "x": 0.014,
+          "y": 0.17,
+          "w": 0.169,
+          "h": 0.66
+        }
+      },
+      "source": "quran-ws/quran-assets (King Fahd Complex 1414H, Option B2 3-panel Hafezi arch)",
+      "license": "LicenseRef-KFGQPC"
+    },
+    {
+      "id": "banner-warsh",
+      "file": "surah-banner-warsh.svg",
+      "file_1row": "surah-banner-warsh-1row.svg",
+      "label": "Maghribi / Warsh Lace (KFGQPC)",
+      "aspect_ratio": 4.934,
+      "aspect_ratio_1row": 8.634,
+      "width": 863.429,
+      "height": 175.0,
+      "height_1row": 100.0,
+      "slot": {
+        "x": 0.245,
+        "y": 0.063,
+        "w": 0.51,
+        "h": 0.446
+      },
+      "slots": {
+        "center": {
+          "x": 0.245,
+          "y": 0.063,
+          "w": 0.51,
+          "h": 0.446
+        },
+        "right": {
+          "x": 0.817,
+          "y": 0.097,
+          "w": 0.169,
+          "h": 0.377
+        },
+        "left": {
+          "x": 0.014,
+          "y": 0.097,
+          "w": 0.169,
+          "h": 0.377
+        },
+        "basmalah": {
+          "x": 0.22,
+          "y": 0.566,
+          "w": 0.56,
+          "h": 0.414
+        }
+      },
+      "slots_1row": {
+        "center": {
+          "x": 0.245,
+          "y": 0.11,
+          "w": 0.51,
+          "h": 0.78
+        },
+        "right": {
+          "x": 0.817,
+          "y": 0.17,
+          "w": 0.169,
+          "h": 0.66
+        },
+        "left": {
+          "x": 0.014,
+          "y": 0.17,
+          "w": 0.169,
+          "h": 0.66
+        }
+      },
+      "source": "quran-ws/quran-assets (King Fahd Complex Warsh, Option B2 3-panel Hafezi arch)",
+      "license": "LicenseRef-KFGQPC"
+    },
+    {
+      "id": "banner-botanical",
+      "file": "surah-banner-botanical.svg",
+      "file_1row": "surah-banner-botanical-1row.svg",
+      "label": "Botanical Scroll — Wide (MIT)",
+      "aspect_ratio": 4.934,
+      "aspect_ratio_1row": 8.634,
+      "width": 863.429,
+      "height": 175.0,
+      "height_1row": 100.0,
+      "slot": {
+        "x": 0.245,
+        "y": 0.063,
+        "w": 0.51,
+        "h": 0.446
+      },
+      "slots": {
+        "center": {
+          "x": 0.245,
+          "y": 0.063,
+          "w": 0.51,
+          "h": 0.446
+        },
+        "right": {
+          "x": 0.766,
+          "y": 0.097,
+          "w": 0.16,
+          "h": 0.377
+        },
+        "left": {
+          "x": 0.074,
+          "y": 0.097,
+          "w": 0.16,
+          "h": 0.377
+        },
+        "basmalah": {
+          "x": 0.2,
+          "y": 0.58,
+          "w": 0.6,
+          "h": 0.389
+        }
+      },
+      "slots_1row": {
+        "center": {
+          "x": 0.245,
+          "y": 0.11,
+          "w": 0.51,
+          "h": 0.78
+        },
+        "right": {
+          "x": 0.766,
+          "y": 0.17,
+          "w": 0.16,
+          "h": 0.66
+        },
+        "left": {
+          "x": 0.074,
+          "y": 0.17,
+          "w": 0.16,
+          "h": 0.66
+        }
+      },
+      "source": "adelpro/open-quran-view (Option B2 3-panel Hafezi arch)",
+      "license": "MIT"
+    }
+  ]
+}

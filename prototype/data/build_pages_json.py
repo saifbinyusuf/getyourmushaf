@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build normalized prototype/data/pages_1_3.json directly from QUL indopak-qudratullah-json/{1,2,3}.json."""
+"""Build normalized prototype/data/pages_prototype.json directly from QUL indopak-qudratullah-json/{1,2,3,50,51}.json."""
 
 from __future__ import annotations
 
@@ -9,15 +9,24 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 QUL_DIR = ROOT / "indopak-qudratullah-json"
-OUT_PATH = Path(__file__).parent / "pages_1_3.json"
+OUT_PATH = Path(__file__).parent / "pages_prototype.json"
 
 URDU_DIGITS = str.maketrans("0123456789", "۰۱۲۳۴۵۶۷۸۹")
 PUA_RE = re.compile(r"[\uE000-\uF8FF]+")
 # In QUL indopak-nastaleeq tokens, U+06DF (empty circle stub) precedes U+F500..F61E inside end tokens.
-# U+06E0 (ruku ع pill), U+06D8 (waqf lazim م pill), and U+F652 (tiny boxed وقف لازم) render as white-in-black boxes,
-# so we extract them as boolean flags and strip them from text_qul so renderers draw crisp plain-ink marks instead.
+# U+06E0 (ruku ع pill), U+06D8 (waqf lazim م pill), U+F651 (word-attached boxed وقف لازم),
+# and U+F652 (end-token tiny boxed وقف لازم) render as white-in-black boxes, so we extract them
+# as boolean flags / inline_waqf_plain and strip them from text_qul so renderers draw crisp plain-ink marks.
 END_HINT_RE = re.compile(r"[\uF500-\uF61E]")
-INVERTED_BOX_RE = re.compile(r"[\u06D8\u06E0\uF652]")
+INVERTED_BOX_RE = re.compile(r"[\u06D8\u06E0\uF651\uF652]")
+
+SURAH_BANNERS = {
+    3: {
+        "ayahs_label": "اٰیَاتُہَا ٢٠٠",
+        "title_line": "(٣) سُوْرَۃُ اٰلِ عِمْرٰنَ مَدَنِیَّۃٌ (٨٩)",
+        "rukus_label": "رُکُوْعَاتُہَا ٢٠",
+    },
+}
 
 # Static frame metadata (headers, footers, Surah intro blocks, side-margin annotations)
 PAGE_META = {
@@ -73,6 +82,40 @@ PAGE_META = {
         ],
         "basmalah_is_first_ayah_line": False,
     },
+    50: {
+        "layout_kind": "body",
+        "side": "left",
+        "juz_number": 3,
+        "surah_number": 3,
+        "surah_block": None,
+        "header": {
+            "right": "تلك الرسل ٣",
+            "center": "٥٠",
+            "left": "آل عمران ٣",
+        },
+        "footer": "منزل ١",
+        "margin_annotations": [
+            {"type": "waqf_note", "line_anchor": 12.0, "note": "وقف لازم"},
+        ],
+        "basmalah_is_first_ayah_line": False,
+    },
+    51: {
+        "layout_kind": "body",
+        "side": "right",
+        "juz_number": 3,
+        "surah_number": 3,
+        "surah_block": None,
+        "header": {
+            "right": "تلك الرسل ٣",
+            "center": "٥١",
+            "left": "آل عمران ٣",
+        },
+        "footer": "منزل ١",
+        "margin_annotations": [
+            {"type": "ruku", "line_anchor": 2.0, "ruku_tiers": ["١", "٩", "٩"], "label": "ع"},
+        ],
+        "basmalah_is_first_ayah_line": False,
+    },
 }
 
 DEFAULT_BASMALAH_QUL = "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِیْمِ"
@@ -97,7 +140,7 @@ def parse_end_token(token: str) -> dict | None:
     is_blank = cp == 0xF61E
     ayah_num = None if is_blank else (cp - 0xF500 + 1)
     ends_ruku = "\u06e0" in token
-    has_waqf_lazim = ("\u06d8" in token) or ("\uf652" in token)
+    has_waqf_lazim = ("\u06d8" in token) or ("\uf651" in token) or ("\uf652" in token)
     return {
         "is_blank_end": is_blank,
         "display_number": "" if is_blank else str(ayah_num).translate(URDU_DIGITS),
@@ -115,14 +158,15 @@ def main() -> None:
     current_ayah = 1
     current_word_idx = 0
 
-    for pnum in (1, 2, 3):
+    for pnum in (1, 2, 3, 50, 51):
         raw = json.loads((QUL_DIR / f"{pnum}.json").read_text(encoding="utf-8"))
         meta = PAGE_META[pnum]
+        is_opening = meta["layout_kind"] == "opening"
         raw_lines = [raw["lines"][k] for k in sorted(raw["lines"].keys(), key=int)]
 
         basmalah_obj = None
-        verse_lines_out: list[dict] = []
-        verse_line_counter = 0
+        lines_out: list[dict] = []
+        slot_counter = 0
 
         for rl in raw_lines:
             ltype = rl["type"]
@@ -130,15 +174,40 @@ def main() -> None:
                 current_surah = rl["surah_number"]
                 current_ayah = 0
                 current_word_idx = 0
+                if not is_opening:
+                    slot_counter += 1
+                    lines_out.append(
+                        {
+                            "line_number": slot_counter,
+                            "line_type": "surah_name",
+                            "is_centered": True,
+                            "surah_number": rl["surah_number"],
+                            "surah_banner": SURAH_BANNERS[rl["surah_number"]],
+                            "words": [],
+                        }
+                    )
                 continue
 
             if ltype == "basmallah":
-                basmalah_obj = {
-                    "text_qul": DEFAULT_BASMALAH_QUL,
-                    "text_standard": DEFAULT_BASMALAH_QUL,
-                    "has_blank_end": False,
-                    "end_qul": None,
-                }
+                if is_opening:
+                    basmalah_obj = {
+                        "text_qul": DEFAULT_BASMALAH_QUL,
+                        "text_standard": DEFAULT_BASMALAH_QUL,
+                        "has_blank_end": False,
+                        "end_qul": None,
+                    }
+                else:
+                    slot_counter += 1
+                    lines_out.append(
+                        {
+                            "line_number": slot_counter,
+                            "line_type": "basmallah",
+                            "is_centered": True,
+                            "text_qul": DEFAULT_BASMALAH_QUL,
+                            "text_standard": DEFAULT_BASMALAH_QUL,
+                            "words": [],
+                        }
+                    )
                 current_ayah = 1
                 current_word_idx = 0
                 continue
@@ -169,7 +238,7 @@ def main() -> None:
                 if current_ayah == 0:
                     current_ayah = 1
 
-                verse_line_counter += 1
+                slot_counter += 1
                 words_out: list[dict] = []
                 for offset, tok in enumerate(tokens):
                     wid = first_wid + offset
@@ -203,7 +272,12 @@ def main() -> None:
                     else:
                         current_word_idx += 1
                         loc = f"{current_surah}:{current_ayah}:{current_word_idx}"
-                        plain_cap = "م" if ("\u06d8" in tok or "\uf652" in tok) else ("ع" if "\u06e0" in tok else None)
+                        plain_cap = (
+                            "م"
+                            if ("\u06d8" in tok or "\uf651" in tok or "\uf652" in tok)
+                            else ("ع" if "\u06e0" in tok else None)
+                        )
+                        cleaned_qul = strip_inverted_boxes(tok)
                         word_obj = {
                             "id": wid,
                             "location": loc,
@@ -211,17 +285,20 @@ def main() -> None:
                             "ayah": current_ayah,
                             "word_index": current_word_idx,
                             "char_type": "word",
-                            "text_qul": strip_inverted_boxes(tok),
+                            "text_qul": cleaned_qul,
                             "text_standard": to_standard_arabic(tok),
                         }
+                        if cleaned_qul != tok:
+                            word_obj["text_qul_raw"] = tok
                         if plain_cap:
                             word_obj["inline_waqf_plain"] = plain_cap
                         words_out.append(word_obj)
 
-                verse_lines_out.append(
+                lines_out.append(
                     {
-                        "line_number": verse_line_counter,
-                        "is_centered": rl.get("alignment") == "centered" and meta["layout_kind"] != "opening",
+                        "line_number": slot_counter,
+                        "line_type": "ayah",
+                        "is_centered": rl.get("alignment") == "centered" and not is_opening,
                         "first_word_id": first_wid,
                         "last_word_id": last_wid,
                         "first_location": words_out[0]["location"],
@@ -234,7 +311,7 @@ def main() -> None:
             {
                 "page_number": pnum,
                 "layout_kind": meta["layout_kind"],
-                "total_lines": len(verse_lines_out),
+                "total_lines": len(lines_out),
                 "side": meta["side"],
                 "juz_number": meta["juz_number"],
                 "surah_number": meta["surah_number"],
@@ -243,15 +320,41 @@ def main() -> None:
                 "header": meta["header"],
                 "footer": meta["footer"],
                 "margin_annotations": meta["margin_annotations"],
-                "lines": verse_lines_out,
+                "lines": lines_out,
             }
         )
 
+    # Structural assertions for the 5-page prototype (Pages 1–3 & 50–51)
+    assert [pg["page_number"] for pg in pages_out] == [1, 2, 3, 50, 51]
+    by_num = {pg["page_number"]: pg for pg in pages_out}
+
+    p50 = by_num[50]
+    assert p50["total_lines"] == 15
+    assert p50["lines"][0]["line_type"] == "surah_name" and p50["lines"][0]["surah_number"] == 3
+    assert p50["lines"][1]["line_type"] == "basmallah"
+    assert p50["lines"][2]["first_location"] == "3:1:1"
+    p50_l12_words = p50["lines"][11]["words"]
+    assert any(w.get("inline_waqf_plain") == "م" for w in p50_l12_words), "Missing inline_waqf_plain='م' on Page 50 L12"
+    assert all(
+        ("\uf651" not in w["text_qul"] and "\u06d8" not in w["text_qul"])
+        for w in p50_l12_words
+    ), "Unstripped U+F651 or U+06D8 found on Page 50 L12"
+    assert p50["lines"][14]["last_location"].startswith("3:8:")
+
+    p51 = by_num[51]
+    assert p51["total_lines"] == 15
+    assert p51["lines"][0]["first_location"] == "3:9:1"
+    assert any(
+        w.get("ends_ruku") is True and w.get("ayah_number") == 9
+        for w in p51["lines"][1]["words"]
+    ), "Missing ruku end on Page 51 L2 (ayah 9)"
+    assert p51["lines"][14]["last_location"].startswith("3:15:")
+
     output = {
         "meta": {
-            "title": "15-Line Hafezi Qur'an — QUL Qudratullah Vector Prototype (Pages 1–3)",
+            "title": "15-Line Hafezi Qur'an — QUL Qudratullah Vector Prototype (Pages 1–3 & 50–51, Surah Ale Imran)",
             "edition": "indopak-15-lines-qudratullah",
-            "source": f"QUL {info['name']} ({info['number_of_pages']} pages, {info['lines_per_page']} lines/page) — indopak-qudratullah-json/{{1,2,3}}.json",
+            "source": f"QUL {info['name']} ({info['number_of_pages']} pages, {info['lines_per_page']} lines/page) — indopak-qudratullah-json/{{1,2,3,50,51}}.json",
             "attribution": "Quranic layout, word data & IndoPak Nastaleeq Waqf Lazim font provided by Quranic Universal Library (QUL) by Tarteel AI / Quran Foundation.",
             "total_pages_in_mushaf": info["number_of_pages"],
             "lines_per_page": info["lines_per_page"],
@@ -271,6 +374,8 @@ def main() -> None:
                 {"page": 1, "level": 1, "title": "Juz 1 — الجزء ۱"},
                 {"page": 1, "level": 2, "title": "1. Surah Al-Fatihah — سورة الفاتحة"},
                 {"page": 2, "level": 2, "title": "2. Surah Al-Baqarah — سورة البقرة"},
+                {"page": 50, "level": 1, "title": "Juz 3 — الجزء ۳"},
+                {"page": 50, "level": 2, "title": "3. Surah Ale Imran — سورة آل عمران"},
             ],
         },
         "pages": pages_out,
@@ -279,14 +384,19 @@ def main() -> None:
     OUT_PATH.write_text(json.dumps(output, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"Wrote {OUT_PATH} ({OUT_PATH.stat().st_size} bytes)")
     for pg in pages_out:
-        bm_info = f"basmalah(blank_end={pg['basmalah']['has_blank_end']})" if pg["basmalah"] else "no basmalah"
-        print(f"\nPage {pg['page_number']} ({pg['layout_kind']}, {pg['total_lines']} verse lines, side={pg['side']}, {bm_info})")
+        bm_info = f"basmalah(blank_end={pg['basmalah']['has_blank_end']})" if pg["basmalah"] else "no page-level basmalah"
+        print(f"\nPage {pg['page_number']} ({pg['layout_kind']}, {pg['total_lines']} lines, side={pg['side']}, {bm_info})")
         for ln in pg["lines"]:
-            preview = " ".join(
-                (f"({' ' if w['is_blank_end'] else w['display_number']})" if w["char_type"] == "end" else w["text_standard"])
-                for w in ln["words"]
-            )
-            print(f"  L{ln['line_number']:02d} [{ln['first_location']}..{ln['last_location']}] ({len(ln['words']):2d} tok): {preview}")
+            if ln["line_type"] == "surah_name":
+                print(f"  L{ln['line_number']:02d} [surah_name] surah={ln['surah_number']}: {ln['surah_banner']['title_line']}")
+            elif ln["line_type"] == "basmallah":
+                print(f"  L{ln['line_number']:02d} [basmallah]  {ln['text_standard']}")
+            else:
+                preview = " ".join(
+                    (f"({' ' if w['is_blank_end'] else w['display_number']})" if w["char_type"] == "end" else w["text_standard"])
+                    for w in ln["words"]
+                )
+                print(f"  L{ln['line_number']:02d} [{ln['first_location']}..{ln['last_location']}] ({len(ln['words']):2d} tok): {preview}")
 
 
 if __name__ == "__main__":

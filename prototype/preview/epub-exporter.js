@@ -325,6 +325,12 @@ ${uses.join("\n")}
         wordHtml = `<span class="w cl">${esc}</span>`;
       }
 
+      if (diacritics === "full" && w.inline_waqf_plain) {
+        const capCls = w.inline_waqf_plain === "ع" ? "is-ruku" : "is-waqf-lazim";
+        const padCls = WIDE_OVERHANG_WAQF_RE.test(filtered) ? "overhang-waqf-wide" : "overhang-waqf";
+        wordHtml = `<span class="${padCls} inline-waqf-wrap${topCls}">${esc}<span class="inline-waqf-cap ${capCls}" aria-hidden="true">${escapeXml(w.inline_waqf_plain)}</span></span>`;
+      }
+
       if (isPaired) {
         const endHtml = buildEndTokenHtml(words[i + 1], diacritics);
         out.push(`<span class="end-pair cl">${wordHtml}&#x200A;${endHtml}</span>`);
@@ -575,6 +581,71 @@ html, body {
   max-height: none;
 }
 
+.surah-banner-block {
+  position: absolute;
+  overflow: visible;
+}
+.surah-banner-band {
+  position: absolute;
+  left: 0;
+  width: 100%;
+}
+.surah-banner-svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  border: 0;
+  max-width: none;
+  max-height: none;
+}
+.surah-banner-minimal {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border: 2px solid ${pal.ink};
+}
+.surah-banner-minimal-inner {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  bottom: 4px;
+  left: 4px;
+  border: 1px solid ${pal.ink};
+}
+.surah-banner-plain {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-top: 1px solid ${pal.rule};
+  border-bottom: 1px solid ${pal.rule};
+}
+.surah-banner-cell {
+  position: absolute;
+  text-align: center;
+  direction: rtl;
+  white-space: nowrap;
+  color: ${pal.ink};
+}
+.surah-banner-side {
+  position: absolute;
+  text-align: center;
+  direction: rtl;
+  white-space: nowrap;
+  color: ${pal.ink};
+}
+.surah-banner-basmalah {
+  position: absolute;
+  text-align: center;
+  direction: rtl;
+  white-space: nowrap;
+  color: ${pal.ink};
+}
+
 .h-rule {
   position: absolute;
   height: 0;
@@ -628,6 +699,17 @@ html, body {
 }
 .overhang-waqf-wide {
   padding-left: 0.36em;
+}
+.inline-waqf-wrap {
+  position: relative;
+}
+.inline-waqf-cap {
+  position: absolute;
+  left: 0.14em;
+  bottom: 80%;
+  font-size: 0.42em;
+  line-height: 1;
+  color: ${pal.ink};
 }
 
 .end-pair {
@@ -803,7 +885,7 @@ body.cover-body {
     ctx.font = `600 ${metaSz}px ui-sans-serif, system-ui, -apple-system, sans-serif`;
     ctx.fillText("15-LINE HAFEZI QUR'AN  ·  FIXED-LAYOUT RTL", vw / 2, vh * 0.80);
     ctx.font = `400 ${Math.round(metaSz * 0.88)}px ui-sans-serif, system-ui, -apple-system, sans-serif`;
-    ctx.fillText(`${state.preset.toUpperCase()}  ·  PAGES 1–3 PROTOTYPE`, vw / 2, vh * 0.80 + metaSz * 1.9);
+    ctx.fillText(`${state.preset.toUpperCase()}  ·  SAMPLE PROTOTYPE`, vw / 2, vh * 0.80 + metaSz * 1.9);
     ctx.globalAlpha = 1;
 
     const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/jpeg", 0.9));
@@ -968,6 +1050,7 @@ ${spineXml}
       themes,
       svgCache,
       basmalahCache,
+      surahBannerCache,
     } = options;
 
     const pal = themes[state.theme] || themes.eink;
@@ -1020,17 +1103,32 @@ ${spineXml}
 
     // Compose deduplicated vector frame SVGs and compute per-page geometry
     const frameSvgCache = new Map();
+    const bannerSvgCache = new Map();
     const pages = dataset.pages;
     const pageInfos = pages.map((pg) => {
       const geom = computePageGeometry(pg, state, epubPxPerMm, frameSvgCache, svgCache, pal);
-      const linesHtml = pg.lines.map((ln) => ({
-        lineNumber: ln.line_number,
-        isCentered: Boolean(ln.is_centered),
-        html: buildLineInnerHtml(ln.words, {
-          textField,
-          diacritics: state.diacritics,
-        }),
-      }));
+      const linesHtml = pg.lines.map((ln) => {
+        const ltype = ln.line_type || "ayah";
+        if (ltype !== "ayah") {
+          return {
+            lineNumber: ln.line_number,
+            lineType: ltype,
+            isCentered: true,
+            rawLine: ln,
+            html: "",
+          };
+        }
+        return {
+          lineNumber: ln.line_number,
+          lineType: "ayah",
+          isCentered: Boolean(ln.is_centered),
+          rawLine: ln,
+          html: buildLineInnerHtml(ln.words, {
+            textField,
+            diacritics: state.diacritics,
+          }),
+        };
+      });
       return { pg, geom, linesHtml };
     });
 
@@ -1060,12 +1158,14 @@ ${spineXml}
     const f1 = (n) => Number(n.toFixed(1));
     const pageSizes = new Map();
     const openingMetaWidths = new Map();
+    const bodyBannerPlans = new Map();
 
     try {
       for (const info of pageInfos) {
         const { pg, geom, linesHtml } = info;
         let maxSafeFit = 9999;
         for (const lh of linesHtml) {
+          if (lh.lineType !== "ayah") continue;
           probe.className = lh.isCentered ? "ep-probe ep-plain" : "ep-probe";
           probe.innerHTML = lh.html;
           const w = probe.getBoundingClientRect().width;
@@ -1103,7 +1203,7 @@ ${spineXml}
         const pageSz = pageSizes.get(pg.page_number);
         const metaSz = pageSz * 0.72;
         const innerW = geom.ruleW;
-        const titleClean = easternToUrdu(pg.surah_block.title_line).replaceAll("(", "﴾").replaceAll(")", "﴿");
+        const titleClean = easternToUrdu(pg.surah_block.title_line);
         const metaRows = [
           { txt: easternToUrdu(pg.surah_block.ayahs_label), factor: 0.92 },
           { txt: titleClean, factor: 1.14 },
@@ -1138,18 +1238,185 @@ ${spineXml}
         }
         openingMetaWidths.set(pg.page_number, { fittedRows, plainBmSz });
       }
+
+      // Pre-measure mid-Mushaf Surah banner text overlays & plain-text Basmalahs
+      const measureTextWidth = (txt, sz) => {
+        probeHost.style.fontFamily = `"${primaryFamily}", serif`;
+        probeHost.style.fontSize = `${refSz}px`;
+        probe.className = "ep-probe ep-plain";
+        probe.textContent = txt;
+        return probe.getBoundingClientRect().width * (sz / refSz);
+      };
+
+      const bnAsset = surahBannerCache && surahBannerCache.get ? surahBannerCache.get(state.surahBannerStyle) : null;
+      const bnHref = bnAsset ? `images/${bnAsset.id}.svg` : null;
+
+      for (const info of pageInfos) {
+        const { pg, geom, linesHtml } = info;
+        if (geom.isOpening) continue;
+        const pageSz = pageSizes.get(pg.page_number);
+        const plans = [];
+
+        for (let li = 0; li < linesHtml.length; ) {
+          const lh = linesHtml[li];
+          if (lh.lineType === "surah_name") {
+            const nextLh = linesHtml[li + 1];
+            const hasBasmalah = Boolean(nextLh && nextLh.lineType === "basmallah");
+            const span = hasBasmalah ? 2 : 1;
+
+            const padX = Math.max(4.0, geom.ruleBoxW * 0.012);
+            const padTop = li === 0 ? Math.max(2.0, geom.actualSlotH * 0.04) : Math.max(2.6, geom.actualSlotH * 0.07);
+            const padBot = Math.max(1.4, geom.actualSlotH * 0.03);
+            const blockX = geom.ruleBoxX + padX;
+            const blockW = geom.ruleBoxW - 2 * padX;
+            const blockY = geom.linesY0 + li * geom.actualSlotH + padTop;
+            const blockH = span * geom.actualSlotH - padTop - padBot;
+
+            const bnW = blockW;
+            let bnH, bnY, slots, activeHref = null;
+            if (hasBasmalah) {
+              const targetRatio = bnAsset ? bnAsset.aspect_ratio : 4.934;
+              bnH = Math.min(blockH, bnW / (targetRatio * 0.82));
+              bnY = (blockH - bnH) / 2;
+              if (bnAsset) {
+                slots = bnAsset.slots;
+                activeHref = bnHref;
+                if (!bannerSvgCache.has(bnAsset.id)) {
+                  bannerSvgCache.set(bnAsset.id, { href: activeHref, svg: themeSvg(bnAsset.raw, pal) });
+                }
+              } else if (state.surahBannerStyle === "minimal") {
+                slots = {
+                  center:   { x: 0.19, y: 0.06, w: 0.62, h: 0.44 },
+                  right:    { x: 0.81, y: 0.06, w: 0.18, h: 0.44 },
+                  left:     { x: 0.01, y: 0.06, w: 0.18, h: 0.44 },
+                  basmalah: { x: 0.04, y: 0.54, w: 0.92, h: 0.42 },
+                };
+              } else {
+                slots = {
+                  center:   { x: 0.19, y: 0.04, w: 0.62, h: 0.48 },
+                  right:    { x: 0.81, y: 0.04, w: 0.19, h: 0.48 },
+                  left:     { x: 0.00, y: 0.04, w: 0.19, h: 0.48 },
+                  basmalah: { x: 0.02, y: 0.55, w: 0.96, h: 0.43 },
+                };
+              }
+            } else {
+              const targetRatio = bnAsset ? bnAsset.aspect_ratio_1row : 8.634;
+              bnH = Math.min(blockH * 0.92, bnW / (targetRatio * 0.88));
+              bnY = (blockH - bnH) / 2;
+              if (bnAsset) {
+                slots = bnAsset.slots_1row;
+                activeHref = `images/${bnAsset.id}-1row.svg`;
+                const cacheKey = `${bnAsset.id}-1row`;
+                if (!bannerSvgCache.has(cacheKey)) {
+                  bannerSvgCache.set(cacheKey, { href: activeHref, svg: themeSvg(bnAsset.raw1Row, pal) });
+                }
+              } else if (state.surahBannerStyle === "minimal") {
+                slots = {
+                  center: { x: 0.19, y: 0.10, w: 0.62, h: 0.80 },
+                  right:  { x: 0.81, y: 0.10, w: 0.18, h: 0.80 },
+                  left:   { x: 0.01, y: 0.10, w: 0.18, h: 0.80 },
+                };
+              } else {
+                slots = {
+                  center: { x: 0.19, y: 0.08, w: 0.62, h: 0.84 },
+                  right:  { x: 0.81, y: 0.08, w: 0.19, h: 0.84 },
+                  left:   { x: 0.00, y: 0.08, w: 0.19, h: 0.84 },
+                };
+              }
+            }
+
+            const sb = lh.rawLine.surah_banner || {};
+            const rTxt = easternToUrdu(sb.ayahs_label || "");
+            const cTxt = easternToUrdu(sb.title_line || "");
+            const lTxt = easternToUrdu(sb.rukus_label || "");
+
+            const cW = bnW * slots.center.w;
+            const cH = bnH * slots.center.h;
+            let cSz = Math.min(pageSz * 0.94, cH * 0.76);
+            const cNatW = measureTextWidth(cTxt, cSz);
+            if (cNatW > cW * 0.94 && cNatW > 0) {
+              cSz = cSz * ((cW * 0.94) / cNatW) * 0.97;
+            }
+
+            const sideW = bnW * Math.min(slots.right.w, slots.left.w);
+            const sideH = bnH * Math.min(slots.right.h, slots.left.h);
+            let sideSz = Math.min(pageSz * 0.58, sideH * 0.62);
+            const rNatW = measureTextWidth(rTxt, sideSz);
+            const lNatW = measureTextWidth(lTxt, sideSz);
+            const maxSideW = sideW * 0.88;
+            if (rNatW > maxSideW && rNatW > 0) sideSz = Math.min(sideSz, sideSz * (maxSideW / rNatW) * 0.97);
+            if (lNatW > maxSideW && lNatW > 0) sideSz = Math.min(sideSz, sideSz * (maxSideW / lNatW) * 0.97);
+
+            let plainBmSz = pageSz * 0.96;
+            const bmBox = hasBasmalah && slots.basmalah ? slots.basmalah : null;
+            const bmW = bmBox ? bnW * bmBox.w : 0;
+            const bmH = bmBox ? bnH * bmBox.h : 0;
+            const bmTxt = hasBasmalah ? filterArabic(nextLh.rawLine[textField] || nextLh.rawLine.text_standard, state.diacritics) : "";
+            const bmAlt = hasBasmalah ? nextLh.rawLine.text_standard : "";
+            if (bmBox && state.basmalahStyle === "text") {
+              const bMaxW = bmW * 0.94;
+              const bMaxH = bmH * 0.62;
+              plainBmSz = Math.min(plainBmSz, bMaxH);
+              const bNatW = measureTextWidth(bmTxt, plainBmSz);
+              if (bNatW > bMaxW && bNatW > 0) plainBmSz = plainBmSz * (bMaxW / bNatW) * 0.97;
+            }
+
+            plans.push({
+              li,
+              span,
+              kind: "banner",
+              blockX, blockY, blockW, blockH,
+              bnW, bnH, bnY,
+              bnHref: activeHref,
+              bannerStyle: state.surahBannerStyle,
+              slots,
+              rTxt, cTxt, lTxt,
+              cSz, sideSz,
+              hasBasmalah, bmBox, bmW, bmH, bmTxt, bmAlt, plainBmSz,
+            });
+            li += span;
+            continue;
+          }
+
+          if (lh.lineType === "basmallah") {
+            const bmTxt = filterArabic(lh.rawLine[textField] || lh.rawLine.text_standard, state.diacritics);
+            let plainBmSz = Math.min(pageSz * 0.96, geom.actualSlotH * 0.60);
+            const bNatW = measureTextWidth(bmTxt, plainBmSz);
+            if (bNatW > geom.activeW * 0.94 && bNatW > 0) plainBmSz = plainBmSz * ((geom.activeW * 0.94) / bNatW) * 0.97;
+            plans.push({
+              li,
+              span: 1,
+              kind: "basmallah",
+              bmTxt,
+              bmAlt: lh.rawLine.text_standard,
+              plainBmSz,
+            });
+            li += 1;
+            continue;
+          }
+
+          li += 1;
+        }
+        bodyBannerPlans.set(pg.page_number, plans);
+      }
     } finally {
       probeHost.remove();
     }
 
-    // Collect image assets (deduplicated composed frame SVGs + active calligraphic Basmalah SVG)
+    // Collect image assets (deduplicated composed frame SVGs, Surah banners, and active calligraphic Basmalah SVG)
     const imageEntries = [];
     for (const composed of frameSvgCache.values()) {
       imageEntries.push({ href: composed.href, mediaType: "image/svg+xml", data: composed.svg });
     }
+    for (const bn of bannerSvgCache.values()) {
+      imageEntries.push({ href: bn.href, mediaType: "image/svg+xml", data: bn.svg });
+    }
+    const needsBasmalah = pageInfos.some(
+      (x) => x.geom.isOpening || x.linesHtml.some((lh) => lh.lineType === "basmallah")
+    );
     const bmAsset = state.basmalahStyle !== "text" ? basmalahCache.get(state.basmalahStyle) : null;
     const bmHref = bmAsset ? `images/${state.basmalahStyle}.svg` : null;
-    if (bmAsset && pageInfos.some((x) => x.geom.isOpening)) {
+    if (bmAsset && needsBasmalah) {
       imageEntries.push({ href: bmHref, mediaType: "image/svg+xml", data: themeSvg(bmAsset.raw, pal) });
     }
 
@@ -1253,9 +1520,94 @@ ${spineXml}
         }
       }
 
-      // 4. Lines layer (single uniform font-size once per page, never inline font-family!)
+      // 4. Mid-Mushaf Surah banners + Lines layer (single uniform font-size once per page, never inline font-family!)
+      const plansByLine = new Map();
+      for (const pl of bodyBannerPlans.get(pnum) || []) {
+        plansByLine.set(pl.li, pl);
+      }
+
+      const renderEpubBasmalahInner = (maxW, maxH, bmTxt, bmAlt, plainBmSz) => {
+        if (bmAsset) {
+          const ratio = bmAsset.aspect_ratio;
+          const availW = maxW * 0.94;
+          const baseH = Math.min(maxH * 0.94, availW / ratio);
+          const bmH = Math.min(baseH * state.fontScale, maxH * 0.94, availW / ratio);
+          const bmW = bmH * ratio;
+          const padTop = Math.max(0, (maxH - bmH) / 2);
+          return `<div style="padding-top:${f1(padTop)}px;"><img class="basmalah-svg" src="${bmHref}" width="${Math.round(bmW)}" height="${Math.round(bmH)}" alt="${escapeXml(bmAlt)}" style="width:${f1(bmW)}px;height:${f1(bmH)}px;"/></div>`;
+        }
+        return `<div style="line-height:${f1(maxH)}px;font-size:${f1(plainBmSz)}px;">${escapeXml(bmTxt)}</div>`;
+      };
+
       parts.push(`  <div class="lines-layer" style="font-size:${f1(pageSz)}px;">`);
-      linesHtml.forEach((lh, li) => {
+      for (let li = 0; li < linesHtml.length; ) {
+        const lh = linesHtml[li];
+        const plan = plansByLine.get(li);
+
+        if (plan && plan.kind === "banner") {
+          const sl = plan.slots;
+          const placeBox = (b, cls, txt, sz) =>
+            `<div class="${cls}" style="left:${f1(plan.bnW * b.x)}px;top:${f1(plan.bnH * b.y)}px;width:${f1(plan.bnW * b.w)}px;height:${f1(plan.bnH * b.h)}px;line-height:${f1(plan.bnH * b.h)}px;font-size:${f1(sz)}px;">${escapeXml(txt)}</div>`;
+
+          let bgMarkup = "";
+          if (plan.bnHref) {
+            bgMarkup = `<img class="surah-banner-svg" src="${plan.bnHref}" width="${Math.round(plan.bnW)}" height="${Math.round(plan.bnH)}" alt="" style="width:${f1(plan.bnW)}px;height:${f1(plan.bnH)}px;"/>`;
+          } else if (plan.bannerStyle === "minimal") {
+            const divs = plan.hasBasmalah
+              ? `<div style="position:absolute;left:4px;right:4px;top:52%;border-top:1px solid ${pal.ink};"></div>` +
+                `<div style="position:absolute;left:19%;top:4px;bottom:48%;border-left:1px solid ${pal.ink};"></div>` +
+                `<div style="position:absolute;right:19%;top:4px;bottom:48%;border-right:1px solid ${pal.ink};"></div>`
+              : `<div style="position:absolute;left:19%;top:4px;bottom:4px;border-left:1px solid ${pal.ink};"></div>` +
+                `<div style="position:absolute;right:19%;top:4px;bottom:4px;border-right:1px solid ${pal.ink};"></div>`;
+            bgMarkup = `<div class="surah-banner-minimal"><div class="surah-banner-minimal-inner"></div>${divs}</div>`;
+          } else {
+            const hDiv = plan.hasBasmalah ? `<div style="position:absolute;left:0;right:0;top:53%;border-top:1px solid ${pal.rule};"></div>` : "";
+            bgMarkup = `<div class="surah-banner-plain">${hDiv}</div>`;
+          }
+
+          let bmHtml = "";
+          if (plan.bmBox) {
+            const bb = plan.bmBox;
+            bmHtml = `<div class="surah-banner-basmalah" style="left:${f1(plan.bnW * bb.x)}px;top:${f1(plan.bnH * bb.y)}px;width:${f1(plan.bnW * bb.w)}px;height:${f1(plan.bnH * bb.h)}px;">${renderEpubBasmalahInner(plan.bmW, plan.bmH, plan.bmTxt, plan.bmAlt, plan.plainBmSz)}</div>`;
+          }
+
+          const bandHtml =
+            `<div class="surah-banner-band" style="top:${f1(plan.bnY)}px;height:${f1(plan.bnH)}px;">` +
+            bgMarkup +
+            placeBox(sl.center, "surah-banner-cell", plan.cTxt, plan.cSz) +
+            placeBox(sl.right, "surah-banner-side", plan.rTxt, plan.sideSz) +
+            placeBox(sl.left, "surah-banner-side", plan.lTxt, plan.sideSz) +
+            bmHtml +
+            `</div>`;
+
+          parts.push(
+            `    <div class="surah-banner-block" style="left:${f1(plan.blockX)}px;top:${f1(plan.blockY)}px;width:${f1(plan.blockW)}px;height:${f1(plan.blockH)}px;">` +
+            bandHtml +
+            `</div>`
+          );
+          if (state.showRules && (li + plan.span) < pg.total_lines) {
+            parts.push(
+              `    <div class="h-rule" style="left:${f1(geom.ruleBoxX)}px;top:${f1(geom.linesY0 + (li + plan.span) * geom.actualSlotH)}px;width:${f1(geom.ruleBoxW)}px;"></div>`
+            );
+          }
+          li += plan.span;
+          continue;
+        }
+
+        if (plan && plan.kind === "basmallah") {
+          const ly = geom.linesY0 + li * geom.actualSlotH;
+          parts.push(
+            `    <div class="surah-banner-basmalah" style="left:${f1(geom.activeX)}px;top:${f1(ly)}px;width:${f1(geom.activeW)}px;height:${f1(geom.actualSlotH)}px;">${renderEpubBasmalahInner(geom.activeW, geom.actualSlotH, plan.bmTxt, plan.bmAlt, plan.plainBmSz)}</div>`
+          );
+          if (state.showRules && li < pg.total_lines - 1) {
+            parts.push(
+              `    <div class="h-rule" style="left:${f1(geom.ruleBoxX)}px;top:${f1(ly + geom.actualSlotH)}px;width:${f1(geom.ruleBoxW)}px;"></div>`
+            );
+          }
+          li += 1;
+          continue;
+        }
+
         const ly = geom.linesY0 + li * geom.actualSlotH;
         const cls = lh.isCentered ? "mushaf-line centered" : "mushaf-line";
         parts.push(
@@ -1266,7 +1618,8 @@ ${spineXml}
             `    <div class="h-rule" style="left:${f1(geom.ruleBoxX)}px;top:${f1(ly + geom.actualSlotH)}px;width:${f1(geom.ruleBoxW)}px;"></div>`
           );
         }
-      });
+        li += 1;
+      }
       parts.push("  </div>");
 
       // 5. Outer side-margin annotations (no translate(-50%,-50%), zero Flexbox)
@@ -1305,6 +1658,13 @@ ${spineXml}
             parts.push(
               `  <div class="margin-rot" style="left:${f1(outerCenterX - boxW / 2)}px;top:${f1(ay - boxH / 2)}px;width:${f1(boxW)}px;height:${f1(boxH)}px;line-height:${f1(boxH)}px;font-size:${f1(wSz)}px;">— ${escapeXml(ann.note)}&#160;&#160;<span style="font-size:1.25em;color:${pal.ink};">ع</span></div>`
             );
+          } else if (ann.type === "waqf_note") {
+            const wSz = annSz * 0.86;
+            const boxW = wSz * 7.0;
+            const boxH = wSz * 2.0;
+            parts.push(
+              `  <div class="margin-rot" style="left:${f1(outerCenterX - boxW / 2)}px;top:${f1(ay - boxH / 2)}px;width:${f1(boxW)}px;height:${f1(boxH)}px;line-height:${f1(boxH)}px;font-size:${f1(wSz)}px;">${escapeXml(ann.note)}</div>`
+            );
           }
         }
       }
@@ -1342,8 +1702,11 @@ ${parts.join("\n")}
       imgZipEntries.push({ path: `OEBPS/${img.href}`, data: img.data });
     }
 
-    const uid = `urn:uuid:getyourmushaf-hafezi-p1-3-${state.preset}-${state.frame}-${state.theme}`;
-    const title = `Hafezi Qur'an (${state.preset.toUpperCase()} · ${state.frame} · Pages 1–3)`;
+    const pageRangeLabel = pageNums.length === 5 && pageNums[0] === 1 && pageNums[4] === 51
+      ? "Pages 1–3 & 50–51"
+      : `${pageNums.length} Pages`;
+    const uid = `urn:uuid:getyourmushaf-hafezi-proto-${state.preset}-${state.frame}-${state.theme}`;
+    const title = `Hafezi Qur'an (${state.preset.toUpperCase()} · ${state.frame} · ${pageRangeLabel})`;
     const stylesCss = buildStylesCss(vw, vh, pal, fontDeclarations, primaryFamily);
     const navXhtml = buildNavXhtml(dataset.meta.bookmarks, pageNums);
     const tocNcx = buildTocNcx(dataset.meta.bookmarks, pageNums.length, uid, title);

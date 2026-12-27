@@ -1,11 +1,12 @@
-// Parametric 15-Line Hafezi Qur'an Vector Template (Pages 1-3 Prototype)
-// Sources directly from QUL indopak-qudratullah-json/{1,2,3}.json.
+// Parametric 15-Line Hafezi Qur'an Vector Template (Pages 1–3 & 50–51 Prototype)
+// Sources directly from QUL indopak-qudratullah-json/{1,2,3,50,51}.json.
 // Centered pages by default; page_margin_mm zooms the Mushaf; font_scale & line_tightness tune density.
 // Two-pass uniform page-fit typography ensures all lines on a page (and both opening pages)
 // share one consistent font size and respond smoothly across the full font_scale range.
 
-#let data = json("../data/pages_1_3.json")
+#let data = json("../data/pages_prototype.json")
 #let basmalahs-meta = json("../svg/ornaments/basmalahs.json")
+#let surah-banners-meta = json("../svg/ornaments/surah-banners.json")
 
 #let cfg-raw = sys.inputs.at("config", default: "{}")
 #let cfg = json(bytes(cfg-raw))
@@ -31,6 +32,7 @@
 } else {
   "text"
 }
+#let surah-banner-style = cfg.at("surah_banner_style", default: surah-banners-meta.default)
 #let diacritics-mode = cfg.at("diacritics_mode", default: "full") // full | no-waqf | hifz-blank
 #let base-font-scale = cfg.at("font_scale", default: 1.0)
 #let line-tightness = cfg.at("line_tightness", default: 1.0) // 0.80..1.15 (smaller = tighter lines)
@@ -63,6 +65,19 @@
   basmalah-assets.insert(item.id, (
     svg: load-themed-svg("../svg/ornaments/" + item.file),
     ratio: item.aspect_ratio,
+  ))
+}
+
+// Build themed map of curated calligraphic Surah banner SVGs (Option B2 2-row + B1 1-row fallback)
+#let surah-banner-assets = (:)
+#for item in surah-banners-meta.items {
+  surah-banner-assets.insert(item.id, (
+    svg: load-themed-svg("../svg/ornaments/" + item.file),
+    svg-1row: load-themed-svg("../svg/ornaments/" + item.file_1row),
+    ratio: item.aspect_ratio,
+    ratio-1row: item.aspect_ratio_1row,
+    slots: item.slots,
+    slots-1row: item.slots_1row,
   ))
 }
 
@@ -256,7 +271,7 @@
         ))
         i += 2
       } else {
-        clusters.push((kind: "word", text: t))
+        clusters.push((kind: "word", text: t, inline-cap: w.at("inline_waqf_plain", default: none)))
         i += 1
       }
     }
@@ -283,7 +298,7 @@
 #let overhanging-waqf-re = regex("[\u{0610}\u{0614}\u{0615}\u{0617}\u{065A}\u{06D6}-\u{06DB}\u{06E0}\u{06E3}\u{06E5}\u{06E6}\u{06E9}-\u{06EC}]")
 #let wide-overhanging-waqf-re = regex("[\u{06D6}\u{06E0}\u{06E5}\u{06E9}\u{06EA}\u{06EB}]")
 
-#let render-word-text(t, sz) = {
+#let render-word-text(t, sz, inline-cap: none) = {
   let t-style = (
     font: font-family,
     size: sz,
@@ -293,18 +308,35 @@
     top-edge: "ascender",
     bottom-edge: "descender",
   )
-  if t.contains(wide-overhanging-waqf-re) {
+  let base = if t.contains(wide-overhanging-waqf-re) {
     box(inset: (left: sz * 0.36), text(..t-style, t))
-  } else if t.contains(overhanging-waqf-re) {
+  } else if t.contains(overhanging-waqf-re) or inline-cap != none {
     box(inset: (left: sz * 0.27), text(..t-style, t))
   } else {
     box(text(..t-style, t))
+  }
+  if diacritics-mode == "full" and inline-cap != none {
+    box[
+      #base
+      #place(top + left, dx: sz * 0.04, dy: -sz * 0.26, text(
+        font: font-family,
+        size: sz * 0.44,
+        fill: col-ink,
+        top-edge: "bounds",
+        bottom-edge: "bounds",
+        dir: rtl,
+        lang: "ar",
+        inline-cap,
+      ))
+    ]
+  } else {
+    base
   }
 }
 
 #let render-cluster(c, sz) = {
   if c.kind == "word" {
-    render-word-text(c.text, sz)
+    render-word-text(c.text, sz, inline-cap: c.at("inline-cap", default: none))
   } else if c.kind == "end" {
     render-end-token(c, sz)
   } else {
@@ -435,7 +467,7 @@
 )
 #set text(font: font-family, fill: col-ink, dir: rtl, lang: "ar")
 
-// Render each page in pages_1_3.json
+// Render each page in pages_prototype.json
 #for (idx, pg) in data.pages.enumerate() {
   if idx > 0 {
     pagebreak()
@@ -554,7 +586,7 @@
 
       // Upper centered 3-line Surah metadata block (zoom-clamped to inner-w * 0.94)
       let meta-sz = page-sz * 0.72
-      let title-clean = eastern-to-urdu(pg.surah_block.title_line).replace("(", "﴾").replace(")", "﴿")
+      let title-clean = eastern-to-urdu(pg.surah_block.title_line)
       place(top + left, dx: inner-x, dy: text-y + surah-h * 0.28,
         box(width: inner-w, height: surah-h * 0.62,
           align(center + horizon, stack(dir: ttb, spacing: meta-sz * 0.42,
@@ -657,9 +689,11 @@
     let body-y0 = text-y + (text-h - body-lines-h) / 2
     let actual-slot-h = body-lines-h / pg.total_lines
 
+    let ayah-lines = pg.lines.filter(ln => ln.at("line_type", default: "ayah") == "ayah")
+
     context {
       let page-sz = compute-uniform-page-sz(
-        pg.lines,
+        ayah-lines,
         base-text-w,
         active-text-w,
         slot-h-ref,
@@ -670,23 +704,162 @@
         false,
       )
 
-      for (li, ln) in pg.lines.enumerate() {
-        let ly = body-y0 + li * actual-slot-h
-        place(top + left, dx: active-text-x, dy: ly,
-          render-mushaf-line-uniform(
-            ln.words,
-            active-text-w,
-            actual-slot-h,
-            page-sz,
-            is-centered: ln.is_centered,
-            active-gap-ratio: active-gap-ratio,
-            min-scale-x: min-scale-x,
+      let li = 0
+      while li < pg.lines.len() {
+        let ln = pg.lines.at(li)
+        let ltype = ln.at("line_type", default: "ayah")
+        if ltype == "surah_name" {
+          let has-bm = (li + 1 < pg.lines.len()) and (pg.lines.at(li + 1).at("line_type", default: "ayah") == "basmallah")
+          let span = if has-bm { 2 } else { 1 }
+          let pad-x = calc.max(0.8mm, rule-w * 0.012)
+          let pad-top = if li == 0 { calc.max(0.4mm, actual-slot-h * 0.04) } else { calc.max(0.6mm, actual-slot-h * 0.07) }
+          let pad-bot = calc.max(0.3mm, actual-slot-h * 0.03)
+          let block-w = rule-w - 2 * pad-x
+          let block-h = span * actual-slot-h - pad-top - pad-bot
+          let bx = rule-x + pad-x
+          let by = body-y0 + li * actual-slot-h + pad-top
+          let sb = ln.at("surah_banner", default: (:))
+          let bn-asset = if surah-banner-style in surah-banner-assets { surah-banner-assets.at(surah-banner-style) } else { none }
+          let target-ratio = if has-bm {
+            if bn-asset != none { bn-asset.ratio } else { 4.934 }
+          } else {
+            if bn-asset != none { bn-asset.ratio-1row } else { 8.634 }
+          }
+          let bn-h = if has-bm {
+            calc.min(block-h, block-w / (target-ratio * 0.82))
+          } else {
+            calc.min(block-h * 0.92, block-w / (target-ratio * 0.88))
+          }
+          let bn-y = (block-h - bn-h) / 2
+          let slots = if has-bm {
+            if bn-asset != none { bn-asset.slots } else if surah-banner-style == "minimal" {
+              (
+                center:   (x: 0.19, y: 0.06, w: 0.62, h: 0.44),
+                right:    (x: 0.81, y: 0.06, w: 0.18, h: 0.44),
+                left:     (x: 0.01, y: 0.06, w: 0.18, h: 0.44),
+                basmalah: (x: 0.04, y: 0.54, w: 0.92, h: 0.42),
+              )
+            } else {
+              (
+                center:   (x: 0.19, y: 0.04, w: 0.62, h: 0.48),
+                right:    (x: 0.81, y: 0.04, w: 0.19, h: 0.48),
+                left:     (x: 0.00, y: 0.04, w: 0.19, h: 0.48),
+                basmalah: (x: 0.02, y: 0.55, w: 0.96, h: 0.43),
+              )
+            }
+          } else {
+            if bn-asset != none { bn-asset.slots-1row } else if surah-banner-style == "minimal" {
+              (
+                center: (x: 0.19, y: 0.10, w: 0.62, h: 0.80),
+                right:  (x: 0.81, y: 0.10, w: 0.18, h: 0.80),
+                left:   (x: 0.01, y: 0.10, w: 0.18, h: 0.80),
+              )
+            } else {
+              (
+                center: (x: 0.19, y: 0.08, w: 0.62, h: 0.84),
+                right:  (x: 0.81, y: 0.08, w: 0.19, h: 0.84),
+                left:   (x: 0.00, y: 0.08, w: 0.19, h: 0.84),
+              )
+            }
+          }
+          let sl-c = slots.center
+          let sl-r = slots.right
+          let sl-l = slots.left
+          let side-w-min = block-w * calc.min(sl-r.w, sl-l.w)
+          let side-h-min = bn-h * calc.min(sl-r.h, sl-l.h)
+          let side-target-sz = calc.min(page-sz * 0.58, side-h-min * 0.62)
+
+          place(top + left, dx: bx, dy: by, box(width: block-w, height: block-h)[
+            #place(top + left, dx: 0pt, dy: bn-y, box(width: block-w, height: bn-h)[
+              #if bn-asset != none {
+                let use-svg = if has-bm { bn-asset.svg } else { bn-asset.svg-1row }
+                place(top + left, image(use-svg, format: "svg", width: block-w, height: bn-h, fit: "stretch"))
+              } else if surah-banner-style == "minimal" {
+                place(top + left, rect(width: block-w, height: bn-h, stroke: 0.85pt + col-ink, fill: none))
+                place(top + left, dx: 0.6mm, dy: 0.6mm, rect(width: block-w - 1.2mm, height: bn-h - 1.2mm, stroke: 0.4pt + col-ink, fill: none))
+                if has-bm {
+                  place(top + left, dx: 0.6mm, dy: bn-h * 0.52, line(length: block-w - 1.2mm, stroke: 0.45pt + col-ink))
+                  place(top + left, dx: block-w * 0.19, dy: 0.6mm, line(start: (0pt, 0pt), end: (0pt, bn-h * 0.52 - 0.6mm), stroke: 0.4pt + col-ink))
+                  place(top + left, dx: block-w * 0.81, dy: 0.6mm, line(start: (0pt, 0pt), end: (0pt, bn-h * 0.52 - 0.6mm), stroke: 0.4pt + col-ink))
+                } else {
+                  place(top + left, dx: block-w * 0.19, dy: 0.6mm, line(start: (0pt, 0pt), end: (0pt, bn-h - 1.2mm), stroke: 0.4pt + col-ink))
+                  place(top + left, dx: block-w * 0.81, dy: 0.6mm, line(start: (0pt, 0pt), end: (0pt, bn-h - 1.2mm), stroke: 0.4pt + col-ink))
+                }
+              } else {
+                place(top + left, line(length: block-w, stroke: 0.45pt + col-rule))
+                if has-bm {
+                  place(top + left, dx: 0pt, dy: bn-h * 0.53, line(length: block-w, stroke: 0.45pt + col-rule))
+                }
+                place(top + left, dx: 0pt, dy: bn-h, line(length: block-w, stroke: 0.45pt + col-rule))
+              }
+              #place(top + left, dx: block-w * sl-c.x, dy: bn-h * sl-c.y, box(width: block-w * sl-c.w, height: bn-h * sl-c.h, align(center + horizon,
+                fit-single-line-text(eastern-to-urdu(sb.at("title_line", default: "")), hdr-digit-font, block-w * sl-c.w * 0.94, calc.min(page-sz * 0.94, bn-h * sl-c.h * 0.76))
+              )))
+              #place(top + left, dx: block-w * sl-r.x, dy: bn-h * sl-r.y, box(width: block-w * sl-r.w, height: bn-h * sl-r.h, align(center + horizon,
+                fit-single-line-text(eastern-to-urdu(sb.at("ayahs_label", default: "")), hdr-digit-font, side-w-min * 0.88, side-target-sz)
+              )))
+              #place(top + left, dx: block-w * sl-l.x, dy: bn-h * sl-l.y, box(width: block-w * sl-l.w, height: bn-h * sl-l.h, align(center + horizon,
+                fit-single-line-text(eastern-to-urdu(sb.at("rukus_label", default: "")), hdr-digit-font, side-w-min * 0.88, side-target-sz)
+              )))
+              #if has-bm and "basmalah" in slots {
+                let bm-ln = pg.lines.at(li + 1)
+                let sl-b = slots.basmalah
+                let bm-w = block-w * sl-b.w
+                let bm-h = bn-h * sl-b.h
+                let bm-asset = if basmalah-style != "text" { basmalah-assets.at(basmalah-style, default: basmalah-assets.at(basmalahs-meta.default)) } else { none }
+                place(top + left, dx: block-w * sl-b.x, dy: bn-h * sl-b.y, box(width: bm-w, height: bm-h, align(center + horizon,
+                  if bm-asset != none {
+                    let ch = calc.min(bm-h * 0.88, (bm-w * 0.94) / bm-asset.ratio)
+                    image(bm-asset.svg, format: "svg", height: ch, fit: "contain")
+                  } else {
+                    fit-single-line-text(filter-arabic(bm-ln.at(text-field, default: bm-ln.text_standard)), font-family, bm-w * 0.94, calc.min(page-sz * 0.96, bm-h * 0.62))
+                  }
+                )))
+              }
+            ])
+          ])
+          if show-line-rules and (li + span) < pg.total_lines {
+            place(top + left, dx: rule-x, dy: body-y0 + (li + span) * actual-slot-h,
+              line(length: rule-w, stroke: 0.45pt + col-rule)
+            )
+          }
+          li += span
+        } else if ltype == "basmallah" {
+          let ly = body-y0 + li * actual-slot-h
+          let bm-asset = if basmalah-style != "text" { basmalah-assets.at(basmalah-style, default: basmalah-assets.at(basmalahs-meta.default)) } else { none }
+          place(top + left, dx: active-text-x, dy: ly, box(width: active-text-w, height: actual-slot-h, align(center + horizon,
+            if bm-asset != none {
+              let ch = calc.min(actual-slot-h * 0.86, (active-text-w * 0.94) / bm-asset.ratio)
+              image(bm-asset.svg, format: "svg", height: ch, fit: "contain")
+            } else {
+              fit-single-line-text(filter-arabic(ln.at(text-field, default: ln.text_standard)), font-family, active-text-w * 0.94, page-sz * 0.92)
+            }
+          )))
+          if show-line-rules and li < pg.total_lines - 1 {
+            place(top + left, dx: rule-x, dy: ly + actual-slot-h,
+              line(length: rule-w, stroke: 0.45pt + col-rule)
+            )
+          }
+          li += 1
+        } else {
+          let ly = body-y0 + li * actual-slot-h
+          place(top + left, dx: active-text-x, dy: ly,
+            render-mushaf-line-uniform(
+              ln.words,
+              active-text-w,
+              actual-slot-h,
+              page-sz,
+              is-centered: ln.is_centered,
+              active-gap-ratio: active-gap-ratio,
+              min-scale-x: min-scale-x,
+            )
           )
-        )
-        if show-line-rules and li < pg.total_lines - 1 {
-          place(top + left, dx: rule-x, dy: ly + actual-slot-h,
-            line(length: rule-w, stroke: 0.45pt + col-rule)
-          )
+          if show-line-rules and li < pg.total_lines - 1 {
+            place(top + left, dx: rule-x, dy: ly + actual-slot-h,
+              line(length: rule-w, stroke: 0.45pt + col-rule)
+            )
+          }
+          li += 1
         }
       }
     }
@@ -706,6 +879,20 @@
                   text(font: hdr-digit-font, size: ann-sz * 0.85, fill: col-muted, dir: rtl, lang: "ar", "— " + ann.note),
                   text(font: hdr-digit-font, size: ann-sz * 1.15, fill: col-ink, dir: rtl, lang: "ar", "ع"),
                 )
+              ))
+            )
+          )
+        } else if ann.type == "ruku" {
+          place(top + left, dx: outer-strip-x, dy: ay - 10mm,
+            box(width: outer-strip-w, height: 20mm,
+              align(center + horizon, ruku-stamp(ann.ruku_tiers, ann-sz * 0.85))
+            )
+          )
+        } else if ann.type == "waqf_note" {
+          place(top + left, dx: outer-strip-x, dy: ay - 14mm,
+            box(width: outer-strip-w, height: 28mm,
+              align(center + horizon, rotate(-90deg, reflow: true,
+                text(font: hdr-digit-font, size: ann-sz * 0.84, fill: col-muted, dir: rtl, lang: "ar", ann.note)
               ))
             )
           )

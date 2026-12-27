@@ -188,7 +188,11 @@ Four normalized monochrome SVGs (`prototype/svg/ornaments/basmalahs.json`) plus 
 SVGs dynamically substitute `#111111` / `#FFFFFF` with the active theme's ink and background colors. On Opening Pages 1–2 they fill the dedicated Basmalah band; on mid-Mushaf Surah starts (Pages 3–610) they scale cleanly inside the 1-line `basmallah` slot without wrapping.
 
 ### Authentic Hafezi Body Ornamentation (v1 Full 610 Pages)
-- **Mid-Mushaf Surah Banners:** Vector ornamental cartouche spanning the full body line width inside the 1-line `surah_name` slot, displaying Surah title, revelation place (Makki/Madani), ayah count, and ruku count with single-line zoom fitting.
+- **Mid-Mushaf Surah Banners:** Three curated, configurable monochrome vector banners built in **Option B2 (Full 2-Row Hafezi Arch — 3-Panel Top Band + Matching Carved Spandrels embracing the Basmalah)** with **1-row B1 fallbacks** (for Surahs without a Basmalah such as Surah 9 At-Tawbah), normalized via `prototype/svg/normalize_surah_banners.py` and indexed in `prototype/svg/ornaments/surah-banners.json` (plus 2-row/1-row `minimal` double-hairline and `none` plain-text modes):
+  - `banner-1414h` (default) — `Madinah 1414H Arabesque` (`863.429 × 175` / `863.429 × 100` 1-row, `LicenseRef-KFGQPC`)
+  - `banner-warsh` — `Maghribi / Warsh Lace` (`863.429 × 175` / `863.429 × 100` 1-row, `LicenseRef-KFGQPC`, `<use>` references expanded to explicit paths)
+  - `banner-botanical` — `Botanical Scroll — Wide` (`863.429 × 175` / `863.429 × 100` 1-row, `MIT`, connected scroll brackets)
+  - Unified `bnW × bnH` box places Row-1 panels (`ayahs_label` right | Surah `title_line` center | `rukus_label` left) and Row-2 calligraphic Basmalah inside `slots` / `slots_1row`. Regular calligraphic parentheses `(` / `)` (`U+0028` / `U+0029`, patched via Patch E in `prototype/fonts/patch_waqf_gpos.py`) enable uniform **`15.96 pt`** Surah title sizing on Classic A5. SVGs dynamically recolor across E-Ink, Sepia, and Dark themes.
 - **Running Headers & Footers:** Top header (`right`: Juz name + number, `center`: page number, `left`: Surah name + number) and bottom footer (`Manzil` indicator), hugging the frame edge with safe Indo-Pak ascent headroom:
   - `headerReserve = clamp(0.034 * page_h, 4.6mm, 6.4mm)`
   - `footerReserve = clamp(0.028 * page_h, 4.0mm, 5.6mm)`
@@ -396,6 +400,9 @@ The developer release also ships a concise, platform-neutral pseudocode referenc
   - `basmalah-03.svg` — `File:Bismillah Calligraphy.svg` by Asadwarraich / Mdktb (**CC0**)
   - `basmalah-16.svg` — `File:Bismillah Hir Rahman Nir Raheem.svg` by Warraich Sahib (**CC BY-SA 3.0**)
   - `basmalah-29.svg` — `File:Basmala-wiki.svg` by أسـامـة (**CC BY-SA 4.0**)
+- **Mid-Mushaf Surah Banner SVGs:**
+  - `surah-banner-1414h.svg` & `surah-banner-warsh.svg` — `quran-ws/quran-assets` (King Fahd Glorious Qur'an Printing Complex, **`LicenseRef-KFGQPC`** — permitted for digital and print use with attribution, **except printing or importing printed copies inside Saudi Arabia**).
+  - `surah-banner-botanical.svg` — `adelpro/open-quran-view` (**MIT**, widened horizontally to span page width).
 
 ### Milestones
 

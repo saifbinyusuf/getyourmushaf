@@ -1,0 +1,5690 @@
+{
+  "meta": {
+    "title": "15-Line Hafezi Qur'an — QUL Qudratullah Vector Prototype (Pages 1–3 & 50–51, Surah Ale Imran)",
+    "edition": "indopak-15-lines-qudratullah",
+    "source": "QUL Indopak 15 lines - Qudratullah (610 pages, 15 lines/page) — indopak-qudratullah-json/{1,2,3,50,51}.json",
+    "attribution": "Quranic layout, word data & IndoPak Nastaleeq Waqf Lazim font provided by Quranic Universal Library (QUL) by Tarteel AI / Quran Foundation.",
+    "total_pages_in_mushaf": 610,
+    "lines_per_page": 15,
+    "total_pages_in_prototype": 5,
+    "fonts": [
+      {
+        "id": "indopak-nastaleeq",
+        "label": "IndoPak Nastaleeq (QUL Default)",
+        "family": "AlQuran IndoPak by QuranWBW",
+        "file": "indopak-nastaleeq-waqf-lazim.ttf",
+        "woff2": "indopak-nastaleeq-waqf-lazim.woff2",
+        "text_field": "text_qul",
+        "use_native_qul_glyphs": true
+      }
+    ],
+    "bookmarks": [
+      {
+        "page": 1,
+        "level": 1,
+        "title": "Juz 1 — الجزء ۱"
+      },
+      {
+        "page": 1,
+        "level": 2,
+        "title": "1. Surah Al-Fatihah — سورة الفاتحة"
+      },
+      {
+        "page": 2,
+        "level": 2,
+        "title": "2. Surah Al-Baqarah — سورة البقرة"
+      },
+      {
+        "page": 50,
+        "level": 1,
+        "title": "Juz 3 — الجزء ۳"
+      },
+      {
+        "page": 50,
+        "level": 2,
+        "title": "3. Surah Ale Imran — سورة آل عمران"
+      }
+    ]
+  },
+  "pages": [
+    {
+      "page_number": 1,
+      "layout_kind": "opening",
+      "total_lines": 6,
+      "side": "right",
+      "juz_number": 1,
+      "surah_number": 1,
+      "surah_block": {
+        "ayahs_label": "اٰیَاتُہَا ٧",
+        "title_line": "(١) سُوْرَۃُ الْفَاتِحَۃِ مَکِّیَّۃٌ (٥)",
+        "rukus_label": "رُکُوْعُہَا ١"
+      },
+      "basmalah": {
+        "text_qul": "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِیْمِ",
+        "text_standard": "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِیْمِ",
+        "has_blank_end": false,
+        "end_qul": null
+      },
+      "header": null,
+      "footer": null,
+      "margin_annotations": [
+        {
+          "type": "manzil",
+          "line_anchor": 3.2,
+          "text": "المنزل ١"
+        },
+        {
+          "type": "ruku",
+          "line_anchor": 5.8,
+          "ruku_tiers": [
+            "١",
+            "٧",
+            "١"
+          ],
+          "label": "ع"
+        }
+      ],
+      "lines": [
+        {
+          "line_number": 1,
+          "line_type": "ayah",
+          "is_centered": false,
+          "first_word_id": 6,
+          "last_word_id": 11,
+          "first_location": "1:1:1",
+          "last_location": "1:2:1",
+          "words": [
+            {
+              "id": 6,
+              "location": "1:1:1",
+              "surah": 1,
+              "ayah": 1,
+              "word_index": 1,
+              "char_type": "word",
+              "text_qul": "اَلْحَمْدُ",
+              "text_standard": "اَلْحَمْدُ"
+            },
+            {
+              "id": 7,
+              "location": "1:1:2",
+              "surah": 1,
+              "ayah": 1,
+              "word_index": 2,
+              "char_type": "word",
+              "text_qul": "لِلّٰهِ",
+              "text_standard": "لِلّٰهِ"
+            },
+            {
+              "id": 8,
+              "location": "1:1:3",
+              "surah": 1,
+              "ayah": 1,
+              "word_index": 3,
+              "char_type": "word",
+              "text_qul": "رَبِّ",
+              "text_standard": "رَبِّ"
+            },
+            {
+              "id": 9,
+              "location": "1:1:4",
+              "surah": 1,
+              "ayah": 1,
+              "word_index": 4,
+              "char_type": "word",
+              "text_qul": "الْعٰلَمِیْنَ",
+              "text_standard": "الْعٰلَمِیْنَ"
+            },
+            {
+              "id": 10,
+              "location": "1:1:5",
+              "surah": 1,
+              "ayah": 1,
+              "word_index": 5,
+              "char_type": "end",
+              "text_qul": "۟ۙ",
+              "text_qul_raw": "۟ۙ",
+              "text_standard": "ۙ",
+              "is_blank_end": false,
+              "display_number": "۱",
+              "ayah_number": 1,
+              "ends_ruku": false,
+              "has_waqf_lazim": false
+            },
+            {
+              "id": 11,
+              "location": "1:2:1",
+              "surah": 1,
+              "ayah": 2,
+              "word_index": 1,
+              "char_type": "word",
+              "text_qul": "الرَّحْمٰنِ",
+              "text_standard": "الرَّحْمٰنِ"
+            }
+          ]
+        },
+        {
+          "line_number": 2,
+          "line_type": "ayah",
+          "is_centered": false,
+          "first_word_id": 12,
+          "last_word_id": 17,
+          "first_location": "1:2:2",
+          "last_location": "1:3:4",
+          "words": [
+            {
+              "id": 12,
+              "location": "1:2:2",
+              "surah": 1,
+              "ayah": 2,
+              "word_index": 2,
+              "char_type": "word",
+              "text_qul": "الرَّحِیْمِ",
+              "text_standard": "الرَّحِیْمِ"
+            },
+            {
+              "id": 13,
+              "location": "1:2:3",
+              "surah": 1,
+              "ayah": 2,
+              "word_index": 3,
+              "char_type": "end",
+              "text_qul": "۟ۙ",
+              "text_qul_raw": "۟ۙ",
+              "text_standard": "ۙ",
+              "is_blank_end": false,
+              "display_number": "۲",
+              "ayah_number": 2,
+              "ends_ruku": false,
+              "has_waqf_lazim": false
+            },
+            {
+              "id": 14,
+              "location": "1:3:1",
+              "surah": 1,
+              "ayah": 3,
+              "word_index": 1,
+              "char_type": "word",
+              "text_qul": "مٰلِكِ",
+              "text_standard": "مٰلِكِ"
+            },
+            {
+              "id": 15,
+              "location": "1:3:2",
+              "surah": 1,
+              "ayah": 3,
+              "word_index": 2,
+              "char_type": "word",
+              "text_qul": "یَوْمِ",
+              "text_standard": "یَوْمِ"
+            },
+            {
+              "id": 16,
+              "location": "1:3:3",
+              "surah": 1,
+              "ayah": 3,
+              "word_index": 3,
+              "char_type": "word",
+              "text_qul": "الدِّیْنِ",
+              "text_standard": "الدِّیْنِ"
+            },
+            {
+              "id": 17,
+              "location": "1:3:4",
+              "surah": 1,
+              "ayah": 3,
+              "word_index": 4,
+              "char_type": "end",
+              "text_qul": "۟ؕ",
+              "text_qul_raw": "۟ؕ",
+              "text_standard": "ؕ",
+              "is_blank_end": false,
+              "display_number": "۳",
+              "ayah_number": 3,
+              "ends_ruku": false,
+              "has_waqf_lazim": false
+            }
+          ]
+        },
+        {
+          "line_number": 3,
+          "line_type": "ayah",
+          "is_centered": false,
+          "first_word_id": 18,
+          "last_word_id": 22,
+          "first_location": "1:4:1",
+          "last_location": "1:4:5",
+          "words": [
+            {
+              "id": 18,
+              "location": "1:4:1",
+              "surah": 1,
+              "ayah": 4,
+              "word_index": 1,
+              "char_type": "word",
+              "text_qul": "اِیَّاكَ",
+              "text_standard": "اِیَّاكَ"
+            },
+            {
+              "id": 19,
+              "location": "1:4:2",
+              "surah": 1,
+              "ayah": 4,
+              "word_index": 2,
+              "char_type": "word",
+              "text_qul": "نَعْبُدُ",
+              "text_standard": "نَعْبُدُ"
+            },
+            {
+              "id": 20,
+              "location": "1:4:3",
+              "surah": 1,
+              "ayah": 4,
+              "word_index": 3,
+              "char_type": "word",
+              "text_qul": "وَاِیَّاكَ",
+              "text_standard": "وَاِیَّاكَ"
+            },
+            {
+              "id": 21,
+              "location": "1:4:4",
+              "surah": 1,
+              "ayah": 4,
+              "word_index": 4,
+              "char_type": "word",
+              "text_qul": "نَسْتَعِیْنُ",
+              "text_standard": "نَسْتَعِیْنُ"
+            },
+            {
+              "id": 22,
+              "location": "1:4:5",
+              "surah": 1,
+              "ayah": 4,
+              "word_index": 5,
+              "char_type": "end",
+              "text_qul": "۟ؕ",
+              "text_qul_raw": "۟ؕ",
+              "text_standard": "ؕ",
+              "is_blank_end": false,
+              "display_number": "۴",
+              "ayah_number": 4,
+              "ends_ruku": false,
+              "has_waqf_lazim": false
+            }
+          ]
+        },
+        {
+          "line_number": 4,
+          "line_type": "ayah",
+          "is_centered": false,
+          "first_word_id": 23,
+          "last_word_id": 27,
+          "first_location": "1:5:1",
+          "last_location": "1:6:1",
+          "words": [
+            {
+              "id": 23,
+              "location": "1:5:1",
+              "surah": 1,
+              "ayah": 5,
+              "word_index": 1,
+              "char_type": "word",
+              "text_qul": "اِهْدِنَا",
+              "text_standard": "اِهْدِنَا"
+            },
+            {
+              "id": 24,
+              "location": "1:5:2",
+              "surah": 1,
+              "ayah": 5,
+              "word_index": 2,
+              "char_type": "word",
+              "text_qul": "الصِّرَاطَ",
+              "text_standard": "الصِّرَاطَ"
+            },
+            {
+              "id": 25,
+              "location": "1:5:3",
+              "surah": 1,
+              "ayah": 5,
+              "word_index": 3,
+              "char_type": "word",
+              "text_qul": "الْمُسْتَقِیْمَ",
+              "text_standard": "الْمُسْتَقِیْمَ"
+            },
+            {
+              "id": 26,
+              "location": "1:5:4",
+              "surah": 1,
+              "ayah": 5,
+              "word_index": 4,
+              "char_type": "end",
+              "text_qul": "۟ۙ",
+              "text_qul_raw": "۟ۙ",
+              "text_standard": "ۙ",
+              "is_blank_end": false,
+              "display_number": "۵",
+              "ayah_number": 5,
+              "ends_ruku": false,
+              "has_waqf_lazim": false
+            },
+            {
+              "id": 27,
+              "location": "1:6:1",
+              "surah": 1,
+              "ayah": 6,
+              "word_index": 1,
+              "char_type": "word",
+              "text_qul": "صِرَاطَ",
+              "text_standard": "صِرَاطَ"
+            }
+          ]
+        },
+        {
+          "line_number": 5,
+          "line_type": "ayah",
+          "is_centered": false,
+          "first_word_id": 28,
+          "last_word_id": 31,
+          "first_location": "1:6:2",
+          "last_location": "1:6:5",
+          "words": [
+            {
+              "id": 28,
+              "location": "1:6:2",
+              "surah": 1,
+              "ayah": 6,
+              "word_index": 2,
+              "char_type": "word",
+              "text_qul": "الَّذِیْنَ",
+              "text_standard": "الَّذِیْنَ"
+            },
+            {
+              "id": 29,
+              "location": "1:6:3",
+              "surah": 1,
+              "ayah": 6,
+              "word_index": 3,
+              "char_type": "word",
+              "text_qul": "اَنْعَمْتَ",
+              "text_standard": "اَنْعَمْتَ"
+            },
+            {
+              "id": 30,
+              "location": "1:6:4",
+              "surah": 1,
+              "ayah": 6,
+              "word_index": 4,
+              "char_type": "word",
+              "text_qul": "عَلَیْهِمْ ۙ۬ۦ",
+              "text_standard": "عَلَیْهِمْ ۙ۬ۦ"
+            },
+            {
+              "id": 31,
+              "location": "1:6:5",
+              "surah": 1,
+              "ayah": 6,
+              "word_index": 5,
+              "char_type": "word",
+              "text_qul": "غَیْرِ",
+              "text_standard": "غَیْرِ"
+            }
+          ]
+        },
+        {
+          "line_number": 6,
+          "line_type": "ayah",
+          "is_centered": false,
+          "first_word_id": 32,
+          "last_word_id": 36,
+          "first_location": "1:6:6",
+          "last_location": "1:6:10",
+          "words": [
+            {
+              "id": 32,
+              "location": "1:6:6",
+              "surah": 1,
+              "ayah": 6,
+              "word_index": 6,
+              "char_type": "word",
+              "text_qul": "الْمَغْضُوْبِ",
+              "text_standard": "الْمَغْضُوْبِ"
+            },
+            {
+              "id": 33,
+              "location": "1:6:7",
+              "surah": 1,
+              "ayah": 6,
+              "word_index": 7,
+              "char_type": "word",
+              "text_qul": "عَلَیْهِمْ",
+              "text_standard": "عَلَیْهِمْ"
+            },
+            {
+              "id": 34,
+              "location": "1:6:8",
+              "surah": 1,
+              "ayah": 6,
+              "word_index": 8,
+              "char_type": "word",
+              "text_qul": "وَلَا",
+              "text_standard": "وَلَا"
+            },
+            {
+              "id": 35,
+              "location": "1:6:9",
+              "surah": 1,
+              "ayah": 6,
+              "word_index": 9,
+              "char_type": "word",
+              "text_qul": "الضَّآلِّیْنَ",
+              "text_standard": "الضَّآلِّیْنَ"
+            },
+            {
+              "id": 36,
+              "location": "1:6:10",
+              "surah": 1,
+              "ayah": 7,
+              "word_index": 10,
+              "char_type": "end",
+              "text_qul": "۟",
+              "text_qul_raw": "۟۠",
+              "text_standard": "۠",
+              "is_blank_end": false,
+              "display_number": "۷",
+              "ayah_number": 7,
+              "ends_ruku": true,
+              "has_waqf_lazim": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "page_number": 2,
+      "layout_kind": "opening",
+      "total_lines": 6,
+      "side": "left",
+      "juz_number": 1,
+      "surah_number": 2,
+      "surah_block": {
+        "ayahs_label": "اٰیَاتُہَا ٢٨٦",
+        "title_line": "(٢) سُوْرَۃُ الْبَقَرَۃِ مَدَنِیَّۃٌ (٨٧)",
+        "rukus_label": "رُکُوْعَاتُہَا ٤٠"
+      },
+      "basmalah": {
+        "text_qul": "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِیْمِ",
+        "text_standard": "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِیْمِ",
+        "has_blank_end": false,
+        "end_qul": null
+      },
+      "header": null,
+      "footer": null,
+      "margin_annotations": [
+        {
+          "type": "juz",
+          "line_anchor": 3.2,
+          "text": "الجزء ١"
+        }
+      ],
+      "lines": [
+        {
+          "line_number": 1,
+          "line_type": "ayah",
+          "is_centered": false,
+          "first_word_id": 37,
+          "last_word_id": 43,
+          "first_location": "2:1:1",
+          "last_location": "2:2:5",
+          "words": [
+            {
+              "id": 37,
+              "location": "2:1:1",
+              "surah": 2,
+              "ayah": 1,
+              "word_index": 1,
+              "char_type": "word",
+              "text_qul": "الٓمّٓ",
+              "text_standard": "الٓمّٓ"
+            },
+            {
+              "id": 38,
+              "location": "2:1:2",
+              "surah": 2,
+              "ayah": 1,
+              "word_index": 2,
+              "char_type": "end",
+              "text_qul": "۟ۚ",
+              "text_qul_raw": "۟ۚ",
+              "text_standard": "ۚ",
+              "is_blank_end": false,
+              "display_number": "۱",
+              "ayah_number": 1,
+              "ends_ruku": false,
+              "has_waqf_lazim": false
+            },
+            {
+              "id": 39,
+              "location": "2:2:1",
+              "surah": 2,
+              "ayah": 2,
+              "word_index": 1,
+              "char_type": "word",
+              "text_qul": "ذٰلِكَ",
+              "text_standard": "ذٰلِكَ"
+            },
+            {
+              "id": 40,
+              "location": "2:2:2",
+              "surah": 2,
+              "ayah": 2,
+              "word_index": 2,
+              "char_type": "word",
+              "text_qul": "الْكِتٰبُ",
+              "text_standard": "الْكِتٰبُ"
+            },
+            {
+              "id": 41,
+              "location": "2:2:3",
+              "surah": 2,
+              "ayah": 2,
+              "word_index": 3,
+              "char_type": "word",
+              "text_qul": "لَا",
+              "text_standard": "لَا"
+            },
+            {
+              "id": 42,
+              "location": "2:2:4",
+              "surah": 2,
+              "ayah": 2,
+              "word_index": 4,
+              "char_type": "word",
+              "text_qul": "رَیْبَ ۛۖۚ",
+              "text_standard": "رَیْبَ ۛۖۚ"
+            },
+            {
+              "id": 43,
+              "location": "2:2:5",
+              "surah": 2,
+              "ayah": 2,
+              "word_index": 5,
+              "char_type": "word",
+              "text_qul": "فِیْهِ ۛۚ",
+              "text_standard": "فِیْهِ ۛۚ"
+            }
+          ]
+        },
+        {
+          "line_number": 2,
+          "line_type": "ayah",
+          "is_centered": false,
+          "first_word_id": 44,
+          "last_word_id": 48,
+          "first_location": "2:2:6",
+          "last_location": "2:3:2",
+          "words": [
+            {
+              "id": 44,
+              "location": "2:2:6",
+              "surah": 2,
+              "ayah": 2,
+              "word_index": 6,
+              "char_type": "word",
+              "text_qul": "هُدًی",
+              "text_standard": "هُدًی"
+            },
+            {
+              "id": 45,
+              "location": "2:2:7",
+              "surah": 2,
+              "ayah": 2,
+              "word_index": 7,
+              "char_type": "word",
+              "text_qul": "لِّلْمُتَّقِیْنَ",
+              "text_standard": "لِّلْمُتَّقِیْنَ"
+            },
+            {
+              "id": 46,
+              "location": "2:2:8",
+              "surah": 2,
+              "ayah": 2,
+              "word_index": 8,
+              "char_type": "end",
+              "text_qul": "۟ۙ",
+              "text_qul_raw": "۟ۙ",
+              "text_standard": "ۙ",
+              "is_blank_end": false,
+              "display_number": "۲",
+              "ayah_number": 2,
+              "ends_ruku": false,
+              "has_waqf_lazim": false
+            },
+            {
+              "id": 47,
+              "location": "2:3:1",
+              "surah": 2,
+              "ayah": 3,
+              "word_index": 1,
+              "char_type": "word",
+              "text_qul": "الَّذِیْنَ",
+              "text_standard": "الَّذِیْنَ"
+            },
+            {
+              "id": 48,
+              "location": "2:3:2",
+              "surah": 2,
+              "ayah": 3,
+              "word_index": 2,
+              "char_type": "word",
+              "text_qul": "یُؤْمِنُوْنَ",
+              "text_standard": "یُؤْمِنُوْنَ"
+            }
+          ]
+        },
+        {
+          "line_number": 3,
+          "line_type": "ayah",
+          "is_centered": false,
+          "first_word_id": 49,
+          "last_word_id": 52,
+          "first_location": "2:3:3",
+          "last_location": "2:3:6",
+          "words": [
+            {
+              "id": 49,
+              "location": "2:3:3",
+              "surah": 2,
+              "ayah": 3,
+              "word_index": 3,
+              "char_type": "word",
+              "text_qul": "بِالْغَیْبِ",
+              "text_standard": "بِالْغَیْبِ"
+            },
+            {
+              "id": 50,
+              "location": "2:3:4",
+              "surah": 2,
+              "ayah": 3,
+              "word_index": 4,
+              "char_type": "word",
+              "text_qul": "وَیُقِیْمُوْنَ",
+              "text_standard": "وَیُقِیْمُوْنَ"
+            },
+            {
+              "id": 51,
+              "location": "2:3:5",
+              "surah": 2,
+              "ayah": 3,
+              "word_index": 5,
+              "char_type": "word",
+              "text_qul": "الصَّلٰوةَ",
+              "text_standard": "الصَّلٰوةَ"
+            },
+            {
+              "id": 52,
+              "location": "2:3:6",
+              "surah": 2,
+              "ayah": 3,
+              "word_index": 6,
+              "char_type": "word",
+              "text_qul": "وَمِمَّا",
+              "text_standard": "وَمِمَّا"
+            }
+          ]
+        },
+        {
+          "line_number": 4,
+          "line_type": "ayah",
+          "is_centered": false,
+          "first_word_id": 53,
+          "last_word_id": 57,
+          "first_location": "2:3:7",
+          "last_location": "2:4:2",
+          "words": [
+            {
+              "id": 53,
+              "location": "2:3:7",
+              "surah": 2,
+              "ayah": 3,
+              "word_index": 7,
+              "char_type": "word",
+              "text_qul": "رَزَقْنٰهُمْ",
+              "text_standard": "رَزَقْنٰهُمْ"
+            },
+            {
+              "id": 54,
+              "location": "2:3:8",
+              "surah": 2,
+              "ayah": 3,
+              "word_index": 8,
+              "char_type": "word",
+              "text_qul": "یُنْفِقُوْنَ",
+              "text_standard": "یُنْفِقُوْنَ"
+            },
+            {
+              "id": 55,
+              "location": "2:3:9",
+              "surah": 2,
+              "ayah": 3,
+              "word_index": 9,
+              "char_type": "end",
+              "text_qul": "۟ۙ",
+              "text_qul_raw": "۟ۙ",
+              "text_standard": "ۙ",
+              "is_blank_end": false,
+              "display_number": "۳",
+              "ayah_number": 3,
+              "ends_ruku": false,
+              "has_waqf_lazim": false
+            },
+            {
+              "id": 56,
+              "location": "2:4:1",
+              "surah": 2,
+              "ayah": 4,
+              "word_index": 1,
+              "char_type": "word",
+              "text_qul": "وَالَّذِیْنَ",
+              "text_standard": "وَالَّذِیْنَ"
+            },
+            {
+              "id": 57,
+              "location": "2:4:2",
+              "surah": 2,
+              "ayah": 4,
+              "word_index": 2,
+              "char_type": "word",
+              "text_qul": "یُؤْمِنُوْنَ",
+              "text_standard": "یُؤْمِنُوْنَ"
+            }
+          ]
+        },
+        {
+          "line_number": 5,
+          "line_type": "ayah",
+          "is_centered": false,
+          "first_word_id": 58,
+          "last_word_id": 63,
+          "first_location": "2:4:3",
+          "last_location": "2:4:8",
+          "words": [
+            {
+              "id": 58,
+              "location": "2:4:3",
+              "surah": 2,
+              "ayah": 4,
+              "word_index": 3,
+              "char_type": "word",
+              "text_qul": "بِمَاۤ",
+              "text_standard": "بِمَاۤ"
+            },
+            {
+              "id": 59,
+              "location": "2:4:4",
+              "surah": 2,
+              "ayah": 4,
+              "word_index": 4,
+              "char_type": "word",
+              "text_qul": "اُنْزِلَ",
+              "text_standard": "اُنْزِلَ"
+            },
+            {
+              "id": 60,
+              "location": "2:4:5",
+              "surah": 2,
+              "ayah": 4,
+              "word_index": 5,
+              "char_type": "word",
+              "text_qul": "اِلَیْكَ",
+              "text_standard": "اِلَیْكَ"
+            },
+            {
+              "id": 61,
+              "location": "2:4:6",
+              "surah": 2,
+              "ayah": 4,
+              "word_index": 6,
+              "char_type": "word",
+              "text_qul": "وَمَاۤ",
+              "text_standard": "وَمَاۤ"
+            },
+            {
+              "id": 62,
+              "location": "2:4:7",
+              "surah": 2,
+              "ayah": 4,
+              "word_index": 7,
+              "char_type": "word",
+              "text_qul": "اُنْزِلَ",
+              "text_standard": "اُنْزِلَ"
+            },
+            {
+              "id": 63,
+              "location": "2:4:8",
+              "surah": 2,
+              "ayah": 4,
+              "word_index": 8,
+              "char_type": "word",
+              "text_qul": "مِنْ",
+              "text_standard": "مِنْ"
+            }
+          ]
+        },
+        {
+          "line_number": 6,
+          "line_type": "ayah",
+          "is_centered": false,
+          "first_word_id": 64,
+          "last_word_id": 68,
+          "first_location": "2:4:9",
+          "last_location": "2:4:13",
+          "words": [
+            {
+              "id": 64,
+              "location": "2:4:9",
+              "surah": 2,
+              "ayah": 4,
+              "word_index": 9,
+              "char_type": "word",
+              "text_qul": "قَبْلِكَ ۚ",
+              "text_standard": "قَبْلِكَ ۚ"
+            },
+            {
+              "id": 65,
+              "location": "2:4:10",
+              "surah": 2,
+              "ayah": 4,
+              "word_index": 10,
+              "char_type": "word",
+              "text_qul": "وَبِالْاٰخِرَةِ",
+              "text_standard": "وَبِالْاٰخِرَةِ"
+            },
+            {
+              "id": 66,
+              "location": "2:4:11",
+              "surah": 2,
+              "ayah": 4,
+              "word_index": 11,
+              "char_type": "word",
+              "text_qul": "هُمْ",
+              "text_standard": "هُمْ"
+            },
+            {
+              "id": 67,
+              "location": "2:4:12",
+              "surah": 2,
+              "ayah": 4,
+              "word_index": 12,
+              "char_type": "word",
+              "text_qul": "یُوْقِنُوْنَ",
+              "text_standard": "یُوْقِنُوْنَ"
+            },
+            {
+              "id": 68,
+              "location": "2:4:13",
+              "surah": 2,
+              "ayah": 4,
+              "word_index": 13,
+              "char_type": "end",
+              "text_qul": "۟ؕ",
+              "text_qul_raw": "۟ؕ",
+              "text_standard": "ؕ",
+              "is_blank_end": false,
+              "display_number": "۴",
+              "ayah_number": 4,
+              "ends_ruku": false,
+              "has_waqf_lazim": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "page_number": 3,
+      "layout_kind": "body",
+      "total_lines": 15,
+      "side": "right",
+      "juz_number": 1,
+      "surah_number": 2,
+      "surah_block": null,
+      "basmalah": null,
+      "header": {
+        "right": "الٓمّٓ ١",
+        "center": "٣",
+        "left": "البقرة ٢"
+      },
+      "footer": "منزل ١",
+      "margin_annotations": [
+        {
+          "type": "ruku_waqf",
+          "line_anchor": 4.2,
+          "ruku_tiers": [
+            "١",
+            "٧",
+            "١"
+          ],
+          "label": "ع",
+          "note": "وقف لازم"
+        }
+      ],
+      "lines": [
+        {
+          "line_number": 1,
+          "line_type": "ayah",
+          "is_centered": false,
+          "first_word_id": 69,
+          "last_word_id": 77,
+          "first_location": "2:5:1",
+          "last_location": "2:5:9",
+          "words": [
+            {
+              "id": 69,
+              "location": "2:5:1",
+              "surah": 2,
+              "ayah": 5,
+              "word_index": 1,
+              "char_type": "word",
+              "text_qul": "اُولٰٓىِٕكَ",
+              "text_standard": "اُولٰٓىِٕكَ"
+            },
+            {
+              "id": 70,
+              "location": "2:5:2",
+              "surah": 2,
+              "ayah": 5,
+              "word_index": 2,
+              "char_type": "word",
+              "text_qul": "عَلٰی",
+              "text_standard": "عَلٰی"
+            },
+            {
+              "id": 71,
+              "location": "2:5:3",
+              "surah": 2,
+              "ayah": 5,
+              "word_index": 3,
+              "char_type": "word",
+              "text_qul": "هُدًی",
+              "text_standard": "هُدًی"
+            },
+            {
+              "id": 72,
+              "location": "2:5:4",
+              "surah": 2,
+              "ayah": 5,
+              "word_index": 4,
+              "char_type": "word",
+              "text_qul": "مِّنْ",
+              "text_standard": "مِّنْ"
+            },
+            {
+              "id": 73,
+              "location": "2:5:5",
+              "surah": 2,
+              "ayah": 5,
+              "word_index": 5,
+              "char_type": "word",
+              "text_qul": "رَّبِّهِمْ ۗ",
+              "text_standard": "رَّبِّهِمْ ۗ"
+            },
+            {
+              "id": 74,
+              "location": "2:5:6",
+              "surah": 2,
+              "ayah": 5,
+              "word_index": 6,
+              "char_type": "word",
+              "text_qul": "وَاُولٰٓىِٕكَ",
+              "text_standard": "وَاُولٰٓىِٕكَ"
+            },
+            {
+              "id": 75,
+              "location": "2:5:7",
+              "surah": 2,
+              "ayah": 5,
+              "word_index": 7,
+              "char_type": "word",
+              "text_qul": "هُمُ",
+              "text_standard": "هُمُ"
+            },
+            {
+              "id": 76,
+              "location": "2:5:8",
+              "surah": 2,
+              "ayah": 5,
+              "word_index": 8,
+              "char_type": "word",
+              "text_qul": "الْمُفْلِحُوْنَ",
+              "text_standard": "الْمُفْلِحُوْنَ"
+            },
+            {
+              "id": 77,
+              "location": "2:5:9",
+              "surah": 2,
+              "ayah": 5,
+              "word_index": 9,
+              "char_type": "end",
+              "text_qul": "۟",
+              "text_qul_raw": "۟",
+              "text_standard": "",
+              "is_blank_end": false,
+              "display_number": "۵",
+              "ayah_number": 5,
+              "ends_ruku": false,
+              "has_waqf_lazim": false
+            }
+          ]
+        },
+        {
+          "line_number": 2,
+          "line_type": "ayah",
+          "is_centered": false,
+          "first_word_id": 78,
+          "last_word_id": 86,
+          "first_location": "2:6:1",
+          "last_location": "2:6:9",
+          "words": [
+            {
+              "id": 78,
+              "location": "2:6:1",
+              "surah": 2,
+              "ayah": 6,
+              "word_index": 1,
+              "char_type": "word",
+              "text_qul": "اِنَّ",
+              "text_standard": "اِنَّ"
+            },
+            {
+              "id": 79,
+              "location": "2:6:2",
+              "surah": 2,
+              "ayah": 6,
+              "word_index": 2,
+              "char_type": "word",
+              "text_qul": "الَّذِیْنَ",
+              "text_standard": "الَّذِیْنَ"
+            },
+            {
+              "id": 80,
+              "location": "2:6:3",
+              "surah": 2,
+              "ayah": 6,
+              "word_index": 3,
+              "char_type": "word",
+              "text_qul": "كَفَرُوْا",
+              "text_standard": "كَفَرُوْا"
+            },
+            {
+              "id": 81,
+              "location": "2:6:4",
+              "surah": 2,
+              "ayah": 6,
+              "word_index": 4,
+              "char_type": "word",
+              "text_qul": "سَوَآءٌ",
+              "text_standard": "سَوَآءٌ"
+            },
+            {
+              "id": 82,
+              "location": "2:6:5",
+              "surah": 2,
+              "ayah": 6,
+              "word_index": 5,
+              "char_type": "word",
+              "text_qul": "عَلَیْهِمْ",
+              "text_standard": "عَلَیْهِمْ"
+            },
+            {
+              "id": 83,
+              "location": "2:6:6",
+              "surah": 2,
+              "ayah": 6,
+              "word_index": 6,
+              "char_type": "word",
+              "text_qul": "ءَاَنْذَرْتَهُمْ",
+              "text_standard": "ءَاَنْذَرْتَهُمْ"
+            },
+            {
+              "id": 84,
+              "location": "2:6:7",
+              "surah": 2,
+              "ayah": 6,
+              "word_index": 7,
+              "char_type": "word",
+              "text_qul": "اَمْ",
+              "text_standard": "اَمْ"
+            },
+            {
+              "id": 85,
+              "location": "2:6:8",
+              "surah": 2,
+              "ayah": 6,
+              "word_index": 8,
+              "char_type": "word",
+              "text_qul": "لَمْ",
+              "text_standard": "لَمْ"
+            },
+            {
+              "id": 86,
+              "location": "2:6:9",
+              "surah": 2,
+              "ayah": 6,
+              "word_index": 9,
+              "char_type": "word",
+              "text_qul": "تُنْذِرْهُمْ",
+              "text_standard": "تُنْذِرْهُمْ"
+            }
+          ]
+        },
+        {
+          "line_number": 3,
+          "line_type": "ayah",
+          "is_centered": false,
+          "first_word_id": 87,
+          "last_word_id": 96,
+          "first_location": "2:6:10",
+          "last_location": "2:7:7",
+          "words": [
+            {
+              "id": 87,
+              "location": "2:6:10",
+              "surah": 2,
+              "ayah": 6,
+              "word_index": 10,
+              "char_type": "word",
+              "text_qul": "لَا",
+              "text_standard": "لَا"
+            },
+            {
+              "id": 88,
+              "location": "2:6:11",
+              "surah": 2,
+              "ayah": 6,
+              "word_index": 11,
+              "char_type": "word",
+              "text_qul": "یُؤْمِنُوْنَ",
+              "text_standard": "یُؤْمِنُوْنَ"
+            },
+            {
+              "id": 89,
+              "location": "2:6:12",
+              "surah": 2,
+              "ayah": 6,
+              "word_index": 12,
+              "char_type": "end",
+              "text_qul": "۟",
+              "text_qul_raw": "۟",
+              "text_standard": "",
+              "is_blank_end": false,
+              "display_number": "۶",
+              "ayah_number": 6,
+              "ends_ruku": false,
+              "has_waqf_lazim": false
+            },
+            {
+              "id": 90,
+              "location": "2:7:1",
+              "surah": 2,
+              "ayah": 7,
+              "word_index": 1,
+              "char_type": "word",
+              "text_qul": "خَتَمَ",
+              "text_standard": "خَتَمَ"
+            },
+            {
+              "id": 91,
+              "location": "2:7:2",
+              "surah": 2,
+              "ayah": 7,
+              "word_index": 2,
+              "char_type": "word",
+              "text_qul": "اللّٰهُ",
+              "text_standard": "اللّٰهُ"
+            },
+            {
+              "id": 92,
+              "location": "2:7:3",
+              "surah": 2,
+              "ayah": 7,
+              "word_index": 3,
+              "char_type": "word",
+              "text_qul": "عَلٰی",
+              "text_standard": "عَلٰی"
+            },
+            {
+              "id": 93,
+              "location": "2:7:4",
+              "surah": 2,
+              "ayah": 7,
+              "word_index": 4,
+              "char_type": "word",
+              "text_qul": "قُلُوْبِهِمْ",
+              "text_standard": "قُلُوْبِهِمْ"
+            },
+            {
+              "id": 94,
+              "location": "2:7:5",
+              "surah": 2,
+              "ayah": 7,
+              "word_index": 5,
+              "char_type": "word",
+              "text_qul": "وَعَلٰی",
+              "text_standard": "وَعَلٰی"
+            },
+            {
+              "id": 95,
+              "location": "2:7:6",
+              "surah": 2,
+              "ayah": 7,
+              "word_index": 6,
+              "char_type": "word",
+              "text_qul": "سَمْعِهِمْ ؕ",
+              "text_standard": "سَمْعِهِمْ ؕ"
+            },
+            {
+              "id": 96,
+              "location": "2:7:7",
+              "surah": 2,
+              "ayah": 7,
+              "word_index": 7,
+              "char_type": "word",
+              "text_qul": "وَعَلٰۤی",
+              "text_standard": "وَعَلٰۤی"
+            }
+          ]
+        },
+        {
+          "line_number": 4,
+          "line_type": "ayah",
+          "is_centered": false,
+          "first_word_id": 97,
+          "last_word_id": 104,
+          "first_location": "2:7:8",
+          "last_location": "2:8:2",
+          "words": [
+            {
+              "id": 97,
+              "location": "2:7:8",
+              "surah": 2,
+              "ayah": 7,
+              "word_index": 8,
+              "char_type": "word",
+              "text_qul": "اَبْصَارِهِمْ",
+              "text_standard": "اَبْصَارِهِمْ"
+            },
+            {
+              "id": 98,
+              "location": "2:7:9",
+              "surah": 2,
+              "ayah": 7,
+              "word_index": 9,
+              "char_type": "word",
+              "text_qul": "غِشَاوَةٌ ؗ",
+              "text_standard": "غِشَاوَةٌ ؗ"
+            },
+            {
+              "id": 99,
+              "location": "2:7:10",
+              "surah": 2,
+              "ayah": 7,
+              "word_index": 10,
+              "char_type": "word",
+              "text_qul": "وَّلَهُمْ",
+              "text_standard": "وَّلَهُمْ"
+            },
+            {
+              "id": 100,
+              "location": "2:7:11",
+              "surah": 2,
+              "ayah": 7,
+              "word_index": 11,
+              "char_type": "word",
+              "text_qul": "عَذَابٌ",
+              "text_standard": "عَذَابٌ"
+            },
+            {
+              "id": 101,
+              "location": "2:7:12",
+              "surah": 2,
+              "ayah": 7,
+              "word_index": 12,
+              "char_type": "word",
+              "text_qul": "عَظِیْمٌ",
+              "text_standard": "عَظِیْمٌ"
+            },
+            {
+              "id": 102,
+              "location": "2:7:13",
+              "surah": 2,
+              "ayah": 7,
+              "word_index": 13,
+              "char_type": "end",
+              "text_qul": "۟",
+              "text_qul_raw": "۟۠",
+              "text_standard": "۠",
+              "is_blank_end": false,
+              "display_number": "۷",
+              "ayah_number": 7,
+              "ends_ruku": true,
+              "has_waqf_lazim": false
+            },
+            {
+              "id": 103,
+              "location": "2:8:1",
+              "surah": 2,
+              "ayah": 8,
+              "word_index": 1,
+              "char_type": "word",
+              "text_qul": "وَمِنَ",
+              "text_standard": "وَمِنَ"
+            },
+            {
+              "id": 104,
+              "location": "2:8:2",
+              "surah": 2,
+              "ayah": 8,
+              "word_index": 2,
+              "char_type": "word",
+              "text_qul": "النَّاسِ",
+              "text_standard": "النَّاسِ"
+            }
+          ]
+        },
+        {
+          "line_number": 5,
+          "line_type": "ayah",
+          "is_centered": false,
+          "first_word_id": 105,
+          "last_word_id": 114,
+          "first_location": "2:8:3",
+          "last_location": "2:8:12",
+          "words": [
+            {
+              "id": 105,
+              "location": "2:8:3",
+              "surah": 2,
+              "ayah": 8,
+              "word_index": 3,
+              "char_type": "word",
+              "text_qul": "مَنْ",
+              "text_standard": "مَنْ"
+            },
+            {
+              "id": 106,
+              "location": "2:8:4",
+              "surah": 2,
+              "ayah": 8,
+              "word_index": 4,
+              "char_type": "word",
+              "text_qul": "یَّقُوْلُ",
+              "text_standard": "یَّقُوْلُ"
+            },
+            {
+              "id": 107,
+              "location": "2:8:5",
+              "surah": 2,
+              "ayah": 8,
+              "word_index": 5,
+              "char_type": "word",
+              "text_qul": "اٰمَنَّا",
+              "text_standard": "اٰمَنَّا"
+            },
+            {
+              "id": 108,
+              "location": "2:8:6",
+              "surah": 2,
+              "ayah": 8,
+              "word_index": 6,
+              "char_type": "word",
+              "text_qul": "بِاللّٰهِ",
+              "text_standard": "بِاللّٰهِ"
+            },
+            {
+              "id": 109,
+              "location": "2:8:7",
+              "surah": 2,
+              "ayah": 8,
+              "word_index": 7,
+              "char_type": "word",
+              "text_qul": "وَبِالْیَوْمِ",
+              "text_standard": "وَبِالْیَوْمِ"
+            },
+            {
+              "id": 110,
+              "location": "2:8:8",
+              "surah": 2,
+              "ayah": 8,
+              "word_index": 8,
+              "char_type": "word",
+              "text_qul": "الْاٰخِرِ",
+              "text_standard": "الْاٰخِرِ"
+            },
+            {
+              "id": 111,
+              "location": "2:8:9",
+              "surah": 2,
+              "ayah": 8,
+              "word_index": 9,
+              "char_type": "word",
+              "text_qul": "وَمَا",
+              "text_standard": "وَمَا"
+            },
+            {
+              "id": 112,
+              "location": "2:8:10",
+              "surah": 2,
+              "ayah": 8,
+              "word_index": 10,
+              "char_type": "word",
+              "text_qul": "هُمْ",
+              "text_standard": "هُمْ"
+            },
+            {
+              "id": 113,
+              "location": "2:8:11",
+              "surah": 2,
+              "ayah": 8,
+              "word_index": 11,
+              "char_type": "word",
+              "text_qul": "بِمُؤْمِنِیْنَ",
+              "text_standard": "بِمُؤْمِنِیْنَ"
+            },
+            {
+              "id": 114,
+              "location": "2:8:12",
+              "surah": 2,
+              "ayah": 8,
+              "word_index": 12,
+              "char_type": "end",
+              "text_qul": "۟",
+              "text_qul_raw": "۟ۘ",
+              "text_standard": "ۘ",
+              "is_blank_end": false,
+              "display_number": "۸",
+              "ayah_number": 8,
+              "ends_ruku": false,
+              "has_waqf_lazim": true
+            }
+          ]
+        },
+        {
+          "line_number": 6,
+          "line_type": "ayah",
+          "is_centered": false,
+          "first_word_id": 115,
+          "last_word_id": 122,
+          "first_location": "2:9:1",
+          "last_location": "2:9:8",
+          "words": [
+            {
+              "id": 115,
+              "location": "2:9:1",
+              "surah": 2,
+              "ayah": 9,
+              "word_index": 1,
+              "char_type": "word",
+              "text_qul": "یُخٰدِعُوْنَ",
+              "text_standard": "یُخٰدِعُوْنَ"
+            },
+            {
+              "id": 116,
+              "location": "2:9:2",
+              "surah": 2,
+              "ayah": 9,
+              "word_index": 2,
+              "char_type": "word",
+              "text_qul": "اللّٰهَ",
+              "text_standard": "اللّٰهَ"
+            },
+            {
+              "id": 117,
+              "location": "2:9:3",
+              "surah": 2,
+              "ayah": 9,
+              "word_index": 3,
+              "char_type": "word",
+              "text_qul": "وَالَّذِیْنَ",
+              "text_standard": "وَالَّذِیْنَ"
+            },
+            {
+              "id": 118,
+              "location": "2:9:4",
+              "surah": 2,
+              "ayah": 9,
+              "word_index": 4,
+              "char_type": "word",
+              "text_qul": "اٰمَنُوْا ۚ",
+              "text_standard": "اٰمَنُوْا ۚ"
+            },
+            {
+              "id": 119,
+              "location": "2:9:5",
+              "surah": 2,
+              "ayah": 9,
+              "word_index": 5,
+              "char_type": "word",
+              "text_qul": "وَمَا",
+              "text_standard": "وَمَا"
+            },
+            {
+              "id": 120,
+              "location": "2:9:6",
+              "surah": 2,
+              "ayah": 9,
+              "word_index": 6,
+              "char_type": "word",
+              "text_qul": "یَخْدَعُوْنَ",
+              "text_standard": "یَخْدَعُوْنَ"
+            },
+            {
+              "id": 121,
+              "location": "2:9:7",
+              "surah": 2,
+              "ayah": 9,
+              "word_index": 7,
+              "char_type": "word",
+              "text_qul": "اِلَّاۤ",
+              "text_standard": "اِلَّاۤ"
+            },
+            {
+              "id": 122,
+              "location": "2:9:8",
+              "surah": 2,
+              "ayah": 9,
+              "word_index": 8,
+              "char_type": "word",
+              "text_qul": "اَنْفُسَهُمْ",
+              "text_standard": "اَنْفُسَهُمْ"
+            }
+          ]
+        },
+        {
+          "line_number": 7,
+          "line_type": "ayah",
+          "is_centered": false,
+          "first_word_id": 123,
+          "last_word_id": 131,
+          "first_location": "2:9:9",
+          "last_location": "2:10:6",
+          "words": [
+            {
+              "id": 123,
+              "location": "2:9:9",
+              "surah": 2,
+              "ayah": 9,
+              "word_index": 9,
+              "char_type": "word",
+              "text_qul": "وَمَا",
+              "text_standard": "وَمَا"
+            },
+            {
+              "id": 124,
+              "location": "2:9:10",
+              "surah": 2,
+              "ayah": 9,
+              "word_index": 10,
+              "char_type": "word",
+              "text_qul": "یَشْعُرُوْنَ",
+              "text_standard": "یَشْعُرُوْنَ"
+            },
+            {
+              "id": 125,
+              "location": "2:9:11",
+              "surah": 2,
+              "ayah": 9,
+              "word_index": 11,
+              "char_type": "end",
+              "text_qul": "۟ؕ",
+              "text_qul_raw": "۟ؕ",
+              "text_standard": "ؕ",
+              "is_blank_end": false,
+              "display_number": "۹",
+              "ayah_number": 9,
+              "ends_ruku": false,
+              "has_waqf_lazim": false
+            },
+            {
+              "id": 126,
+              "location": "2:10:1",
+              "surah": 2,
+              "ayah": 10,
+              "word_index": 1,
+              "char_type": "word",
+              "text_qul": "فِیْ",
+              "text_standard": "فِیْ"
+            },
+            {
+              "id": 127,
+              "location": "2:10:2",
+              "surah": 2,
+              "ayah": 10,
+              "word_index": 2,
+              "char_type": "word",
+              "text_qul": "قُلُوْبِهِمْ",
+              "text_standard": "قُلُوْبِهِمْ"
+            },
+            {
+              "id": 128,
+              "location": "2:10:3",
+              "surah": 2,
+              "ayah": 10,
+              "word_index": 3,
+              "char_type": "word",
+              "text_qul": "مَّرَضٌ ۙ",
+              "text_standard": "مَّرَضٌ ۙ"
+            },
+            {
+              "id": 129,
+              "location": "2:10:4",
+              "surah": 2,
+              "ayah": 10,
+              "word_index": 4,
+              "char_type": "word",
+              "text_qul": "فَزَادَهُمُ",
+              "text_standard": "فَزَادَهُمُ"
+            },
+            {
+              "id": 130,
+              "location": "2:10:5",
+              "surah": 2,
+              "ayah": 10,
+              "word_index": 5,
+              "char_type": "word",
+              "text_qul": "اللّٰهُ",
+              "text_standard": "اللّٰهُ"
+            },
+            {
+              "id": 131,
+              "location": "2:10:6",
+              "surah": 2,
+              "ayah": 10,
+              "word_index": 6,
+              "char_type": "word",
+              "text_qul": "مَرَضًا ۚ",
+              "text_standard": "مَرَضًا ۚ"
+            }
+          ]
+        },
+        {
+          "line_number": 8,
+          "line_type": "ayah",
+          "is_centered": false,
+          "first_word_id": 132,
+          "last_word_id": 140,
+          "first_location": "2:10:7",
+          "last_location": "2:11:2",
+          "words": [
+            {
+              "id": 132,
+              "location": "2:10:7",
+              "surah": 2,
+              "ayah": 10,
+              "word_index": 7,
+              "char_type": "word",
+              "text_qul": "وَلَهُمْ",
+              "text_standard": "وَلَهُمْ"
+            },
+            {
+              "id": 133,
+              "location": "2:10:8",
+              "surah": 2,
+              "ayah": 10,
+              "word_index": 8,
+              "char_type": "word",
+              "text_qul": "عَذَابٌ",
+              "text_standard": "عَذَابٌ"
+            },
+            {
+              "id": 134,
+              "location": "2:10:9",
+              "surah": 2,
+              "ayah": 10,
+              "word_index": 9,
+              "char_type": "word",
+              "text_qul": "اَلِیْمٌ ۙ۬۟ ",
+              "text_standard": "اَلِیْمٌ ۙ۬"
+            },
+            {
+              "id": 135,
+              "location": "2:10:10",
+              "surah": 2,
+              "ayah": 10,
+              "word_index": 10,
+              "char_type": "word",
+              "text_qul": "بِمَا",
+              "text_standard": "بِمَا"
+            },
+            {
+              "id": 136,
+              "location": "2:10:11",
+              "surah": 2,
+              "ayah": 10,
+              "word_index": 11,
+              "char_type": "word",
+              "text_qul": "كَانُوْا",
+              "text_standard": "كَانُوْا"
+            },
+            {
+              "id": 137,
+              "location": "2:10:12",
+              "surah": 2,
+              "ayah": 10,
+              "word_index": 12,
+              "char_type": "word",
+              "text_qul": "یَكْذِبُوْنَ",
+              "text_standard": "یَكْذِبُوْنَ"
+            },
+            {
+              "id": 138,
+              "location": "2:10:13",
+              "surah": 2,
+              "ayah": 10,
+              "word_index": 13,
+              "char_type": "end",
+              "text_qul": "۟",
+              "text_qul_raw": "۟",
+              "text_standard": "",
+              "is_blank_end": false,
+              "display_number": "۱۰",
+              "ayah_number": 10,
+              "ends_ruku": false,
+              "has_waqf_lazim": false
+            },
+            {
+              "id": 139,
+              "location": "2:11:1",
+              "surah": 2,
+              "ayah": 11,
+              "word_index": 1,
+              "char_type": "word",
+              "text_qul": "وَاِذَا",
+              "text_standard": "وَاِذَا"
+            },
+            {
+              "id": 140,
+              "location": "2:11:2",
+              "surah": 2,
+              "ayah": 11,
+              "word_index": 2,
+              "char_type": "word",
+              "text_qul": "قِیْلَ",
+              "text_standard": "قِیْلَ"
+            }
+          ]
+        },
+        {
+          "line_number": 9,
+          "line_type": "ayah",
+          "is_centered": false,
+          "first_word_id": 141,
+          "last_word_id": 150,
+          "first_location": "2:11:3",
+          "last_location": "2:11:12",
+          "words": [
+            {
+              "id": 141,
+              "location": "2:11:3",
+              "surah": 2,
+              "ayah": 11,
+              "word_index": 3,
+              "char_type": "word",
+              "text_qul": "لَهُمْ",
+              "text_standard": "لَهُمْ"
+            },
+            {
+              "id": 142,
+              "location": "2:11:4",
+              "surah": 2,
+              "ayah": 11,
+              "word_index": 4,
+              "char_type": "word",
+              "text_qul": "لَا",
+              "text_standard": "لَا"
+            },
+            {
+              "id": 143,
+              "location": "2:11:5",
+              "surah": 2,
+              "ayah": 11,
+              "word_index": 5,
+              "char_type": "word",
+              "text_qul": "تُفْسِدُوْا",
+              "text_standard": "تُفْسِدُوْا"
+            },
+            {
+              "id": 144,
+              "location": "2:11:6",
+              "surah": 2,
+              "ayah": 11,
+              "word_index": 6,
+              "char_type": "word",
+              "text_qul": "فِی",
+              "text_standard": "فِی"
+            },
+            {
+              "id": 145,
+              "location": "2:11:7",
+              "surah": 2,
+              "ayah": 11,
+              "word_index": 7,
+              "char_type": "word",
+              "text_qul": "الْاَرْضِ ۙ",
+              "text_standard": "الْاَرْضِ ۙ"
+            },
+            {
+              "id": 146,
+              "location": "2:11:8",
+              "surah": 2,
+              "ayah": 11,
+              "word_index": 8,
+              "char_type": "word",
+              "text_qul": "قَالُوْۤا",
+              "text_standard": "قَالُوْۤا"
+            },
+            {
+              "id": 147,
+              "location": "2:11:9",
+              "surah": 2,
+              "ayah": 11,
+              "word_index": 9,
+              "char_type": "word",
+              "text_qul": "اِنَّمَا",
+              "text_standard": "اِنَّمَا"
+            },
+            {
+              "id": 148,
+              "location": "2:11:10",
+              "surah": 2,
+              "ayah": 11,
+              "word_index": 10,
+              "char_type": "word",
+              "text_qul": "نَحْنُ",
+              "text_standard": "نَحْنُ"
+            },
+            {
+              "id": 149,
+              "location": "2:11:11",
+              "surah": 2,
+              "ayah": 11,
+              "word_index": 11,
+              "char_type": "word",
+              "text_qul": "مُصْلِحُوْنَ",
+              "text_standard": "مُصْلِحُوْنَ"
+            },
+            {
+              "id": 150,
+              "location": "2:11:12",
+              "surah": 2,
+              "ayah": 11,
+              "word_index": 12,
+              "char_type": "end",
+              "text_qul": "۟",
+              "text_qul_raw": "۟",
+              "text_standard": "",
+              "is_blank_end": false,
+              "display_number": "۱۱",
+              "ayah_number": 11,
+              "ends_ruku": false,
+              "has_waqf_lazim": false
+            }
+          ]
+        },
+        {
+          "line_number": 10,
+          "line_type": "ayah",
+          "is_centered": false,
+          "first_word_id": 151,
+          "last_word_id": 159,
+          "first_location": "2:12:1",
+          "last_location": "2:13:1",
+          "words": [
+            {
+              "id": 151,
+              "location": "2:12:1",
+              "surah": 2,
+              "ayah": 12,
+              "word_index": 1,
+              "char_type": "word",
+              "text_qul": "اَلَاۤ",
+              "text_standard": "اَلَاۤ"
+            },
+            {
+              "id": 152,
+              "location": "2:12:2",
+              "surah": 2,
+              "ayah": 12,
+              "word_index": 2,
+              "char_type": "word",
+              "text_qul": "اِنَّهُمْ",
+              "text_standard": "اِنَّهُمْ"
+            },
+            {
+              "id": 153,
+              "location": "2:12:3",
+              "surah": 2,
+              "ayah": 12,
+              "word_index": 3,
+              "char_type": "word",
+              "text_qul": "هُمُ",
+              "text_standard": "هُمُ"
+            },
+            {
+              "id": 154,
+              "location": "2:12:4",
+              "surah": 2,
+              "ayah": 12,
+              "word_index": 4,
+              "char_type": "word",
+              "text_qul": "الْمُفْسِدُوْنَ",
+              "text_standard": "الْمُفْسِدُوْنَ"
+            },
+            {
+              "id": 155,
+              "location": "2:12:5",
+              "surah": 2,
+              "ayah": 12,
+              "word_index": 5,
+              "char_type": "word",
+              "text_qul": "وَلٰكِنْ",
+              "text_standard": "وَلٰكِنْ"
+            },
+            {
+              "id": 156,
+              "location": "2:12:6",
+              "surah": 2,
+              "ayah": 12,
+              "word_index": 6,
+              "char_type": "word",
+              "text_qul": "لَّا",
+              "text_standard": "لَّا"
+            },
+            {
+              "id": 157,
+              "location": "2:12:7",
+              "surah": 2,
+              "ayah": 12,
+              "word_index": 7,
+              "char_type": "word",
+              "text_qul": "یَشْعُرُوْنَ",
+              "text_standard": "یَشْعُرُوْنَ"
+            },
+            {
+              "id": 158,
+              "location": "2:12:8",
+              "surah": 2,
+              "ayah": 12,
+              "word_index": 8,
+              "char_type": "end",
+              "text_qul": "۟",
+              "text_qul_raw": "۟",
+              "text_standard": "",
+              "is_blank_end": false,
+              "display_number": "۱۲",
+              "ayah_number": 12,
+              "ends_ruku": false,
+              "has_waqf_lazim": false
+            },
+            {
+              "id": 159,
+              "location": "2:13:1",
+              "surah": 2,
+              "ayah": 13,
+              "word_index": 1,
+              "char_type": "word",
+              "text_qul": "وَاِذَا",
+              "text_standard": "وَاِذَا"
+            }
+          ]
+        },
+        {
+          "line_number": 11,
+          "line_type": "ayah",
+          "is_centered": false,
+          "first_word_id": 160,
+          "last_word_id": 169,
+          "first_location": "2:13:2",
+          "last_location": "2:13:11",
+          "words": [
+            {
+              "id": 160,
+              "location": "2:13:2",
+              "surah": 2,
+              "ayah": 13,
+              "word_index": 2,
+              "char_type": "word",
+              "text_qul": "قِیْلَ",
+              "text_standard": "قِیْلَ"
+            },
+            {
+              "id": 161,
+              "location": "2:13:3",
+              "surah": 2,
+              "ayah": 13,
+              "word_index": 3,
+              "char_type": "word",
+              "text_qul": "لَهُمْ",
+              "text_standard": "لَهُمْ"
+            },
+            {
+              "id": 162,
+              "location": "2:13:4",
+              "surah": 2,
+              "ayah": 13,
+              "word_index": 4,
+              "char_type": "word",
+              "text_qul": "اٰمِنُوْا",
+              "text_standard": "اٰمِنُوْا"
+            },
+            {
+              "id": 163,
+              "location": "2:13:5",
+              "surah": 2,
+              "ayah": 13,
+              "word_index": 5,
+              "char_type": "word",
+              "text_qul": "كَمَاۤ",
+              "text_standard": "كَمَاۤ"
+            },
+            {
+              "id": 164,
+              "location": "2:13:6",
+              "surah": 2,
+              "ayah": 13,
+              "word_index": 6,
+              "char_type": "word",
+              "text_qul": "اٰمَنَ",
+              "text_standard": "اٰمَنَ"
+            },
+            {
+              "id": 165,
+              "location": "2:13:7",
+              "surah": 2,
+              "ayah": 13,
+              "word_index": 7,
+              "char_type": "word",
+              "text_qul": "النَّاسُ",
+              "text_standard": "النَّاسُ"
+            },
+            {
+              "id": 166,
+              "location": "2:13:8",
+              "surah": 2,
+              "ayah": 13,
+              "word_index": 8,
+              "char_type": "word",
+              "text_qul": "قَالُوْۤا",
+              "text_standard": "قَالُوْۤا"
+            },
+            {
+              "id": 167,
+              "location": "2:13:9",
+              "surah": 2,
+              "ayah": 13,
+              "word_index": 9,
+              "char_type": "word",
+              "text_qul": "اَنُؤْمِنُ",
+              "text_standard": "اَنُؤْمِنُ"
+            },
+            {
+              "id": 168,
+              "location": "2:13:10",
+              "surah": 2,
+              "ayah": 13,
+              "word_index": 10,
+              "char_type": "word",
+              "text_qul": "كَمَاۤ",
+              "text_standard": "كَمَاۤ"
+            },
+            {
+              "id": 169,
+              "location": "2:13:11",
+              "surah": 2,
+              "ayah": 13,
+              "word_index": 11,
+              "char_type": "word",
+              "text_qul": "اٰمَنَ",
+              "text_standard": "اٰمَنَ"
+            }
+          ]
+        },
+        {
+          "line_number": 12,
+          "line_type": "ayah",
+          "is_centered": false,
+          "first_word_id": 170,
+          "last_word_id": 178,
+          "first_location": "2:13:12",
+          "last_location": "2:13:20",
+          "words": [
+            {
+              "id": 170,
+              "location": "2:13:12",
+              "surah": 2,
+              "ayah": 13,
+              "word_index": 12,
+              "char_type": "word",
+              "text_qul": "السُّفَهَآءُ ؕ",
+              "text_standard": "السُّفَهَآءُ ؕ"
+            },
+            {
+              "id": 171,
+              "location": "2:13:13",
+              "surah": 2,
+              "ayah": 13,
+              "word_index": 13,
+              "char_type": "word",
+              "text_qul": "اَلَاۤ",
+              "text_standard": "اَلَاۤ"
+            },
+            {
+              "id": 172,
+              "location": "2:13:14",
+              "surah": 2,
+              "ayah": 13,
+              "word_index": 14,
+              "char_type": "word",
+              "text_qul": "اِنَّهُمْ",
+              "text_standard": "اِنَّهُمْ"
+            },
+            {
+              "id": 173,
+              "location": "2:13:15",
+              "surah": 2,
+              "ayah": 13,
+              "word_index": 15,
+              "char_type": "word",
+              "text_qul": "هُمُ",
+              "text_standard": "هُمُ"
+            },
+            {
+              "id": 174,
+              "location": "2:13:16",
+              "surah": 2,
+              "ayah": 13,
+              "word_index": 16,
+              "char_type": "word",
+              "text_qul": "السُّفَهَآءُ",
+              "text_standard": "السُّفَهَآءُ"
+            },
+            {
+              "id": 175,
+              "location": "2:13:17",
+              "surah": 2,
+              "ayah": 13,
+              "word_index": 17,
+              "char_type": "word",
+              "text_qul": "وَلٰكِنْ",
+              "text_standard": "وَلٰكِنْ"
+            },
+            {
+              "id": 176,
+              "location": "2:13:18",
+              "surah": 2,
+              "ayah": 13,
+              "word_index": 18,
+              "char_type": "word",
+              "text_qul": "لَّا",
+              "text_standard": "لَّا"
+            },
+            {
+              "id": 177,
+              "location": "2:13:19",
+              "surah": 2,
+              "ayah": 13,
+              "word_index": 19,
+              "char_type": "word",
+              "text_qul": "یَعْلَمُوْنَ",
+              "text_standard": "یَعْلَمُوْنَ"
+            },
+            {
+              "id": 178,
+              "location": "2:13:20",
+              "surah": 2,
+              "ayah": 13,
+              "word_index": 20,
+              "char_type": "end",
+              "text_qul": "۟",
+              "text_qul_raw": "۟",
+              "text_standard": "",
+              "is_blank_end": false,
+              "display_number": "۱۳",
+              "ayah_number": 13,
+              "ends_ruku": false,
+              "has_waqf_lazim": false
+            }
+          ]
+        },
+        {
+          "line_number": 13,
+          "line_type": "ayah",
+          "is_centered": false,
+          "first_word_id": 179,
+          "last_word_id": 187,
+          "first_location": "2:14:1",
+          "last_location": "2:14:9",
+          "words": [
+            {
+              "id": 179,
+              "location": "2:14:1",
+              "surah": 2,
+              "ayah": 14,
+              "word_index": 1,
+              "char_type": "word",
+              "text_qul": "وَاِذَا",
+              "text_standard": "وَاِذَا"
+            },
+            {
+              "id": 180,
+              "location": "2:14:2",
+              "surah": 2,
+              "ayah": 14,
+              "word_index": 2,
+              "char_type": "word",
+              "text_qul": "لَقُوا",
+              "text_standard": "لَقُوا"
+            },
+            {
+              "id": 181,
+              "location": "2:14:3",
+              "surah": 2,
+              "ayah": 14,
+              "word_index": 3,
+              "char_type": "word",
+              "text_qul": "الَّذِیْنَ",
+              "text_standard": "الَّذِیْنَ"
+            },
+            {
+              "id": 182,
+              "location": "2:14:4",
+              "surah": 2,
+              "ayah": 14,
+              "word_index": 4,
+              "char_type": "word",
+              "text_qul": "اٰمَنُوْا",
+              "text_standard": "اٰمَنُوْا"
+            },
+            {
+              "id": 183,
+              "location": "2:14:5",
+              "surah": 2,
+              "ayah": 14,
+              "word_index": 5,
+              "char_type": "word",
+              "text_qul": "قَالُوْۤا",
+              "text_standard": "قَالُوْۤا"
+            },
+            {
+              "id": 184,
+              "location": "2:14:6",
+              "surah": 2,
+              "ayah": 14,
+              "word_index": 6,
+              "char_type": "word",
+              "text_qul": "اٰمَنَّا ۖۚ",
+              "text_standard": "اٰمَنَّا ۖۚ"
+            },
+            {
+              "id": 185,
+              "location": "2:14:7",
+              "surah": 2,
+              "ayah": 14,
+              "word_index": 7,
+              "char_type": "word",
+              "text_qul": "وَاِذَا",
+              "text_standard": "وَاِذَا"
+            },
+            {
+              "id": 186,
+              "location": "2:14:8",
+              "surah": 2,
+              "ayah": 14,
+              "word_index": 8,
+              "char_type": "word",
+              "text_qul": "خَلَوْا",
+              "text_standard": "خَلَوْا"
+            },
+            {
+              "id": 187,
+              "location": "2:14:9",
+              "surah": 2,
+              "ayah": 14,
+              "word_index": 9,
+              "char_type": "word",
+              "text_qul": "اِلٰی",
+              "text_standard": "اِلٰی"
+            }
+          ]
+        },
+        {
+          "line_number": 14,
+          "line_type": "ayah",
+          "is_centered": false,
+          "first_word_id": 188,
+          "last_word_id": 195,
+          "first_location": "2:14:10",
+          "last_location": "2:14:17",
+          "words": [
+            {
+              "id": 188,
+              "location": "2:14:10",
+              "surah": 2,
+              "ayah": 14,
+              "word_index": 10,
+              "char_type": "word",
+              "text_qul": "شَیٰطِیْنِهِمْ ۙ",
+              "text_standard": "شَیٰطِیْنِهِمْ ۙ"
+            },
+            {
+              "id": 189,
+              "location": "2:14:11",
+              "surah": 2,
+              "ayah": 14,
+              "word_index": 11,
+              "char_type": "word",
+              "text_qul": "قَالُوْۤا",
+              "text_standard": "قَالُوْۤا"
+            },
+            {
+              "id": 190,
+              "location": "2:14:12",
+              "surah": 2,
+              "ayah": 14,
+              "word_index": 12,
+              "char_type": "word",
+              "text_qul": "اِنَّا",
+              "text_standard": "اِنَّا"
+            },
+            {
+              "id": 191,
+              "location": "2:14:13",
+              "surah": 2,
+              "ayah": 14,
+              "word_index": 13,
+              "char_type": "word",
+              "text_qul": "مَعَكُمْ ۙ",
+              "text_standard": "مَعَكُمْ ۙ"
+            },
+            {
+              "id": 192,
+              "location": "2:14:14",
+              "surah": 2,
+              "ayah": 14,
+              "word_index": 14,
+              "char_type": "word",
+              "text_qul": "اِنَّمَا",
+              "text_standard": "اِنَّمَا"
+            },
+            {
+              "id": 193,
+              "location": "2:14:15",
+              "surah": 2,
+              "ayah": 14,
+              "word_index": 15,
+              "char_type": "word",
+              "text_qul": "نَحْنُ",
+              "text_standard": "نَحْنُ"
+            },
+            {
+              "id": 194,
+              "location": "2:14:16",
+              "surah": 2,
+              "ayah": 14,
+              "word_index": 16,
+              "char_type": "word",
+              "text_qul": "مُسْتَهْزِءُوْنَ",
+              "text_standard": "مُسْتَهْزِءُوْنَ"
+            },
+            {
+              "id": 195,
+              "location": "2:14:17",
+              "surah": 2,
+              "ayah": 14,
+              "word_index": 17,
+              "char_type": "end",
+              "text_qul": "۟",
+              "text_qul_raw": "۟",
+              "text_standard": "",
+              "is_blank_end": false,
+              "display_number": "۱۴",
+              "ayah_number": 14,
+              "ends_ruku": false,
+              "has_waqf_lazim": false
+            }
+          ]
+        },
+        {
+          "line_number": 15,
+          "line_type": "ayah",
+          "is_centered": false,
+          "first_word_id": 196,
+          "last_word_id": 203,
+          "first_location": "2:15:1",
+          "last_location": "2:15:8",
+          "words": [
+            {
+              "id": 196,
+              "location": "2:15:1",
+              "surah": 2,
+              "ayah": 15,
+              "word_index": 1,
+              "char_type": "word",
+              "text_qul": "اَللّٰهُ",
+              "text_standard": "اَللّٰهُ"
+            },
+            {
+              "id": 197,
+              "location": "2:15:2",
+              "surah": 2,
+              "ayah": 15,
+              "word_index": 2,
+              "char_type": "word",
+              "text_qul": "یَسْتَهْزِئُ",
+              "text_standard": "یَسْتَهْزِئُ"
+            },
+            {
+              "id": 198,
+              "location": "2:15:3",
+              "surah": 2,
+              "ayah": 15,
+              "word_index": 3,
+              "char_type": "word",
+              "text_qul": "بِهِمْ",
+              "text_standard": "بِهِمْ"
+            },
+            {
+              "id": 199,
+              "location": "2:15:4",
+              "surah": 2,
+              "ayah": 15,
+              "word_index": 4,
+              "char_type": "word",
+              "text_qul": "وَیَمُدُّهُمْ",
+              "text_standard": "وَیَمُدُّهُمْ"
+            },
+            {
+              "id": 200,
+              "location": "2:15:5",
+              "surah": 2,
+              "ayah": 15,
+              "word_index": 5,
+              "char_type": "word",
+              "text_qul": "فِیْ",
+              "text_standard": "فِیْ"
+            },
+            {
+              "id": 201,
+              "location": "2:15:6",
+              "surah": 2,
+              "ayah": 15,
+              "word_index": 6,
+              "char_type": "word",
+              "text_qul": "طُغْیَانِهِمْ",
+              "text_standard": "طُغْیَانِهِمْ"
+            },
+            {
+              "id": 202,
+              "location": "2:15:7",
+              "surah": 2,
+              "ayah": 15,
+              "word_index": 7,
+              "char_type": "word",
+              "text_qul": "یَعْمَهُوْنَ",
+              "text_standard": "یَعْمَهُوْنَ"
+            },
+            {
+              "id": 203,
+              "location": "2:15:8",
+              "surah": 2,
+              "ayah": 15,
+              "word_index": 8,
+              "char_type": "end",
+              "text_qul": "۟",
+              "text_qul_raw": "۟",
+              "text_standard": "",
+              "is_blank_end": false,
+              "display_number": "۱۵",
+              "ayah_number": 15,
+              "ends_ruku": false,
+              "has_waqf_lazim": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "page_number": 50,
+      "layout_kind": "body",
+      "total_lines": 15,
+      "side": "left",
+      "juz_number": 3,
+      "surah_number": 3,
+      "surah_block": null,
+      "basmalah": null,
+      "header": {
+        "right": "تلك الرسل ٣",
+        "center": "٥٠",
+        "left": "آل عمران ٣"
+      },
+      "footer": "منزل ١",
+      "margin_annotations": [
+        {
+          "type": "waqf_note",
+          "line_anchor": 12.0,
+          "note": "وقف لازم"
+        }
+      ],
+      "lines": [
+        {
+          "line_number": 1,
+          "line_type": "surah_name",
+          "is_centered": true,
+          "surah_number": 3,
+          "surah_banner": {
+            "ayahs_label": "اٰیَاتُہَا ٢٠٠",
+            "title_line": "(٣) سُوْرَۃُ اٰلِ عِمْرٰنَ مَدَنِیَّۃٌ (٨٩)",
+            "rukus_label": "رُکُوْعَاتُہَا ٢٠"
+          },
+          "words": []
+        },
+        {
+          "line_number": 2,
+          "line_type": "basmallah",
+          "is_centered": true,
+          "text_qul": "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِیْمِ",
+          "text_standard": "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِیْمِ",
+          "words": []
+        },
+        {
+          "line_number": 3,
+          "line_type": "ayah",
+          "is_centered": false,
+          "first_word_id": 6440,
+          "last_word_id": 6452,
+          "first_location": "3:1:1",
+          "last_location": "3:3:3",
+          "words": [
+            {
+              "id": 6440,
+              "location": "3:1:1",
+              "surah": 3,
+              "ayah": 1,
+              "word_index": 1,
+              "char_type": "word",
+              "text_qul": "الٓمَّٓ",
+              "text_standard": "الٓمَّٓ"
+            },
+            {
+              "id": 6441,
+              "location": "3:1:2",
+              "surah": 3,
+              "ayah": 1,
+              "word_index": 2,
+              "char_type": "end",
+              "text_qul": "۟ۙ",
+              "text_qul_raw": "۟ۙ",
+              "text_standard": "ۙ",
+              "is_blank_end": false,
+              "display_number": "۱",
+              "ayah_number": 1,
+              "ends_ruku": false,
+              "has_waqf_lazim": false
+            },
+            {
+              "id": 6442,
+              "location": "3:2:1",
+              "surah": 3,
+              "ayah": 2,
+              "word_index": 1,
+              "char_type": "word",
+              "text_qul": "اللّٰهُ",
+              "text_standard": "اللّٰهُ"
+            },
+            {
+              "id": 6443,
+              "location": "3:2:2",
+              "surah": 3,
+              "ayah": 2,
+              "word_index": 2,
+              "char_type": "word",
+              "text_qul": "لَاۤ",
+              "text_standard": "لَاۤ"
+            },
+            {
+              "id": 6444,
+              "location": "3:2:3",
+              "surah": 3,
+              "ayah": 2,
+              "word_index": 3,
+              "char_type": "word",
+              "text_qul": "اِلٰهَ",
+              "text_standard": "اِلٰهَ"
+            },
+            {
+              "id": 6445,
+              "location": "3:2:4",
+              "surah": 3,
+              "ayah": 2,
+              "word_index": 4,
+              "char_type": "word",
+              "text_qul": "اِلَّا",
+              "text_standard": "اِلَّا"
+            },
+            {
+              "id": 6446,
+              "location": "3:2:5",
+              "surah": 3,
+              "ayah": 2,
+              "word_index": 5,
+              "char_type": "word",
+              "text_qul": "هُوَۙ",
+              "text_standard": "هُوَۙ"
+            },
+            {
+              "id": 6447,
+              "location": "3:2:6",
+              "surah": 3,
+              "ayah": 2,
+              "word_index": 6,
+              "char_type": "word",
+              "text_qul": "الْحَیُّ",
+              "text_standard": "الْحَیُّ"
+            },
+            {
+              "id": 6448,
+              "location": "3:2:7",
+              "surah": 3,
+              "ayah": 2,
+              "word_index": 7,
+              "char_type": "word",
+              "text_qul": "الْقَیُّوْمُ",
+              "text_standard": "الْقَیُّوْمُ"
+            },
+            {
+              "id": 6449,
+              "location": "3:2:8",
+              "surah": 3,
+              "ayah": 2,
+              "word_index": 8,
+              "char_type": "end",
+              "text_qul": "۟ؕ",
+              "text_qul_raw": "۟ؕ",
+              "text_standard": "ؕ",
+              "is_blank_end": false,
+              "display_number": "۲",
+              "ayah_number": 2,
+              "ends_ruku": false,
+              "has_waqf_lazim": false
+            },
+            {
+              "id": 6450,
+              "location": "3:3:1",
+              "surah": 3,
+              "ayah": 3,
+              "word_index": 1,
+              "char_type": "word",
+              "text_qul": "نَزَّلَ",
+              "text_standard": "نَزَّلَ"
+            },
+            {
+              "id": 6451,
+              "location": "3:3:2",
+              "surah": 3,
+              "ayah": 3,
+              "word_index": 2,
+              "char_type": "word",
+              "text_qul": "عَلَیْكَ",
+              "text_standard": "عَلَیْكَ"
+            },
+            {
+              "id": 6452,
+              "location": "3:3:3",
+              "surah": 3,
+              "ayah": 3,
+              "word_index": 3,
+              "char_type": "word",
+              "text_qul": "الْكِتٰبَ",
+              "text_standard": "الْكِتٰبَ"
+            }
+          ]
+        },
+        {
+          "line_number": 4,
+          "line_type": "ayah",
+          "is_centered": false,
+          "first_word_id": 6453,
+          "last_word_id": 6461,
+          "first_location": "3:3:4",
+          "last_location": "3:3:12",
+          "words": [
+            {
+              "id": 6453,
+              "location": "3:3:4",
+              "surah": 3,
+              "ayah": 3,
+              "word_index": 4,
+              "char_type": "word",
+              "text_qul": "بِالْحَقِّ",
+              "text_standard": "بِالْحَقِّ"
+            },
+            {
+              "id": 6454,
+              "location": "3:3:5",
+              "surah": 3,
+              "ayah": 3,
+              "word_index": 5,
+              "char_type": "word",
+              "text_qul": "مُصَدِّقًا",
+              "text_standard": "مُصَدِّقًا"
+            },
+            {
+              "id": 6455,
+              "location": "3:3:6",
+              "surah": 3,
+              "ayah": 3,
+              "word_index": 6,
+              "char_type": "word",
+              "text_qul": "لِّمَا",
+              "text_standard": "لِّمَا"
+            },
+            {
+              "id": 6456,
+              "location": "3:3:7",
+              "surah": 3,
+              "ayah": 3,
+              "word_index": 7,
+              "char_type": "word",
+              "text_qul": "بَیْنَ",
+              "text_standard": "بَیْنَ"
+            },
+            {
+              "id": 6457,
+              "location": "3:3:8",
+              "surah": 3,
+              "ayah": 3,
+              "word_index": 8,
+              "char_type": "word",
+              "text_qul": "یَدَیْهِ",
+              "text_standard": "یَدَیْهِ"
+            },
+            {
+              "id": 6458,
+              "location": "3:3:9",
+              "surah": 3,
+              "ayah": 3,
+              "word_index": 9,
+              "char_type": "word",
+              "text_qul": "وَاَنْزَلَ",
+              "text_standard": "وَاَنْزَلَ"
+            },
+            {
+              "id": 6459,
+              "location": "3:3:10",
+              "surah": 3,
+              "ayah": 3,
+              "word_index": 10,
+              "char_type": "word",
+              "text_qul": "التَّوْرٰىةَ",
+              "text_standard": "التَّوْرٰىةَ"
+            },
+            {
+              "id": 6460,
+              "location": "3:3:11",
+              "surah": 3,
+              "ayah": 3,
+              "word_index": 11,
+              "char_type": "word",
+              "text_qul": "وَالْاِنْجِیْلَ",
+              "text_standard": "وَالْاِنْجِیْلَ"
+            },
+            {
+              "id": 6461,
+              "location": "3:3:12",
+              "surah": 3,
+              "ayah": 3,
+              "word_index": 12,
+              "char_type": "end",
+              "text_qul": "۟ۙ",
+              "text_qul_raw": "۟ۙ",
+              "text_standard": "ۙ",
+              "is_blank_end": false,
+              "display_number": "۳",
+              "ayah_number": 3,
+              "ends_ruku": false,
+              "has_waqf_lazim": false
+            }
+          ]
+        },
+        {
+          "line_number": 5,
+          "line_type": "ayah",
+          "is_centered": false,
+          "first_word_id": 6462,
+          "last_word_id": 6470,
+          "first_location": "3:4:1",
+          "last_location": "3:4:9",
+          "words": [
+            {
+              "id": 6462,
+              "location": "3:4:1",
+              "surah": 3,
+              "ayah": 4,
+              "word_index": 1,
+              "char_type": "word",
+              "text_qul": "مِنْ",
+              "text_standard": "مِنْ"
+            },
+            {
+              "id": 6463,
+              "location": "3:4:2",
+              "surah": 3,
+              "ayah": 4,
+              "word_index": 2,
+              "char_type": "word",
+              "text_qul": "قَبْلُ",
+              "text_standard": "قَبْلُ"
+            },
+            {
+              "id": 6464,
+              "location": "3:4:3",
+              "surah": 3,
+              "ayah": 4,
+              "word_index": 3,
+              "char_type": "word",
+              "text_qul": "هُدًی",
+              "text_standard": "هُدًی"
+            },
+            {
+              "id": 6465,
+              "location": "3:4:4",
+              "surah": 3,
+              "ayah": 4,
+              "word_index": 4,
+              "char_type": "word",
+              "text_qul": "لِّلنَّاسِ",
+              "text_standard": "لِّلنَّاسِ"
+            },
+            {
+              "id": 6466,
+              "location": "3:4:5",
+              "surah": 3,
+              "ayah": 4,
+              "word_index": 5,
+              "char_type": "word",
+              "text_qul": "وَاَنْزَلَ",
+              "text_standard": "وَاَنْزَلَ"
+            },
+            {
+              "id": 6467,
+              "location": "3:4:6",
+              "surah": 3,
+              "ayah": 4,
+              "word_index": 6,
+              "char_type": "word",
+              "text_qul": "الْفُرْقَانَ ؕ۬",
+              "text_standard": "الْفُرْقَانَ ؕ۬"
+            },
+            {
+              "id": 6468,
+              "location": "3:4:7",
+              "surah": 3,
+              "ayah": 4,
+              "word_index": 7,
+              "char_type": "word",
+              "text_qul": "اِنَّ",
+              "text_standard": "اِنَّ"
+            },
+            {
+              "id": 6469,
+              "location": "3:4:8",
+              "surah": 3,
+              "ayah": 4,
+              "word_index": 8,
+              "char_type": "word",
+              "text_qul": "الَّذِیْنَ",
+              "text_standard": "الَّذِیْنَ"
+            },
+            {
+              "id": 6470,
+              "location": "3:4:9",
+              "surah": 3,
+              "ayah": 4,
+              "word_index": 9,
+              "char_type": "word",
+              "text_qul": "كَفَرُوْا",
+              "text_standard": "كَفَرُوْا"
+            }
+          ]
+        },
+        {
+          "line_number": 6,
+          "line_type": "ayah",
+          "is_centered": false,
+          "first_word_id": 6471,
+          "last_word_id": 6480,
+          "first_location": "3:4:10",
+          "last_location": "3:4:19",
+          "words": [
+            {
+              "id": 6471,
+              "location": "3:4:10",
+              "surah": 3,
+              "ayah": 4,
+              "word_index": 10,
+              "char_type": "word",
+              "text_qul": "بِاٰیٰتِ",
+              "text_standard": "بِاٰیٰتِ"
+            },
+            {
+              "id": 6472,
+              "location": "3:4:11",
+              "surah": 3,
+              "ayah": 4,
+              "word_index": 11,
+              "char_type": "word",
+              "text_qul": "اللّٰهِ",
+              "text_standard": "اللّٰهِ"
+            },
+            {
+              "id": 6473,
+              "location": "3:4:12",
+              "surah": 3,
+              "ayah": 4,
+              "word_index": 12,
+              "char_type": "word",
+              "text_qul": "لَهُمْ",
+              "text_standard": "لَهُمْ"
+            },
+            {
+              "id": 6474,
+              "location": "3:4:13",
+              "surah": 3,
+              "ayah": 4,
+              "word_index": 13,
+              "char_type": "word",
+              "text_qul": "عَذَابٌ",
+              "text_standard": "عَذَابٌ"
+            },
+            {
+              "id": 6475,
+              "location": "3:4:14",
+              "surah": 3,
+              "ayah": 4,
+              "word_index": 14,
+              "char_type": "word",
+              "text_qul": "شَدِیْدٌ ؕ",
+              "text_standard": "شَدِیْدٌ ؕ"
+            },
+            {
+              "id": 6476,
+              "location": "3:4:15",
+              "surah": 3,
+              "ayah": 4,
+              "word_index": 15,
+              "char_type": "word",
+              "text_qul": "وَاللّٰهُ",
+              "text_standard": "وَاللّٰهُ"
+            },
+            {
+              "id": 6477,
+              "location": "3:4:16",
+              "surah": 3,
+              "ayah": 4,
+              "word_index": 16,
+              "char_type": "word",
+              "text_qul": "عَزِیْزٌ",
+              "text_standard": "عَزِیْزٌ"
+            },
+            {
+              "id": 6478,
+              "location": "3:4:17",
+              "surah": 3,
+              "ayah": 4,
+              "word_index": 17,
+              "char_type": "word",
+              "text_qul": "ذُو",
+              "text_standard": "ذُو"
+            },
+            {
+              "id": 6479,
+              "location": "3:4:18",
+              "surah": 3,
+              "ayah": 4,
+              "word_index": 18,
+              "char_type": "word",
+              "text_qul": "انْتِقَامٍ",
+              "text_standard": "انْتِقَامٍ"
+            },
+            {
+              "id": 6480,
+              "location": "3:4:19",
+              "surah": 3,
+              "ayah": 4,
+              "word_index": 19,
+              "char_type": "end",
+              "text_qul": "",
+              "text_qul_raw": "",
+              "text_standard": "",
+              "is_blank_end": false,
+              "display_number": "۴",
+              "ayah_number": 4,
+              "ends_ruku": false,
+              "has_waqf_lazim": false
+            }
+          ]
+        },
+        {
+          "line_number": 7,
+          "line_type": "ayah",
+          "is_centered": false,
+          "first_word_id": 6481,
+          "last_word_id": 6492,
+          "first_location": "3:5:1",
+          "last_location": "3:5:12",
+          "words": [
+            {
+              "id": 6481,
+              "location": "3:5:1",
+              "surah": 3,
+              "ayah": 5,
+              "word_index": 1,
+              "char_type": "word",
+              "text_qul": "اِنَّ",
+              "text_standard": "اِنَّ"
+            },
+            {
+              "id": 6482,
+              "location": "3:5:2",
+              "surah": 3,
+              "ayah": 5,
+              "word_index": 2,
+              "char_type": "word",
+              "text_qul": "اللّٰهَ",
+              "text_standard": "اللّٰهَ"
+            },
+            {
+              "id": 6483,
+              "location": "3:5:3",
+              "surah": 3,
+              "ayah": 5,
+              "word_index": 3,
+              "char_type": "word",
+              "text_qul": "لَا",
+              "text_standard": "لَا"
+            },
+            {
+              "id": 6484,
+              "location": "3:5:4",
+              "surah": 3,
+              "ayah": 5,
+              "word_index": 4,
+              "char_type": "word",
+              "text_qul": "یَخْفٰی",
+              "text_standard": "یَخْفٰی"
+            },
+            {
+              "id": 6485,
+              "location": "3:5:5",
+              "surah": 3,
+              "ayah": 5,
+              "word_index": 5,
+              "char_type": "word",
+              "text_qul": "عَلَیْهِ",
+              "text_standard": "عَلَیْهِ"
+            },
+            {
+              "id": 6486,
+              "location": "3:5:6",
+              "surah": 3,
+              "ayah": 5,
+              "word_index": 6,
+              "char_type": "word",
+              "text_qul": "شَیْءٌ",
+              "text_standard": "شَیْءٌ"
+            },
+            {
+              "id": 6487,
+              "location": "3:5:7",
+              "surah": 3,
+              "ayah": 5,
+              "word_index": 7,
+              "char_type": "word",
+              "text_qul": "فِی",
+              "text_standard": "فِی"
+            },
+            {
+              "id": 6488,
+              "location": "3:5:8",
+              "surah": 3,
+              "ayah": 5,
+              "word_index": 8,
+              "char_type": "word",
+              "text_qul": "الْاَرْضِ",
+              "text_standard": "الْاَرْضِ"
+            },
+            {
+              "id": 6489,
+              "location": "3:5:9",
+              "surah": 3,
+              "ayah": 5,
+              "word_index": 9,
+              "char_type": "word",
+              "text_qul": "وَلَا",
+              "text_standard": "وَلَا"
+            },
+            {
+              "id": 6490,
+              "location": "3:5:10",
+              "surah": 3,
+              "ayah": 5,
+              "word_index": 10,
+              "char_type": "word",
+              "text_qul": "فِی",
+              "text_standard": "فِی"
+            },
+            {
+              "id": 6491,
+              "location": "3:5:11",
+              "surah": 3,
+              "ayah": 5,
+              "word_index": 11,
+              "char_type": "word",
+              "text_qul": "السَّمَآءِ",
+              "text_standard": "السَّمَآءِ"
+            },
+            {
+              "id": 6492,
+              "location": "3:5:12",
+              "surah": 3,
+              "ayah": 5,
+              "word_index": 12,
+              "char_type": "end",
+              "text_qul": "۟ؕ",
+              "text_qul_raw": "۟ؕ",
+              "text_standard": "ؕ",
+              "is_blank_end": false,
+              "display_number": "۵",
+              "ayah_number": 5,
+              "ends_ruku": false,
+              "has_waqf_lazim": false
+            }
+          ]
+        },
+        {
+          "line_number": 8,
+          "line_type": "ayah",
+          "is_centered": false,
+          "first_word_id": 6493,
+          "last_word_id": 6503,
+          "first_location": "3:6:1",
+          "last_location": "3:6:11",
+          "words": [
+            {
+              "id": 6493,
+              "location": "3:6:1",
+              "surah": 3,
+              "ayah": 6,
+              "word_index": 1,
+              "char_type": "word",
+              "text_qul": "هُوَ",
+              "text_standard": "هُوَ"
+            },
+            {
+              "id": 6494,
+              "location": "3:6:2",
+              "surah": 3,
+              "ayah": 6,
+              "word_index": 2,
+              "char_type": "word",
+              "text_qul": "الَّذِیْ",
+              "text_standard": "الَّذِیْ"
+            },
+            {
+              "id": 6495,
+              "location": "3:6:3",
+              "surah": 3,
+              "ayah": 6,
+              "word_index": 3,
+              "char_type": "word",
+              "text_qul": "یُصَوِّرُكُمْ",
+              "text_standard": "یُصَوِّرُكُمْ"
+            },
+            {
+              "id": 6496,
+              "location": "3:6:4",
+              "surah": 3,
+              "ayah": 6,
+              "word_index": 4,
+              "char_type": "word",
+              "text_qul": "فِی",
+              "text_standard": "فِی"
+            },
+            {
+              "id": 6497,
+              "location": "3:6:5",
+              "surah": 3,
+              "ayah": 6,
+              "word_index": 5,
+              "char_type": "word",
+              "text_qul": "الْاَرْحَامِ",
+              "text_standard": "الْاَرْحَامِ"
+            },
+            {
+              "id": 6498,
+              "location": "3:6:6",
+              "surah": 3,
+              "ayah": 6,
+              "word_index": 6,
+              "char_type": "word",
+              "text_qul": "كَیْفَ",
+              "text_standard": "كَیْفَ"
+            },
+            {
+              "id": 6499,
+              "location": "3:6:7",
+              "surah": 3,
+              "ayah": 6,
+              "word_index": 7,
+              "char_type": "word",
+              "text_qul": "یَشَآءُ ؕ",
+              "text_standard": "یَشَآءُ ؕ"
+            },
+            {
+              "id": 6500,
+              "location": "3:6:8",
+              "surah": 3,
+              "ayah": 6,
+              "word_index": 8,
+              "char_type": "word",
+              "text_qul": "لَاۤ",
+              "text_standard": "لَاۤ"
+            },
+            {
+              "id": 6501,
+              "location": "3:6:9",
+              "surah": 3,
+              "ayah": 6,
+              "word_index": 9,
+              "char_type": "word",
+              "text_qul": "اِلٰهَ",
+              "text_standard": "اِلٰهَ"
+            },
+            {
+              "id": 6502,
+              "location": "3:6:10",
+              "surah": 3,
+              "ayah": 6,
+              "word_index": 10,
+              "char_type": "word",
+              "text_qul": "اِلَّا",
+              "text_standard": "اِلَّا"
+            },
+            {
+              "id": 6503,
+              "location": "3:6:11",
+              "surah": 3,
+              "ayah": 6,
+              "word_index": 11,
+              "char_type": "word",
+              "text_qul": "هُوَ",
+              "text_standard": "هُوَ"
+            }
+          ]
+        },
+        {
+          "line_number": 9,
+          "line_type": "ayah",
+          "is_centered": false,
+          "first_word_id": 6504,
+          "last_word_id": 6513,
+          "first_location": "3:6:12",
+          "last_location": "3:7:7",
+          "words": [
+            {
+              "id": 6504,
+              "location": "3:6:12",
+              "surah": 3,
+              "ayah": 6,
+              "word_index": 12,
+              "char_type": "word",
+              "text_qul": "الْعَزِیْزُ",
+              "text_standard": "الْعَزِیْزُ"
+            },
+            {
+              "id": 6505,
+              "location": "3:6:13",
+              "surah": 3,
+              "ayah": 6,
+              "word_index": 13,
+              "char_type": "word",
+              "text_qul": "الْحَكِیْمُ",
+              "text_standard": "الْحَكِیْمُ"
+            },
+            {
+              "id": 6506,
+              "location": "3:6:14",
+              "surah": 3,
+              "ayah": 6,
+              "word_index": 14,
+              "char_type": "end",
+              "text_qul": "۟",
+              "text_qul_raw": "۟",
+              "text_standard": "",
+              "is_blank_end": false,
+              "display_number": "۶",
+              "ayah_number": 6,
+              "ends_ruku": false,
+              "has_waqf_lazim": false
+            },
+            {
+              "id": 6507,
+              "location": "3:7:1",
+              "surah": 3,
+              "ayah": 7,
+              "word_index": 1,
+              "char_type": "word",
+              "text_qul": "هُوَ",
+              "text_standard": "هُوَ"
+            },
+            {
+              "id": 6508,
+              "location": "3:7:2",
+              "surah": 3,
+              "ayah": 7,
+              "word_index": 2,
+              "char_type": "word",
+              "text_qul": "الَّذِیْۤ",
+              "text_standard": "الَّذِیْۤ"
+            },
+            {
+              "id": 6509,
+              "location": "3:7:3",
+              "surah": 3,
+              "ayah": 7,
+              "word_index": 3,
+              "char_type": "word",
+              "text_qul": "اَنْزَلَ",
+              "text_standard": "اَنْزَلَ"
+            },
+            {
+              "id": 6510,
+              "location": "3:7:4",
+              "surah": 3,
+              "ayah": 7,
+              "word_index": 4,
+              "char_type": "word",
+              "text_qul": "عَلَیْكَ",
+              "text_standard": "عَلَیْكَ"
+            },
+            {
+              "id": 6511,
+              "location": "3:7:5",
+              "surah": 3,
+              "ayah": 7,
+              "word_index": 5,
+              "char_type": "word",
+              "text_qul": "الْكِتٰبَ",
+              "text_standard": "الْكِتٰبَ"
+            },
+            {
+              "id": 6512,
+              "location": "3:7:6",
+              "surah": 3,
+              "ayah": 7,
+              "word_index": 6,
+              "char_type": "word",
+              "text_qul": "مِنْهُ",
+              "text_standard": "مِنْهُ"
+            },
+            {
+              "id": 6513,
+              "location": "3:7:7",
+              "surah": 3,
+              "ayah": 7,
+              "word_index": 7,
+              "char_type": "word",
+              "text_qul": "اٰیٰتٌ",
+              "text_standard": "اٰیٰتٌ"
+            }
+          ]
+        },
+        {
+          "line_number": 10,
+          "line_type": "ayah",
+          "is_centered": false,
+          "first_word_id": 6514,
+          "last_word_id": 6522,
+          "first_location": "3:7:8",
+          "last_location": "3:7:16",
+          "words": [
+            {
+              "id": 6514,
+              "location": "3:7:8",
+              "surah": 3,
+              "ayah": 7,
+              "word_index": 8,
+              "char_type": "word",
+              "text_qul": "مُّحْكَمٰتٌ",
+              "text_standard": "مُّحْكَمٰتٌ"
+            },
+            {
+              "id": 6515,
+              "location": "3:7:9",
+              "surah": 3,
+              "ayah": 7,
+              "word_index": 9,
+              "char_type": "word",
+              "text_qul": "هُنَّ",
+              "text_standard": "هُنَّ"
+            },
+            {
+              "id": 6516,
+              "location": "3:7:10",
+              "surah": 3,
+              "ayah": 7,
+              "word_index": 10,
+              "char_type": "word",
+              "text_qul": "اُمُّ",
+              "text_standard": "اُمُّ"
+            },
+            {
+              "id": 6517,
+              "location": "3:7:11",
+              "surah": 3,
+              "ayah": 7,
+              "word_index": 11,
+              "char_type": "word",
+              "text_qul": "الْكِتٰبِ",
+              "text_standard": "الْكِتٰبِ"
+            },
+            {
+              "id": 6518,
+              "location": "3:7:12",
+              "surah": 3,
+              "ayah": 7,
+              "word_index": 12,
+              "char_type": "word",
+              "text_qul": "وَاُخَرُ",
+              "text_standard": "وَاُخَرُ"
+            },
+            {
+              "id": 6519,
+              "location": "3:7:13",
+              "surah": 3,
+              "ayah": 7,
+              "word_index": 13,
+              "char_type": "word",
+              "text_qul": "مُتَشٰبِهٰتٌ ؕ",
+              "text_standard": "مُتَشٰبِهٰتٌ ؕ"
+            },
+            {
+              "id": 6520,
+              "location": "3:7:14",
+              "surah": 3,
+              "ayah": 7,
+              "word_index": 14,
+              "char_type": "word",
+              "text_qul": "فَاَمَّا",
+              "text_standard": "فَاَمَّا"
+            },
+            {
+              "id": 6521,
+              "location": "3:7:15",
+              "surah": 3,
+              "ayah": 7,
+              "word_index": 15,
+              "char_type": "word",
+              "text_qul": "الَّذِیْنَ",
+              "text_standard": "الَّذِیْنَ"
+            },
+            {
+              "id": 6522,
+              "location": "3:7:16",
+              "surah": 3,
+              "ayah": 7,
+              "word_index": 16,
+              "char_type": "word",
+              "text_qul": "فِیْ",
+              "text_standard": "فِیْ"
+            }
+          ]
+        },
+        {
+          "line_number": 11,
+          "line_type": "ayah",
+          "is_centered": false,
+          "first_word_id": 6523,
+          "last_word_id": 6530,
+          "first_location": "3:7:17",
+          "last_location": "3:7:24",
+          "words": [
+            {
+              "id": 6523,
+              "location": "3:7:17",
+              "surah": 3,
+              "ayah": 7,
+              "word_index": 17,
+              "char_type": "word",
+              "text_qul": "قُلُوْبِهِمْ",
+              "text_standard": "قُلُوْبِهِمْ"
+            },
+            {
+              "id": 6524,
+              "location": "3:7:18",
+              "surah": 3,
+              "ayah": 7,
+              "word_index": 18,
+              "char_type": "word",
+              "text_qul": "زَیْغٌ",
+              "text_standard": "زَیْغٌ"
+            },
+            {
+              "id": 6525,
+              "location": "3:7:19",
+              "surah": 3,
+              "ayah": 7,
+              "word_index": 19,
+              "char_type": "word",
+              "text_qul": "فَیَتَّبِعُوْنَ",
+              "text_standard": "فَیَتَّبِعُوْنَ"
+            },
+            {
+              "id": 6526,
+              "location": "3:7:20",
+              "surah": 3,
+              "ayah": 7,
+              "word_index": 20,
+              "char_type": "word",
+              "text_qul": "مَا",
+              "text_standard": "مَا"
+            },
+            {
+              "id": 6527,
+              "location": "3:7:21",
+              "surah": 3,
+              "ayah": 7,
+              "word_index": 21,
+              "char_type": "word",
+              "text_qul": "تَشَابَهَ",
+              "text_standard": "تَشَابَهَ"
+            },
+            {
+              "id": 6528,
+              "location": "3:7:22",
+              "surah": 3,
+              "ayah": 7,
+              "word_index": 22,
+              "char_type": "word",
+              "text_qul": "مِنْهُ",
+              "text_standard": "مِنْهُ"
+            },
+            {
+              "id": 6529,
+              "location": "3:7:23",
+              "surah": 3,
+              "ayah": 7,
+              "word_index": 23,
+              "char_type": "word",
+              "text_qul": "ابْتِغَآءَ",
+              "text_standard": "ابْتِغَآءَ"
+            },
+            {
+              "id": 6530,
+              "location": "3:7:24",
+              "surah": 3,
+              "ayah": 7,
+              "word_index": 24,
+              "char_type": "word",
+              "text_qul": "الْفِتْنَةِ",
+              "text_standard": "الْفِتْنَةِ"
+            }
+          ]
+        },
+        {
+          "line_number": 12,
+          "line_type": "ayah",
+          "is_centered": false,
+          "first_word_id": 6531,
+          "last_word_id": 6538,
+          "first_location": "3:7:25",
+          "last_location": "3:7:32",
+          "words": [
+            {
+              "id": 6531,
+              "location": "3:7:25",
+              "surah": 3,
+              "ayah": 7,
+              "word_index": 25,
+              "char_type": "word",
+              "text_qul": "وَابْتِغَآءَ",
+              "text_standard": "وَابْتِغَآءَ"
+            },
+            {
+              "id": 6532,
+              "location": "3:7:26",
+              "surah": 3,
+              "ayah": 7,
+              "word_index": 26,
+              "char_type": "word",
+              "text_qul": "تَاْوِیْلِهٖ ؔۚ",
+              "text_standard": "تَاْوِیْلِهٖ ؔۚ"
+            },
+            {
+              "id": 6533,
+              "location": "3:7:27",
+              "surah": 3,
+              "ayah": 7,
+              "word_index": 27,
+              "char_type": "word",
+              "text_qul": "وَمَا",
+              "text_standard": "وَمَا"
+            },
+            {
+              "id": 6534,
+              "location": "3:7:28",
+              "surah": 3,
+              "ayah": 7,
+              "word_index": 28,
+              "char_type": "word",
+              "text_qul": "یَعْلَمُ",
+              "text_standard": "یَعْلَمُ"
+            },
+            {
+              "id": 6535,
+              "location": "3:7:29",
+              "surah": 3,
+              "ayah": 7,
+              "word_index": 29,
+              "char_type": "word",
+              "text_qul": "تَاْوِیْلَهٗۤ",
+              "text_standard": "تَاْوِیْلَهٗۤ"
+            },
+            {
+              "id": 6536,
+              "location": "3:7:30",
+              "surah": 3,
+              "ayah": 7,
+              "word_index": 30,
+              "char_type": "word",
+              "text_qul": "اِلَّا",
+              "text_standard": "اِلَّا"
+            },
+            {
+              "id": 6537,
+              "location": "3:7:31",
+              "surah": 3,
+              "ayah": 7,
+              "word_index": 31,
+              "char_type": "word",
+              "text_qul": "اللّٰهُ ؔ",
+              "text_standard": "اللّٰهُ ؔۘ",
+              "text_qul_raw": "اللّٰهُ ؔۘ",
+              "inline_waqf_plain": "م"
+            },
+            {
+              "id": 6538,
+              "location": "3:7:32",
+              "surah": 3,
+              "ayah": 7,
+              "word_index": 32,
+              "char_type": "word",
+              "text_qul": "وَالرّٰسِخُوْنَ",
+              "text_standard": "وَالرّٰسِخُوْنَ"
+            }
+          ]
+        },
+        {
+          "line_number": 13,
+          "line_type": "ayah",
+          "is_centered": false,
+          "first_word_id": 6539,
+          "last_word_id": 6549,
+          "first_location": "3:7:33",
+          "last_location": "3:7:43",
+          "words": [
+            {
+              "id": 6539,
+              "location": "3:7:33",
+              "surah": 3,
+              "ayah": 7,
+              "word_index": 33,
+              "char_type": "word",
+              "text_qul": "فِی",
+              "text_standard": "فِی"
+            },
+            {
+              "id": 6540,
+              "location": "3:7:34",
+              "surah": 3,
+              "ayah": 7,
+              "word_index": 34,
+              "char_type": "word",
+              "text_qul": "الْعِلْمِ",
+              "text_standard": "الْعِلْمِ"
+            },
+            {
+              "id": 6541,
+              "location": "3:7:35",
+              "surah": 3,
+              "ayah": 7,
+              "word_index": 35,
+              "char_type": "word",
+              "text_qul": "یَقُوْلُوْنَ",
+              "text_standard": "یَقُوْلُوْنَ"
+            },
+            {
+              "id": 6542,
+              "location": "3:7:36",
+              "surah": 3,
+              "ayah": 7,
+              "word_index": 36,
+              "char_type": "word",
+              "text_qul": "اٰمَنَّا",
+              "text_standard": "اٰمَنَّا"
+            },
+            {
+              "id": 6543,
+              "location": "3:7:37",
+              "surah": 3,
+              "ayah": 7,
+              "word_index": 37,
+              "char_type": "word",
+              "text_qul": "بِهٖ ۙ",
+              "text_standard": "بِهٖ ۙ"
+            },
+            {
+              "id": 6544,
+              "location": "3:7:38",
+              "surah": 3,
+              "ayah": 7,
+              "word_index": 38,
+              "char_type": "word",
+              "text_qul": "كُلٌّ",
+              "text_standard": "كُلٌّ"
+            },
+            {
+              "id": 6545,
+              "location": "3:7:39",
+              "surah": 3,
+              "ayah": 7,
+              "word_index": 39,
+              "char_type": "word",
+              "text_qul": "مِّنْ",
+              "text_standard": "مِّنْ"
+            },
+            {
+              "id": 6546,
+              "location": "3:7:40",
+              "surah": 3,
+              "ayah": 7,
+              "word_index": 40,
+              "char_type": "word",
+              "text_qul": "عِنْدِ",
+              "text_standard": "عِنْدِ"
+            },
+            {
+              "id": 6547,
+              "location": "3:7:41",
+              "surah": 3,
+              "ayah": 7,
+              "word_index": 41,
+              "char_type": "word",
+              "text_qul": "رَبِّنَا ۚ",
+              "text_standard": "رَبِّنَا ۚ"
+            },
+            {
+              "id": 6548,
+              "location": "3:7:42",
+              "surah": 3,
+              "ayah": 7,
+              "word_index": 42,
+              "char_type": "word",
+              "text_qul": "وَمَا",
+              "text_standard": "وَمَا"
+            },
+            {
+              "id": 6549,
+              "location": "3:7:43",
+              "surah": 3,
+              "ayah": 7,
+              "word_index": 43,
+              "char_type": "word",
+              "text_qul": "یَذَّكَّرُ",
+              "text_standard": "یَذَّكَّرُ"
+            }
+          ]
+        },
+        {
+          "line_number": 14,
+          "line_type": "ayah",
+          "is_centered": false,
+          "first_word_id": 6550,
+          "last_word_id": 6560,
+          "first_location": "3:7:44",
+          "last_location": "3:8:7",
+          "words": [
+            {
+              "id": 6550,
+              "location": "3:7:44",
+              "surah": 3,
+              "ayah": 7,
+              "word_index": 44,
+              "char_type": "word",
+              "text_qul": "اِلَّاۤ",
+              "text_standard": "اِلَّاۤ"
+            },
+            {
+              "id": 6551,
+              "location": "3:7:45",
+              "surah": 3,
+              "ayah": 7,
+              "word_index": 45,
+              "char_type": "word",
+              "text_qul": "اُولُوا",
+              "text_standard": "اُولُوا"
+            },
+            {
+              "id": 6552,
+              "location": "3:7:46",
+              "surah": 3,
+              "ayah": 7,
+              "word_index": 46,
+              "char_type": "word",
+              "text_qul": "الْاَلْبَابِ",
+              "text_standard": "الْاَلْبَابِ"
+            },
+            {
+              "id": 6553,
+              "location": "3:7:47",
+              "surah": 3,
+              "ayah": 7,
+              "word_index": 47,
+              "char_type": "end",
+              "text_qul": "۟",
+              "text_qul_raw": "۟",
+              "text_standard": "",
+              "is_blank_end": false,
+              "display_number": "۷",
+              "ayah_number": 7,
+              "ends_ruku": false,
+              "has_waqf_lazim": false
+            },
+            {
+              "id": 6554,
+              "location": "3:8:1",
+              "surah": 3,
+              "ayah": 8,
+              "word_index": 1,
+              "char_type": "word",
+              "text_qul": "رَبَّنَا",
+              "text_standard": "رَبَّنَا"
+            },
+            {
+              "id": 6555,
+              "location": "3:8:2",
+              "surah": 3,
+              "ayah": 8,
+              "word_index": 2,
+              "char_type": "word",
+              "text_qul": "لَا",
+              "text_standard": "لَا"
+            },
+            {
+              "id": 6556,
+              "location": "3:8:3",
+              "surah": 3,
+              "ayah": 8,
+              "word_index": 3,
+              "char_type": "word",
+              "text_qul": "تُزِغْ",
+              "text_standard": "تُزِغْ"
+            },
+            {
+              "id": 6557,
+              "location": "3:8:4",
+              "surah": 3,
+              "ayah": 8,
+              "word_index": 4,
+              "char_type": "word",
+              "text_qul": "قُلُوْبَنَا",
+              "text_standard": "قُلُوْبَنَا"
+            },
+            {
+              "id": 6558,
+              "location": "3:8:5",
+              "surah": 3,
+              "ayah": 8,
+              "word_index": 5,
+              "char_type": "word",
+              "text_qul": "بَعْدَ",
+              "text_standard": "بَعْدَ"
+            },
+            {
+              "id": 6559,
+              "location": "3:8:6",
+              "surah": 3,
+              "ayah": 8,
+              "word_index": 6,
+              "char_type": "word",
+              "text_qul": "اِذْ",
+              "text_standard": "اِذْ"
+            },
+            {
+              "id": 6560,
+              "location": "3:8:7",
+              "surah": 3,
+              "ayah": 8,
+              "word_index": 7,
+              "char_type": "word",
+              "text_qul": "هَدَیْتَنَا",
+              "text_standard": "هَدَیْتَنَا"
+            }
+          ]
+        },
+        {
+          "line_number": 15,
+          "line_type": "ayah",
+          "is_centered": false,
+          "first_word_id": 6561,
+          "last_word_id": 6569,
+          "first_location": "3:8:8",
+          "last_location": "3:8:16",
+          "words": [
+            {
+              "id": 6561,
+              "location": "3:8:8",
+              "surah": 3,
+              "ayah": 8,
+              "word_index": 8,
+              "char_type": "word",
+              "text_qul": "وَهَبْ",
+              "text_standard": "وَهَبْ"
+            },
+            {
+              "id": 6562,
+              "location": "3:8:9",
+              "surah": 3,
+              "ayah": 8,
+              "word_index": 9,
+              "char_type": "word",
+              "text_qul": "لَنَا",
+              "text_standard": "لَنَا"
+            },
+            {
+              "id": 6563,
+              "location": "3:8:10",
+              "surah": 3,
+              "ayah": 8,
+              "word_index": 10,
+              "char_type": "word",
+              "text_qul": "مِنْ",
+              "text_standard": "مِنْ"
+            },
+            {
+              "id": 6564,
+              "location": "3:8:11",
+              "surah": 3,
+              "ayah": 8,
+              "word_index": 11,
+              "char_type": "word",
+              "text_qul": "لَّدُنْكَ",
+              "text_standard": "لَّدُنْكَ"
+            },
+            {
+              "id": 6565,
+              "location": "3:8:12",
+              "surah": 3,
+              "ayah": 8,
+              "word_index": 12,
+              "char_type": "word",
+              "text_qul": "رَحْمَةً ۚ",
+              "text_standard": "رَحْمَةً ۚ"
+            },
+            {
+              "id": 6566,
+              "location": "3:8:13",
+              "surah": 3,
+              "ayah": 8,
+              "word_index": 13,
+              "char_type": "word",
+              "text_qul": "اِنَّكَ",
+              "text_standard": "اِنَّكَ"
+            },
+            {
+              "id": 6567,
+              "location": "3:8:14",
+              "surah": 3,
+              "ayah": 8,
+              "word_index": 14,
+              "char_type": "word",
+              "text_qul": "اَنْتَ",
+              "text_standard": "اَنْتَ"
+            },
+            {
+              "id": 6568,
+              "location": "3:8:15",
+              "surah": 3,
+              "ayah": 8,
+              "word_index": 15,
+              "char_type": "word",
+              "text_qul": "الْوَهَّابُ",
+              "text_standard": "الْوَهَّابُ"
+            },
+            {
+              "id": 6569,
+              "location": "3:8:16",
+              "surah": 3,
+              "ayah": 8,
+              "word_index": 16,
+              "char_type": "end",
+              "text_qul": "۟",
+              "text_qul_raw": "۟",
+              "text_standard": "",
+              "is_blank_end": false,
+              "display_number": "۸",
+              "ayah_number": 8,
+              "ends_ruku": false,
+              "has_waqf_lazim": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "page_number": 51,
+      "layout_kind": "body",
+      "total_lines": 15,
+      "side": "right",
+      "juz_number": 3,
+      "surah_number": 3,
+      "surah_block": null,
+      "basmalah": null,
+      "header": {
+        "right": "تلك الرسل ٣",
+        "center": "٥١",
+        "left": "آل عمران ٣"
+      },
+      "footer": "منزل ١",
+      "margin_annotations": [
+        {
+          "type": "ruku",
+          "line_anchor": 2.0,
+          "ruku_tiers": [
+            "١",
+            "٩",
+            "٩"
+          ],
+          "label": "ع"
+        }
+      ],
+      "lines": [
+        {
+          "line_number": 1,
+          "line_type": "ayah",
+          "is_centered": false,
+          "first_word_id": 6570,
+          "last_word_id": 6581,
+          "first_location": "3:9:1",
+          "last_location": "3:9:12",
+          "words": [
+            {
+              "id": 6570,
+              "location": "3:9:1",
+              "surah": 3,
+              "ayah": 9,
+              "word_index": 1,
+              "char_type": "word",
+              "text_qul": "رَبَّنَاۤ",
+              "text_standard": "رَبَّنَاۤ"
+            },
+            {
+              "id": 6571,
+              "location": "3:9:2",
+              "surah": 3,
+              "ayah": 9,
+              "word_index": 2,
+              "char_type": "word",
+              "text_qul": "اِنَّكَ",
+              "text_standard": "اِنَّكَ"
+            },
+            {
+              "id": 6572,
+              "location": "3:9:3",
+              "surah": 3,
+              "ayah": 9,
+              "word_index": 3,
+              "char_type": "word",
+              "text_qul": "جَامِعُ",
+              "text_standard": "جَامِعُ"
+            },
+            {
+              "id": 6573,
+              "location": "3:9:4",
+              "surah": 3,
+              "ayah": 9,
+              "word_index": 4,
+              "char_type": "word",
+              "text_qul": "النَّاسِ",
+              "text_standard": "النَّاسِ"
+            },
+            {
+              "id": 6574,
+              "location": "3:9:5",
+              "surah": 3,
+              "ayah": 9,
+              "word_index": 5,
+              "char_type": "word",
+              "text_qul": "لِیَوْمٍ",
+              "text_standard": "لِیَوْمٍ"
+            },
+            {
+              "id": 6575,
+              "location": "3:9:6",
+              "surah": 3,
+              "ayah": 9,
+              "word_index": 6,
+              "char_type": "word",
+              "text_qul": "لَّا",
+              "text_standard": "لَّا"
+            },
+            {
+              "id": 6576,
+              "location": "3:9:7",
+              "surah": 3,
+              "ayah": 9,
+              "word_index": 7,
+              "char_type": "word",
+              "text_qul": "رَیْبَ",
+              "text_standard": "رَیْبَ"
+            },
+            {
+              "id": 6577,
+              "location": "3:9:8",
+              "surah": 3,
+              "ayah": 9,
+              "word_index": 8,
+              "char_type": "word",
+              "text_qul": "فِیْهِ ؕ",
+              "text_standard": "فِیْهِ ؕ"
+            },
+            {
+              "id": 6578,
+              "location": "3:9:9",
+              "surah": 3,
+              "ayah": 9,
+              "word_index": 9,
+              "char_type": "word",
+              "text_qul": "اِنَّ",
+              "text_standard": "اِنَّ"
+            },
+            {
+              "id": 6579,
+              "location": "3:9:10",
+              "surah": 3,
+              "ayah": 9,
+              "word_index": 10,
+              "char_type": "word",
+              "text_qul": "اللّٰهَ",
+              "text_standard": "اللّٰهَ"
+            },
+            {
+              "id": 6580,
+              "location": "3:9:11",
+              "surah": 3,
+              "ayah": 9,
+              "word_index": 11,
+              "char_type": "word",
+              "text_qul": "لَا",
+              "text_standard": "لَا"
+            },
+            {
+              "id": 6581,
+              "location": "3:9:12",
+              "surah": 3,
+              "ayah": 9,
+              "word_index": 12,
+              "char_type": "word",
+              "text_qul": "یُخْلِفُ",
+              "text_standard": "یُخْلِفُ"
+            }
+          ]
+        },
+        {
+          "line_number": 2,
+          "line_type": "ayah",
+          "is_centered": false,
+          "first_word_id": 6582,
+          "last_word_id": 6590,
+          "first_location": "3:9:13",
+          "last_location": "3:10:7",
+          "words": [
+            {
+              "id": 6582,
+              "location": "3:9:13",
+              "surah": 3,
+              "ayah": 9,
+              "word_index": 13,
+              "char_type": "word",
+              "text_qul": "الْمِیْعَادَ",
+              "text_standard": "الْمِیْعَادَ"
+            },
+            {
+              "id": 6583,
+              "location": "3:9:14",
+              "surah": 3,
+              "ayah": 9,
+              "word_index": 14,
+              "char_type": "end",
+              "text_qul": "۟",
+              "text_qul_raw": "۟۠",
+              "text_standard": "۠",
+              "is_blank_end": false,
+              "display_number": "۹",
+              "ayah_number": 9,
+              "ends_ruku": true,
+              "has_waqf_lazim": false
+            },
+            {
+              "id": 6584,
+              "location": "3:10:1",
+              "surah": 3,
+              "ayah": 10,
+              "word_index": 1,
+              "char_type": "word",
+              "text_qul": "اِنَّ",
+              "text_standard": "اِنَّ"
+            },
+            {
+              "id": 6585,
+              "location": "3:10:2",
+              "surah": 3,
+              "ayah": 10,
+              "word_index": 2,
+              "char_type": "word",
+              "text_qul": "الَّذِیْنَ",
+              "text_standard": "الَّذِیْنَ"
+            },
+            {
+              "id": 6586,
+              "location": "3:10:3",
+              "surah": 3,
+              "ayah": 10,
+              "word_index": 3,
+              "char_type": "word",
+              "text_qul": "كَفَرُوْا",
+              "text_standard": "كَفَرُوْا"
+            },
+            {
+              "id": 6587,
+              "location": "3:10:4",
+              "surah": 3,
+              "ayah": 10,
+              "word_index": 4,
+              "char_type": "word",
+              "text_qul": "لَنْ",
+              "text_standard": "لَنْ"
+            },
+            {
+              "id": 6588,
+              "location": "3:10:5",
+              "surah": 3,
+              "ayah": 10,
+              "word_index": 5,
+              "char_type": "word",
+              "text_qul": "تُغْنِیَ",
+              "text_standard": "تُغْنِیَ"
+            },
+            {
+              "id": 6589,
+              "location": "3:10:6",
+              "surah": 3,
+              "ayah": 10,
+              "word_index": 6,
+              "char_type": "word",
+              "text_qul": "عَنْهُمْ",
+              "text_standard": "عَنْهُمْ"
+            },
+            {
+              "id": 6590,
+              "location": "3:10:7",
+              "surah": 3,
+              "ayah": 10,
+              "word_index": 7,
+              "char_type": "word",
+              "text_qul": "اَمْوَالُهُمْ",
+              "text_standard": "اَمْوَالُهُمْ"
+            }
+          ]
+        },
+        {
+          "line_number": 3,
+          "line_type": "ayah",
+          "is_centered": false,
+          "first_word_id": 6591,
+          "last_word_id": 6600,
+          "first_location": "3:10:8",
+          "last_location": "3:10:17",
+          "words": [
+            {
+              "id": 6591,
+              "location": "3:10:8",
+              "surah": 3,
+              "ayah": 10,
+              "word_index": 8,
+              "char_type": "word",
+              "text_qul": "وَلَاۤ",
+              "text_standard": "وَلَاۤ"
+            },
+            {
+              "id": 6592,
+              "location": "3:10:9",
+              "surah": 3,
+              "ayah": 10,
+              "word_index": 9,
+              "char_type": "word",
+              "text_qul": "اَوْلَادُهُمْ",
+              "text_standard": "اَوْلَادُهُمْ"
+            },
+            {
+              "id": 6593,
+              "location": "3:10:10",
+              "surah": 3,
+              "ayah": 10,
+              "word_index": 10,
+              "char_type": "word",
+              "text_qul": "مِّنَ",
+              "text_standard": "مِّنَ"
+            },
+            {
+              "id": 6594,
+              "location": "3:10:11",
+              "surah": 3,
+              "ayah": 10,
+              "word_index": 11,
+              "char_type": "word",
+              "text_qul": "اللّٰهِ",
+              "text_standard": "اللّٰهِ"
+            },
+            {
+              "id": 6595,
+              "location": "3:10:12",
+              "surah": 3,
+              "ayah": 10,
+              "word_index": 12,
+              "char_type": "word",
+              "text_qul": "شَیْـًٔا ؕ",
+              "text_standard": "شَیْـًٔا ؕ"
+            },
+            {
+              "id": 6596,
+              "location": "3:10:13",
+              "surah": 3,
+              "ayah": 10,
+              "word_index": 13,
+              "char_type": "word",
+              "text_qul": "وَاُولٰٓىِٕكَ",
+              "text_standard": "وَاُولٰٓىِٕكَ"
+            },
+            {
+              "id": 6597,
+              "location": "3:10:14",
+              "surah": 3,
+              "ayah": 10,
+              "word_index": 14,
+              "char_type": "word",
+              "text_qul": "هُمْ",
+              "text_standard": "هُمْ"
+            },
+            {
+              "id": 6598,
+              "location": "3:10:15",
+              "surah": 3,
+              "ayah": 10,
+              "word_index": 15,
+              "char_type": "word",
+              "text_qul": "وَقُوْدُ",
+              "text_standard": "وَقُوْدُ"
+            },
+            {
+              "id": 6599,
+              "location": "3:10:16",
+              "surah": 3,
+              "ayah": 10,
+              "word_index": 16,
+              "char_type": "word",
+              "text_qul": "النَّارِ",
+              "text_standard": "النَّارِ"
+            },
+            {
+              "id": 6600,
+              "location": "3:10:17",
+              "surah": 3,
+              "ayah": 10,
+              "word_index": 17,
+              "char_type": "end",
+              "text_qul": "۟ۙ",
+              "text_qul_raw": "۟ۙ",
+              "text_standard": "ۙ",
+              "is_blank_end": false,
+              "display_number": "۱۰",
+              "ayah_number": 10,
+              "ends_ruku": false,
+              "has_waqf_lazim": false
+            }
+          ]
+        },
+        {
+          "line_number": 4,
+          "line_type": "ayah",
+          "is_centered": false,
+          "first_word_id": 6601,
+          "last_word_id": 6608,
+          "first_location": "3:11:1",
+          "last_location": "3:11:8",
+          "words": [
+            {
+              "id": 6601,
+              "location": "3:11:1",
+              "surah": 3,
+              "ayah": 11,
+              "word_index": 1,
+              "char_type": "word",
+              "text_qul": "كَدَاْبِ",
+              "text_standard": "كَدَاْبِ"
+            },
+            {
+              "id": 6602,
+              "location": "3:11:2",
+              "surah": 3,
+              "ayah": 11,
+              "word_index": 2,
+              "char_type": "word",
+              "text_qul": "اٰلِ",
+              "text_standard": "اٰلِ"
+            },
+            {
+              "id": 6603,
+              "location": "3:11:3",
+              "surah": 3,
+              "ayah": 11,
+              "word_index": 3,
+              "char_type": "word",
+              "text_qul": "فِرْعَوْنَ ۙ",
+              "text_standard": "فِرْعَوْنَ ۙ"
+            },
+            {
+              "id": 6604,
+              "location": "3:11:4",
+              "surah": 3,
+              "ayah": 11,
+              "word_index": 4,
+              "char_type": "word",
+              "text_qul": "وَالَّذِیْنَ",
+              "text_standard": "وَالَّذِیْنَ"
+            },
+            {
+              "id": 6605,
+              "location": "3:11:5",
+              "surah": 3,
+              "ayah": 11,
+              "word_index": 5,
+              "char_type": "word",
+              "text_qul": "مِنْ",
+              "text_standard": "مِنْ"
+            },
+            {
+              "id": 6606,
+              "location": "3:11:6",
+              "surah": 3,
+              "ayah": 11,
+              "word_index": 6,
+              "char_type": "word",
+              "text_qul": "قَبْلِهِمْ ؕ",
+              "text_standard": "قَبْلِهِمْ ؕ"
+            },
+            {
+              "id": 6607,
+              "location": "3:11:7",
+              "surah": 3,
+              "ayah": 11,
+              "word_index": 7,
+              "char_type": "word",
+              "text_qul": "كَذَّبُوْا",
+              "text_standard": "كَذَّبُوْا"
+            },
+            {
+              "id": 6608,
+              "location": "3:11:8",
+              "surah": 3,
+              "ayah": 11,
+              "word_index": 8,
+              "char_type": "word",
+              "text_qul": "بِاٰیٰتِنَا ۚ",
+              "text_standard": "بِاٰیٰتِنَا ۚ"
+            }
+          ]
+        },
+        {
+          "line_number": 5,
+          "line_type": "ayah",
+          "is_centered": false,
+          "first_word_id": 6609,
+          "last_word_id": 6616,
+          "first_location": "3:11:9",
+          "last_location": "3:12:1",
+          "words": [
+            {
+              "id": 6609,
+              "location": "3:11:9",
+              "surah": 3,
+              "ayah": 11,
+              "word_index": 9,
+              "char_type": "word",
+              "text_qul": "فَاَخَذَهُمُ",
+              "text_standard": "فَاَخَذَهُمُ"
+            },
+            {
+              "id": 6610,
+              "location": "3:11:10",
+              "surah": 3,
+              "ayah": 11,
+              "word_index": 10,
+              "char_type": "word",
+              "text_qul": "اللّٰهُ",
+              "text_standard": "اللّٰهُ"
+            },
+            {
+              "id": 6611,
+              "location": "3:11:11",
+              "surah": 3,
+              "ayah": 11,
+              "word_index": 11,
+              "char_type": "word",
+              "text_qul": "بِذُنُوْبِهِمْ ؕ",
+              "text_standard": "بِذُنُوْبِهِمْ ؕ"
+            },
+            {
+              "id": 6612,
+              "location": "3:11:12",
+              "surah": 3,
+              "ayah": 11,
+              "word_index": 12,
+              "char_type": "word",
+              "text_qul": "وَاللّٰهُ",
+              "text_standard": "وَاللّٰهُ"
+            },
+            {
+              "id": 6613,
+              "location": "3:11:13",
+              "surah": 3,
+              "ayah": 11,
+              "word_index": 13,
+              "char_type": "word",
+              "text_qul": "شَدِیْدُ",
+              "text_standard": "شَدِیْدُ"
+            },
+            {
+              "id": 6614,
+              "location": "3:11:14",
+              "surah": 3,
+              "ayah": 11,
+              "word_index": 14,
+              "char_type": "word",
+              "text_qul": "الْعِقَابِ",
+              "text_standard": "الْعِقَابِ"
+            },
+            {
+              "id": 6615,
+              "location": "3:11:15",
+              "surah": 3,
+              "ayah": 11,
+              "word_index": 15,
+              "char_type": "end",
+              "text_qul": "۟",
+              "text_qul_raw": "۟",
+              "text_standard": "",
+              "is_blank_end": false,
+              "display_number": "۱۱",
+              "ayah_number": 11,
+              "ends_ruku": false,
+              "has_waqf_lazim": false
+            },
+            {
+              "id": 6616,
+              "location": "3:12:1",
+              "surah": 3,
+              "ayah": 12,
+              "word_index": 1,
+              "char_type": "word",
+              "text_qul": "قُلْ",
+              "text_standard": "قُلْ"
+            }
+          ]
+        },
+        {
+          "line_number": 6,
+          "line_type": "ayah",
+          "is_centered": false,
+          "first_word_id": 6617,
+          "last_word_id": 6623,
+          "first_location": "3:12:2",
+          "last_location": "3:12:8",
+          "words": [
+            {
+              "id": 6617,
+              "location": "3:12:2",
+              "surah": 3,
+              "ayah": 12,
+              "word_index": 2,
+              "char_type": "word",
+              "text_qul": "لِّلَّذِیْنَ",
+              "text_standard": "لِّلَّذِیْنَ"
+            },
+            {
+              "id": 6618,
+              "location": "3:12:3",
+              "surah": 3,
+              "ayah": 12,
+              "word_index": 3,
+              "char_type": "word",
+              "text_qul": "كَفَرُوْا",
+              "text_standard": "كَفَرُوْا"
+            },
+            {
+              "id": 6619,
+              "location": "3:12:4",
+              "surah": 3,
+              "ayah": 12,
+              "word_index": 4,
+              "char_type": "word",
+              "text_qul": "سَتُغْلَبُوْنَ",
+              "text_standard": "سَتُغْلَبُوْنَ"
+            },
+            {
+              "id": 6620,
+              "location": "3:12:5",
+              "surah": 3,
+              "ayah": 12,
+              "word_index": 5,
+              "char_type": "word",
+              "text_qul": "وَتُحْشَرُوْنَ",
+              "text_standard": "وَتُحْشَرُوْنَ"
+            },
+            {
+              "id": 6621,
+              "location": "3:12:6",
+              "surah": 3,
+              "ayah": 12,
+              "word_index": 6,
+              "char_type": "word",
+              "text_qul": "اِلٰی",
+              "text_standard": "اِلٰی"
+            },
+            {
+              "id": 6622,
+              "location": "3:12:7",
+              "surah": 3,
+              "ayah": 12,
+              "word_index": 7,
+              "char_type": "word",
+              "text_qul": "جَهَنَّمَ ؕ",
+              "text_standard": "جَهَنَّمَ ؕ"
+            },
+            {
+              "id": 6623,
+              "location": "3:12:8",
+              "surah": 3,
+              "ayah": 12,
+              "word_index": 8,
+              "char_type": "word",
+              "text_qul": "وَبِئْسَ",
+              "text_standard": "وَبِئْسَ"
+            }
+          ]
+        },
+        {
+          "line_number": 7,
+          "line_type": "ayah",
+          "is_centered": false,
+          "first_word_id": 6624,
+          "last_word_id": 6634,
+          "first_location": "3:12:9",
+          "last_location": "3:13:9",
+          "words": [
+            {
+              "id": 6624,
+              "location": "3:12:9",
+              "surah": 3,
+              "ayah": 12,
+              "word_index": 9,
+              "char_type": "word",
+              "text_qul": "الْمِهَادُ",
+              "text_standard": "الْمِهَادُ"
+            },
+            {
+              "id": 6625,
+              "location": "3:12:10",
+              "surah": 3,
+              "ayah": 12,
+              "word_index": 10,
+              "char_type": "end",
+              "text_qul": "۟",
+              "text_qul_raw": "۟",
+              "text_standard": "",
+              "is_blank_end": false,
+              "display_number": "۱۲",
+              "ayah_number": 12,
+              "ends_ruku": false,
+              "has_waqf_lazim": false
+            },
+            {
+              "id": 6626,
+              "location": "3:13:1",
+              "surah": 3,
+              "ayah": 13,
+              "word_index": 1,
+              "char_type": "word",
+              "text_qul": "قَدْ",
+              "text_standard": "قَدْ"
+            },
+            {
+              "id": 6627,
+              "location": "3:13:2",
+              "surah": 3,
+              "ayah": 13,
+              "word_index": 2,
+              "char_type": "word",
+              "text_qul": "كَانَ",
+              "text_standard": "كَانَ"
+            },
+            {
+              "id": 6628,
+              "location": "3:13:3",
+              "surah": 3,
+              "ayah": 13,
+              "word_index": 3,
+              "char_type": "word",
+              "text_qul": "لَكُمْ",
+              "text_standard": "لَكُمْ"
+            },
+            {
+              "id": 6629,
+              "location": "3:13:4",
+              "surah": 3,
+              "ayah": 13,
+              "word_index": 4,
+              "char_type": "word",
+              "text_qul": "اٰیَةٌ",
+              "text_standard": "اٰیَةٌ"
+            },
+            {
+              "id": 6630,
+              "location": "3:13:5",
+              "surah": 3,
+              "ayah": 13,
+              "word_index": 5,
+              "char_type": "word",
+              "text_qul": "فِیْ",
+              "text_standard": "فِیْ"
+            },
+            {
+              "id": 6631,
+              "location": "3:13:6",
+              "surah": 3,
+              "ayah": 13,
+              "word_index": 6,
+              "char_type": "word",
+              "text_qul": "فِئَتَیْنِ",
+              "text_standard": "فِئَتَیْنِ"
+            },
+            {
+              "id": 6632,
+              "location": "3:13:7",
+              "surah": 3,
+              "ayah": 13,
+              "word_index": 7,
+              "char_type": "word",
+              "text_qul": "الْتَقَتَا ؕ",
+              "text_standard": "الْتَقَتَا ؕ"
+            },
+            {
+              "id": 6633,
+              "location": "3:13:8",
+              "surah": 3,
+              "ayah": 13,
+              "word_index": 8,
+              "char_type": "word",
+              "text_qul": "فِئَةٌ",
+              "text_standard": "فِئَةٌ"
+            },
+            {
+              "id": 6634,
+              "location": "3:13:9",
+              "surah": 3,
+              "ayah": 13,
+              "word_index": 9,
+              "char_type": "word",
+              "text_qul": "تُقَاتِلُ",
+              "text_standard": "تُقَاتِلُ"
+            }
+          ]
+        },
+        {
+          "line_number": 8,
+          "line_type": "ayah",
+          "is_centered": false,
+          "first_word_id": 6635,
+          "last_word_id": 6643,
+          "first_location": "3:13:10",
+          "last_location": "3:13:18",
+          "words": [
+            {
+              "id": 6635,
+              "location": "3:13:10",
+              "surah": 3,
+              "ayah": 13,
+              "word_index": 10,
+              "char_type": "word",
+              "text_qul": "فِیْ",
+              "text_standard": "فِیْ"
+            },
+            {
+              "id": 6636,
+              "location": "3:13:11",
+              "surah": 3,
+              "ayah": 13,
+              "word_index": 11,
+              "char_type": "word",
+              "text_qul": "سَبِیْلِ",
+              "text_standard": "سَبِیْلِ"
+            },
+            {
+              "id": 6637,
+              "location": "3:13:12",
+              "surah": 3,
+              "ayah": 13,
+              "word_index": 12,
+              "char_type": "word",
+              "text_qul": "اللّٰهِ",
+              "text_standard": "اللّٰهِ"
+            },
+            {
+              "id": 6638,
+              "location": "3:13:13",
+              "surah": 3,
+              "ayah": 13,
+              "word_index": 13,
+              "char_type": "word",
+              "text_qul": "وَاُخْرٰی",
+              "text_standard": "وَاُخْرٰی"
+            },
+            {
+              "id": 6639,
+              "location": "3:13:14",
+              "surah": 3,
+              "ayah": 13,
+              "word_index": 14,
+              "char_type": "word",
+              "text_qul": "كَافِرَةٌ",
+              "text_standard": "كَافِرَةٌ"
+            },
+            {
+              "id": 6640,
+              "location": "3:13:15",
+              "surah": 3,
+              "ayah": 13,
+              "word_index": 15,
+              "char_type": "word",
+              "text_qul": "یَّرَوْنَهُمْ",
+              "text_standard": "یَّرَوْنَهُمْ"
+            },
+            {
+              "id": 6641,
+              "location": "3:13:16",
+              "surah": 3,
+              "ayah": 13,
+              "word_index": 16,
+              "char_type": "word",
+              "text_qul": "مِّثْلَیْهِمْ",
+              "text_standard": "مِّثْلَیْهِمْ"
+            },
+            {
+              "id": 6642,
+              "location": "3:13:17",
+              "surah": 3,
+              "ayah": 13,
+              "word_index": 17,
+              "char_type": "word",
+              "text_qul": "رَاْیَ",
+              "text_standard": "رَاْیَ"
+            },
+            {
+              "id": 6643,
+              "location": "3:13:18",
+              "surah": 3,
+              "ayah": 13,
+              "word_index": 18,
+              "char_type": "word",
+              "text_qul": "الْعَیْنِ ؕ",
+              "text_standard": "الْعَیْنِ ؕ"
+            }
+          ]
+        },
+        {
+          "line_number": 9,
+          "line_type": "ayah",
+          "is_centered": false,
+          "first_word_id": 6644,
+          "last_word_id": 6653,
+          "first_location": "3:13:19",
+          "last_location": "3:13:28",
+          "words": [
+            {
+              "id": 6644,
+              "location": "3:13:19",
+              "surah": 3,
+              "ayah": 13,
+              "word_index": 19,
+              "char_type": "word",
+              "text_qul": "وَاللّٰهُ",
+              "text_standard": "وَاللّٰهُ"
+            },
+            {
+              "id": 6645,
+              "location": "3:13:20",
+              "surah": 3,
+              "ayah": 13,
+              "word_index": 20,
+              "char_type": "word",
+              "text_qul": "یُؤَیِّدُ",
+              "text_standard": "یُؤَیِّدُ"
+            },
+            {
+              "id": 6646,
+              "location": "3:13:21",
+              "surah": 3,
+              "ayah": 13,
+              "word_index": 21,
+              "char_type": "word",
+              "text_qul": "بِنَصْرِهٖ",
+              "text_standard": "بِنَصْرِهٖ"
+            },
+            {
+              "id": 6647,
+              "location": "3:13:22",
+              "surah": 3,
+              "ayah": 13,
+              "word_index": 22,
+              "char_type": "word",
+              "text_qul": "مَنْ",
+              "text_standard": "مَنْ"
+            },
+            {
+              "id": 6648,
+              "location": "3:13:23",
+              "surah": 3,
+              "ayah": 13,
+              "word_index": 23,
+              "char_type": "word",
+              "text_qul": "یَّشَآءُ ؕ",
+              "text_standard": "یَّشَآءُ ؕ"
+            },
+            {
+              "id": 6649,
+              "location": "3:13:24",
+              "surah": 3,
+              "ayah": 13,
+              "word_index": 24,
+              "char_type": "word",
+              "text_qul": "اِنَّ",
+              "text_standard": "اِنَّ"
+            },
+            {
+              "id": 6650,
+              "location": "3:13:25",
+              "surah": 3,
+              "ayah": 13,
+              "word_index": 25,
+              "char_type": "word",
+              "text_qul": "فِیْ",
+              "text_standard": "فِیْ"
+            },
+            {
+              "id": 6651,
+              "location": "3:13:26",
+              "surah": 3,
+              "ayah": 13,
+              "word_index": 26,
+              "char_type": "word",
+              "text_qul": "ذٰلِكَ",
+              "text_standard": "ذٰلِكَ"
+            },
+            {
+              "id": 6652,
+              "location": "3:13:27",
+              "surah": 3,
+              "ayah": 13,
+              "word_index": 27,
+              "char_type": "word",
+              "text_qul": "لَعِبْرَةً",
+              "text_standard": "لَعِبْرَةً"
+            },
+            {
+              "id": 6653,
+              "location": "3:13:28",
+              "surah": 3,
+              "ayah": 13,
+              "word_index": 28,
+              "char_type": "word",
+              "text_qul": "لِّاُولِی",
+              "text_standard": "لِّاُولِی"
+            }
+          ]
+        },
+        {
+          "line_number": 10,
+          "line_type": "ayah",
+          "is_centered": false,
+          "first_word_id": 6654,
+          "last_word_id": 6662,
+          "first_location": "3:13:29",
+          "last_location": "3:14:7",
+          "words": [
+            {
+              "id": 6654,
+              "location": "3:13:29",
+              "surah": 3,
+              "ayah": 13,
+              "word_index": 29,
+              "char_type": "word",
+              "text_qul": "الْاَبْصَارِ",
+              "text_standard": "الْاَبْصَارِ"
+            },
+            {
+              "id": 6655,
+              "location": "3:13:30",
+              "surah": 3,
+              "ayah": 13,
+              "word_index": 30,
+              "char_type": "end",
+              "text_qul": "۟",
+              "text_qul_raw": "۟",
+              "text_standard": "",
+              "is_blank_end": false,
+              "display_number": "۱۳",
+              "ayah_number": 13,
+              "ends_ruku": false,
+              "has_waqf_lazim": false
+            },
+            {
+              "id": 6656,
+              "location": "3:14:1",
+              "surah": 3,
+              "ayah": 14,
+              "word_index": 1,
+              "char_type": "word",
+              "text_qul": "زُیِّنَ",
+              "text_standard": "زُیِّنَ"
+            },
+            {
+              "id": 6657,
+              "location": "3:14:2",
+              "surah": 3,
+              "ayah": 14,
+              "word_index": 2,
+              "char_type": "word",
+              "text_qul": "لِلنَّاسِ",
+              "text_standard": "لِلنَّاسِ"
+            },
+            {
+              "id": 6658,
+              "location": "3:14:3",
+              "surah": 3,
+              "ayah": 14,
+              "word_index": 3,
+              "char_type": "word",
+              "text_qul": "حُبُّ",
+              "text_standard": "حُبُّ"
+            },
+            {
+              "id": 6659,
+              "location": "3:14:4",
+              "surah": 3,
+              "ayah": 14,
+              "word_index": 4,
+              "char_type": "word",
+              "text_qul": "الشَّهَوٰتِ",
+              "text_standard": "الشَّهَوٰتِ"
+            },
+            {
+              "id": 6660,
+              "location": "3:14:5",
+              "surah": 3,
+              "ayah": 14,
+              "word_index": 5,
+              "char_type": "word",
+              "text_qul": "مِنَ",
+              "text_standard": "مِنَ"
+            },
+            {
+              "id": 6661,
+              "location": "3:14:6",
+              "surah": 3,
+              "ayah": 14,
+              "word_index": 6,
+              "char_type": "word",
+              "text_qul": "النِّسَآءِ",
+              "text_standard": "النِّسَآءِ"
+            },
+            {
+              "id": 6662,
+              "location": "3:14:7",
+              "surah": 3,
+              "ayah": 14,
+              "word_index": 7,
+              "char_type": "word",
+              "text_qul": "وَالْبَنِیْنَ",
+              "text_standard": "وَالْبَنِیْنَ"
+            }
+          ]
+        },
+        {
+          "line_number": 11,
+          "line_type": "ayah",
+          "is_centered": false,
+          "first_word_id": 6663,
+          "last_word_id": 6669,
+          "first_location": "3:14:8",
+          "last_location": "3:14:14",
+          "words": [
+            {
+              "id": 6663,
+              "location": "3:14:8",
+              "surah": 3,
+              "ayah": 14,
+              "word_index": 8,
+              "char_type": "word",
+              "text_qul": "وَالْقَنَاطِیْرِ",
+              "text_standard": "وَالْقَنَاطِیْرِ"
+            },
+            {
+              "id": 6664,
+              "location": "3:14:9",
+              "surah": 3,
+              "ayah": 14,
+              "word_index": 9,
+              "char_type": "word",
+              "text_qul": "الْمُقَنْطَرَةِ",
+              "text_standard": "الْمُقَنْطَرَةِ"
+            },
+            {
+              "id": 6665,
+              "location": "3:14:10",
+              "surah": 3,
+              "ayah": 14,
+              "word_index": 10,
+              "char_type": "word",
+              "text_qul": "مِنَ",
+              "text_standard": "مِنَ"
+            },
+            {
+              "id": 6666,
+              "location": "3:14:11",
+              "surah": 3,
+              "ayah": 14,
+              "word_index": 11,
+              "char_type": "word",
+              "text_qul": "الذَّهَبِ",
+              "text_standard": "الذَّهَبِ"
+            },
+            {
+              "id": 6667,
+              "location": "3:14:12",
+              "surah": 3,
+              "ayah": 14,
+              "word_index": 12,
+              "char_type": "word",
+              "text_qul": "وَالْفِضَّةِ",
+              "text_standard": "وَالْفِضَّةِ"
+            },
+            {
+              "id": 6668,
+              "location": "3:14:13",
+              "surah": 3,
+              "ayah": 14,
+              "word_index": 13,
+              "char_type": "word",
+              "text_qul": "وَالْخَیْلِ",
+              "text_standard": "وَالْخَیْلِ"
+            },
+            {
+              "id": 6669,
+              "location": "3:14:14",
+              "surah": 3,
+              "ayah": 14,
+              "word_index": 14,
+              "char_type": "word",
+              "text_qul": "الْمُسَوَّمَةِ",
+              "text_standard": "الْمُسَوَّمَةِ"
+            }
+          ]
+        },
+        {
+          "line_number": 12,
+          "line_type": "ayah",
+          "is_centered": false,
+          "first_word_id": 6670,
+          "last_word_id": 6677,
+          "first_location": "3:14:15",
+          "last_location": "3:14:22",
+          "words": [
+            {
+              "id": 6670,
+              "location": "3:14:15",
+              "surah": 3,
+              "ayah": 14,
+              "word_index": 15,
+              "char_type": "word",
+              "text_qul": "وَالْاَنْعَامِ",
+              "text_standard": "وَالْاَنْعَامِ"
+            },
+            {
+              "id": 6671,
+              "location": "3:14:16",
+              "surah": 3,
+              "ayah": 14,
+              "word_index": 16,
+              "char_type": "word",
+              "text_qul": "وَالْحَرْثِ ؕ",
+              "text_standard": "وَالْحَرْثِ ؕ"
+            },
+            {
+              "id": 6672,
+              "location": "3:14:17",
+              "surah": 3,
+              "ayah": 14,
+              "word_index": 17,
+              "char_type": "word",
+              "text_qul": "ذٰلِكَ",
+              "text_standard": "ذٰلِكَ"
+            },
+            {
+              "id": 6673,
+              "location": "3:14:18",
+              "surah": 3,
+              "ayah": 14,
+              "word_index": 18,
+              "char_type": "word",
+              "text_qul": "مَتَاعُ",
+              "text_standard": "مَتَاعُ"
+            },
+            {
+              "id": 6674,
+              "location": "3:14:19",
+              "surah": 3,
+              "ayah": 14,
+              "word_index": 19,
+              "char_type": "word",
+              "text_qul": "الْحَیٰوةِ",
+              "text_standard": "الْحَیٰوةِ"
+            },
+            {
+              "id": 6675,
+              "location": "3:14:20",
+              "surah": 3,
+              "ayah": 14,
+              "word_index": 20,
+              "char_type": "word",
+              "text_qul": "الدُّنْیَا ۚ",
+              "text_standard": "الدُّنْیَا ۚ"
+            },
+            {
+              "id": 6676,
+              "location": "3:14:21",
+              "surah": 3,
+              "ayah": 14,
+              "word_index": 21,
+              "char_type": "word",
+              "text_qul": "وَاللّٰهُ",
+              "text_standard": "وَاللّٰهُ"
+            },
+            {
+              "id": 6677,
+              "location": "3:14:22",
+              "surah": 3,
+              "ayah": 14,
+              "word_index": 22,
+              "char_type": "word",
+              "text_qul": "عِنْدَهٗ",
+              "text_standard": "عِنْدَهٗ"
+            }
+          ]
+        },
+        {
+          "line_number": 13,
+          "line_type": "ayah",
+          "is_centered": false,
+          "first_word_id": 6678,
+          "last_word_id": 6687,
+          "first_location": "3:14:23",
+          "last_location": "3:15:7",
+          "words": [
+            {
+              "id": 6678,
+              "location": "3:14:23",
+              "surah": 3,
+              "ayah": 14,
+              "word_index": 23,
+              "char_type": "word",
+              "text_qul": "حُسْنُ",
+              "text_standard": "حُسْنُ"
+            },
+            {
+              "id": 6679,
+              "location": "3:14:24",
+              "surah": 3,
+              "ayah": 14,
+              "word_index": 24,
+              "char_type": "word",
+              "text_qul": "الْمَاٰبِ",
+              "text_standard": "الْمَاٰبِ"
+            },
+            {
+              "id": 6680,
+              "location": "3:14:25",
+              "surah": 3,
+              "ayah": 14,
+              "word_index": 25,
+              "char_type": "end",
+              "text_qul": "۟",
+              "text_qul_raw": "۟",
+              "text_standard": "",
+              "is_blank_end": false,
+              "display_number": "۱۴",
+              "ayah_number": 14,
+              "ends_ruku": false,
+              "has_waqf_lazim": false
+            },
+            {
+              "id": 6681,
+              "location": "3:15:1",
+              "surah": 3,
+              "ayah": 15,
+              "word_index": 1,
+              "char_type": "word",
+              "text_qul": "قُلْ",
+              "text_standard": "قُلْ"
+            },
+            {
+              "id": 6682,
+              "location": "3:15:2",
+              "surah": 3,
+              "ayah": 15,
+              "word_index": 2,
+              "char_type": "word",
+              "text_qul": "اَؤُنَبِّئُكُمْ",
+              "text_standard": "اَؤُنَبِّئُكُمْ"
+            },
+            {
+              "id": 6683,
+              "location": "3:15:3",
+              "surah": 3,
+              "ayah": 15,
+              "word_index": 3,
+              "char_type": "word",
+              "text_qul": "بِخَیْرٍ",
+              "text_standard": "بِخَیْرٍ"
+            },
+            {
+              "id": 6684,
+              "location": "3:15:4",
+              "surah": 3,
+              "ayah": 15,
+              "word_index": 4,
+              "char_type": "word",
+              "text_qul": "مِّنْ",
+              "text_standard": "مِّنْ"
+            },
+            {
+              "id": 6685,
+              "location": "3:15:5",
+              "surah": 3,
+              "ayah": 15,
+              "word_index": 5,
+              "char_type": "word",
+              "text_qul": "ذٰلِكُمْ ؕ",
+              "text_standard": "ذٰلِكُمْ ؕ"
+            },
+            {
+              "id": 6686,
+              "location": "3:15:6",
+              "surah": 3,
+              "ayah": 15,
+              "word_index": 6,
+              "char_type": "word",
+              "text_qul": "لِلَّذِیْنَ",
+              "text_standard": "لِلَّذِیْنَ"
+            },
+            {
+              "id": 6687,
+              "location": "3:15:7",
+              "surah": 3,
+              "ayah": 15,
+              "word_index": 7,
+              "char_type": "word",
+              "text_qul": "اتَّقَوْا",
+              "text_standard": "اتَّقَوْا"
+            }
+          ]
+        },
+        {
+          "line_number": 14,
+          "line_type": "ayah",
+          "is_centered": false,
+          "first_word_id": 6688,
+          "last_word_id": 6696,
+          "first_location": "3:15:8",
+          "last_location": "3:15:16",
+          "words": [
+            {
+              "id": 6688,
+              "location": "3:15:8",
+              "surah": 3,
+              "ayah": 15,
+              "word_index": 8,
+              "char_type": "word",
+              "text_qul": "عِنْدَ",
+              "text_standard": "عِنْدَ"
+            },
+            {
+              "id": 6689,
+              "location": "3:15:9",
+              "surah": 3,
+              "ayah": 15,
+              "word_index": 9,
+              "char_type": "word",
+              "text_qul": "رَبِّهِمْ",
+              "text_standard": "رَبِّهِمْ"
+            },
+            {
+              "id": 6690,
+              "location": "3:15:10",
+              "surah": 3,
+              "ayah": 15,
+              "word_index": 10,
+              "char_type": "word",
+              "text_qul": "جَنّٰتٌ",
+              "text_standard": "جَنّٰتٌ"
+            },
+            {
+              "id": 6691,
+              "location": "3:15:11",
+              "surah": 3,
+              "ayah": 15,
+              "word_index": 11,
+              "char_type": "word",
+              "text_qul": "تَجْرِیْ",
+              "text_standard": "تَجْرِیْ"
+            },
+            {
+              "id": 6692,
+              "location": "3:15:12",
+              "surah": 3,
+              "ayah": 15,
+              "word_index": 12,
+              "char_type": "word",
+              "text_qul": "مِنْ",
+              "text_standard": "مِنْ"
+            },
+            {
+              "id": 6693,
+              "location": "3:15:13",
+              "surah": 3,
+              "ayah": 15,
+              "word_index": 13,
+              "char_type": "word",
+              "text_qul": "تَحْتِهَا",
+              "text_standard": "تَحْتِهَا"
+            },
+            {
+              "id": 6694,
+              "location": "3:15:14",
+              "surah": 3,
+              "ayah": 15,
+              "word_index": 14,
+              "char_type": "word",
+              "text_qul": "الْاَنْهٰرُ",
+              "text_standard": "الْاَنْهٰرُ"
+            },
+            {
+              "id": 6695,
+              "location": "3:15:15",
+              "surah": 3,
+              "ayah": 15,
+              "word_index": 15,
+              "char_type": "word",
+              "text_qul": "خٰلِدِیْنَ",
+              "text_standard": "خٰلِدِیْنَ"
+            },
+            {
+              "id": 6696,
+              "location": "3:15:16",
+              "surah": 3,
+              "ayah": 15,
+              "word_index": 16,
+              "char_type": "word",
+              "text_qul": "فِیْهَا",
+              "text_standard": "فِیْهَا"
+            }
+          ]
+        },
+        {
+          "line_number": 15,
+          "line_type": "ayah",
+          "is_centered": false,
+          "first_word_id": 6697,
+          "last_word_id": 6705,
+          "first_location": "3:15:17",
+          "last_location": "3:15:25",
+          "words": [
+            {
+              "id": 6697,
+              "location": "3:15:17",
+              "surah": 3,
+              "ayah": 15,
+              "word_index": 17,
+              "char_type": "word",
+              "text_qul": "وَاَزْوَاجٌ",
+              "text_standard": "وَاَزْوَاجٌ"
+            },
+            {
+              "id": 6698,
+              "location": "3:15:18",
+              "surah": 3,
+              "ayah": 15,
+              "word_index": 18,
+              "char_type": "word",
+              "text_qul": "مُّطَهَّرَةٌ",
+              "text_standard": "مُّطَهَّرَةٌ"
+            },
+            {
+              "id": 6699,
+              "location": "3:15:19",
+              "surah": 3,
+              "ayah": 15,
+              "word_index": 19,
+              "char_type": "word",
+              "text_qul": "وَّرِضْوَانٌ",
+              "text_standard": "وَّرِضْوَانٌ"
+            },
+            {
+              "id": 6700,
+              "location": "3:15:20",
+              "surah": 3,
+              "ayah": 15,
+              "word_index": 20,
+              "char_type": "word",
+              "text_qul": "مِّنَ",
+              "text_standard": "مِّنَ"
+            },
+            {
+              "id": 6701,
+              "location": "3:15:21",
+              "surah": 3,
+              "ayah": 15,
+              "word_index": 21,
+              "char_type": "word",
+              "text_qul": "اللّٰهِ ؕ",
+              "text_standard": "اللّٰهِ ؕ"
+            },
+            {
+              "id": 6702,
+              "location": "3:15:22",
+              "surah": 3,
+              "ayah": 15,
+              "word_index": 22,
+              "char_type": "word",
+              "text_qul": "وَاللّٰهُ",
+              "text_standard": "وَاللّٰهُ"
+            },
+            {
+              "id": 6703,
+              "location": "3:15:23",
+              "surah": 3,
+              "ayah": 15,
+              "word_index": 23,
+              "char_type": "word",
+              "text_qul": "بَصِیْرٌ",
+              "text_standard": "بَصِیْرٌ"
+            },
+            {
+              "id": 6704,
+              "location": "3:15:24",
+              "surah": 3,
+              "ayah": 15,
+              "word_index": 24,
+              "char_type": "word",
+              "text_qul": "بِالْعِبَادِ",
+              "text_standard": "بِالْعِبَادِ"
+            },
+            {
+              "id": 6705,
+              "location": "3:15:25",
+              "surah": 3,
+              "ayah": 15,
+              "word_index": 25,
+              "char_type": "end",
+              "text_qul": "۟ۚ",
+              "text_qul_raw": "۟ۚ",
+              "text_standard": "ۚ",
+              "is_blank_end": false,
+              "display_number": "۱۵",
+              "ayah_number": 15,
+              "ends_ruku": false,
+              "has_waqf_lazim": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
