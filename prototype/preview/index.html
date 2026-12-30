@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <title>Unicode Hafezi Mushaf — Vector Prototype Preview (Pages 1–3 &amp; 50–51)</title>
+  <title>Unicode Hafezi Mushaf — Full 610-Page 15-Line Edition</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2314532d'/%3E%3Ccircle cx='16' cy='16' r='8' fill='none' stroke='%23ffffff' stroke-width='2'/%3E%3C/svg%3E">
   <style>
     /* Local fonts fetched into prototype/fonts/ */
@@ -718,6 +718,65 @@
       margin: 0.06em 0;
     }
 
+    .nav-bar {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    .nav-btn {
+      border: 1px solid var(--ui-border);
+      background: var(--ui-bg);
+      color: var(--ui-text);
+      font: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.32rem 0.58rem;
+      border-radius: 0.4rem;
+      cursor: pointer;
+      min-block-size: 32px;
+      line-height: 1;
+    }
+    .nav-btn:hover:not(:disabled) {
+      border-color: var(--brand);
+    }
+    .nav-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .page-jump-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      font-size: 0.8rem;
+      color: var(--ui-muted);
+      font-variant-numeric: tabular-nums;
+    }
+    #page-input {
+      width: 3.7rem;
+      padding: 0.28rem 0.35rem;
+      border: 1px solid var(--ui-border);
+      border-radius: 0.4rem;
+      background: var(--ui-bg);
+      color: var(--ui-text);
+      font: inherit;
+      font-size: 0.82rem;
+      text-align: center;
+      min-block-size: 32px;
+    }
+    .nav-select {
+      width: auto;
+      max-width: 11.5rem;
+      font-size: 0.78rem;
+      padding: 0.28rem 0.45rem;
+      min-block-size: 32px;
+    }
+
+    .margin-ann.sajdah-label {
+      color: var(--paper-ink);
+      font-weight: 700;
+    }
+
     /* Word Inspector Docked Bar (never covers Mushaf lines) */
     .inspector {
       position: sticky;
@@ -795,22 +854,27 @@
 
   <header class="app-header">
     <div class="brand-block">
-      <h1>Unicode Hafezi Mushaf — Vector Prototype</h1>
-      <p>Pages 1–3 &amp; 50–51 (Surah Ale Imran) · 9-slice SVG borders · Calligraphic Surah banners · Direct QUL JSON</p>
+      <h1>Unicode Hafezi Mushaf — 15-Line Full Edition</h1>
+      <p>610 pages · 9-slice SVG borders · Calligraphic Surah banners · QUL Qudratullah</p>
     </div>
     <div class="header-actions">
-      <div class="pill-group" role="group" aria-label="View mode">
-        <button type="button" data-view="p1" aria-pressed="false">P1</button>
-        <button type="button" data-view="p2" aria-pressed="false">P2</button>
-        <button type="button" data-view="p3" aria-pressed="false">P3</button>
-        <button type="button" data-view="spread12" aria-pressed="false">1–2 (RTL)</button>
-        <button type="button" data-view="p50" aria-pressed="false">P50 (Ale Imran)</button>
-        <button type="button" data-view="p51" aria-pressed="false">P51</button>
-        <button type="button" data-view="spread5051" aria-pressed="true">50–51 (RTL)</button>
+      <div class="pill-group" role="group" aria-label="Layout mode">
+        <button type="button" id="mode-single-btn" aria-pressed="false">Single</button>
+        <button type="button" id="mode-spread-btn" aria-pressed="true">Spread (RTL)</button>
+      </div>
+      <div class="nav-bar" role="navigation" aria-label="Mushaf page navigation">
+        <button type="button" id="prev-page-btn" class="nav-btn" title="Previous page (→)" aria-label="Previous page">→</button>
+        <span class="page-jump-wrap">
+          <input id="page-input" type="number" min="1" max="610" step="1" value="1" aria-label="Page number">
+          <span>/ 610</span>
+        </span>
+        <button type="button" id="next-page-btn" class="nav-btn" title="Next page (←)" aria-label="Next page">←</button>
+        <select id="surah-jump" class="nav-select" aria-label="Jump to Surah"></select>
+        <select id="juz-jump" class="nav-select" aria-label="Jump to Juz"></select>
       </div>
       <div class="export-group" role="group" aria-label="Export Mushaf">
-        <button type="button" id="export-pdf-btn" class="export-btn primary" title="Export Pages 1–3 &amp; 50–51 as exact-size PDF">Export PDF</button>
-        <button type="button" id="export-epub-btn" class="export-btn" title="Export Pages 1–3 &amp; 50–51 as Fixed-Layout RTL EPUB3">Export EPUB</button>
+        <button type="button" id="export-pdf-btn" class="export-btn primary" title="Export exact-size vector PDF">Export PDF</button>
+        <button type="button" id="export-epub-btn" class="export-btn" title="Export Fixed-Layout RTL EPUB3">Export EPUB</button>
       </div>
     </div>
   </header>
@@ -924,9 +988,22 @@
       </section>
 
       <section class="control-section">
+        <h2 class="section-title">Export Scope</h2>
+        <div class="field">
+          <label for="export-scope">Pages to export</label>
+          <select id="export-scope">
+            <option value="current" selected>Current Page / Spread</option>
+            <option value="juz">Active Juz</option>
+            <option value="full">Full Mushaf (610 Pages)</option>
+          </select>
+        </div>
+      </section>
+
+      <section class="control-section">
         <h2 class="section-title">Pre-compiled Vector PDFs</h2>
         <div class="downloads">
-          <a href="../output/hafezi-classic-print.pdf" target="_blank">Classic Print A5 (IndoPak Nastaleeq) ↗</a>
+          <a href="../output/hafezi-classic-print-610.pdf" target="_blank">Full 610-Page Classic A5 ↗</a>
+          <a href="../output/hafezi-classic-print.pdf" target="_blank">Stress Sample A5 (IndoPak Nastaleeq) ↗</a>
           <a href="../output/hafezi-kindle-6.8.pdf" target="_blank">Kindle Paperwhite 6.8" ↗</a>
           <a href="../output/hafezi-phone-sepia.pdf" target="_blank">Smartphone 9:19.5 (Sepia Modern) ↗</a>
         </div>
@@ -945,7 +1022,7 @@
         <button type="button" id="close-insp-btn" class="secondary" aria-label="Close word inspector">✕</button>
       </div>
       <div class="edition-note">
-        <strong>Dataset note:</strong> Click any Arabic word above to inspect its canonical <code>surah:ayah:word</code> index (the exact hook apps like GreenTech's GTAF use for word-by-word translations &amp; audio sync). Lines and verse tokens load directly from QUL's <code>indopak-qudratullah-json</code> (Pages 1–3 &amp; 50–51, Surah Ale Imran), with calligraphic Surah banners and matching Basmalahs.
+        <strong>Dataset note:</strong> Click any Arabic word above to inspect its canonical <code>surah:ayah:word</code> index (the exact hook apps like GreenTech's GTAF use for word-by-word translations &amp; audio sync). All 610 pages load lazily from <code>indopak-15-hafezi-qudratullah</code> (built from QUL's <code>indopak-qudratullah-json</code> + cross-verified Tanzil/Quran Foundation metadata).
       </div>
     </main>
   </div>
@@ -985,13 +1062,17 @@
     // never splits runs at U+0020; patched GPOS lookups apply identical +350 X & downward stacking.
     const WAQF_PRE_SPACE_RE = /\s+([\u0610\u0614\u0615\u0617\u065A\u06D6-\u06DB\u06E0\u06E3\u06E5\u06E6\u06E9-\u06EC])/g;
 
-    // Preserve QUL U+F500..U+F61E ayah medallions & U+06DF when stripping waqf/harakat
-    const WAQF_RE = /[\u0614\u0615\u0617\u06D6-\u06DC\u06E0-\u06E4\u06E7-\u06E8\u06EA-\u06ED\uF620-\uF8FF]/g;
-    const HARAKAT_RE = /[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06DC\u06E0-\u06E4\u06E7-\u06E8\u06EA-\u06ED\uF620-\uF8FF]/g;
+    // Preserve QUL ayah medallions (U+F500..U+F61E, U+F631..U+F63D, U+F681..U+F693), U+06DF, and
+    // letter/word PUAs (U+F61F, U+F64B, U+F653, U+F657, U+F658, U+F65E, U+F664..U+F669) when stripping!
+    const ANNO_PUA_STR = "\\uF63E\\uF64A\\uF64C-\\uF652\\uF654\\uF65B\\uF65D\\uF662\\uF663\\uF66A\\uF66B\\uF66D\\uF68F\\uF697\\uF699";
+    const WAQF_RE = new RegExp(`[\\u0614\\u0615\\u0617\\u06D6-\\u06DC\\u06E0-\\u06E4\\u06E7-\\u06E8\\u06EA-\\u06ED${ANNO_PUA_STR}]`, "g");
+    const HARAKAT_RE = new RegExp(`[\\u0610-\\u061A\\u064B-\\u065F\\u0670\\u06D6-\\u06DC\\u06E0-\\u06E4\\u06E7-\\u06E8\\u06EA-\\u06ED${ANNO_PUA_STR}]`, "g");
 
     const easternToUrdu = (s) => s.replace(/[\u0660-\u0669]/g, (ch) => String.fromCharCode(ch.charCodeAt(0) + 0x90));
 
-    let dataset = null;
+    const EDITION_BASE = "../data/editions/indopak-15-hafezi-qudratullah";
+    let manifest = null;
+    const pageCache = new Map();
     let basmalahsMeta = null;
     let surahBannersMeta = null;
     const basmalahCache = new Map();
@@ -1000,7 +1081,9 @@
     let rafHandle = 0;
 
     const state = {
-      view: "spread5051",
+      layoutMode: "spread", // "single" | "spread"
+      currentPage: 1,
+      exportScope: "current", // "current" | "juz" | "full"
       preset: "a5",
       w: 148,
       h: 210,
@@ -1024,7 +1107,73 @@
     };
 
     function getFontMeta() {
-      return dataset.meta.fonts.find((f) => f.id === state.fontId) || dataset.meta.fonts[0];
+      return manifest.fonts.find((f) => f.id === state.fontId) || manifest.fonts[0];
+    }
+
+    async function loadPage(pnum) {
+      const clamped = Math.max(1, Math.min(manifest.total_pages, Math.round(Number(pnum) || 1)));
+      if (pageCache.has(clamped)) return pageCache.get(clamped);
+      const resp = await fetch(`${EDITION_BASE}/pages/${clamped}.json`);
+      if (!resp.ok) throw new Error(`Failed to load page ${clamped} (HTTP ${resp.status})`);
+      const pg = await resp.json();
+      pageCache.set(clamped, pg);
+      return pg;
+    }
+
+    function getVisiblePageNumbers() {
+      const total = manifest ? manifest.total_pages : 610;
+      const p = Math.max(1, Math.min(total, state.currentPage));
+      if (state.layoutMode === "single") return [p];
+      // RTL spread pairs odd page (right) with next even page (left): [1,2], [3,4], ..., [609,610]
+      const right = p % 2 === 1 ? p : p - 1;
+      const out = [right];
+      if (right + 1 <= total) out.push(right + 1);
+      return out;
+    }
+
+    function resolveMarginYPositions(annotations, linesY0, actualSlotH, minY, maxY, annSz) {
+      const items = annotations.map((ann, idx) => {
+        const desiredY = linesY0 + (ann.line_anchor - 1) * actualSlotH;
+        let estH;
+        if (ann.type === "ruku") {
+          estH = annSz * 4.8;
+        } else {
+          const lbl = ann.type === "sajdah"
+            ? (ann.subtext ? `${ann.text} (${ann.subtext})` : ann.text)
+            : (ann.type === "ruku_waqf" ? `— ${ann.note} ع` : (ann.note || ann.text || ""));
+          estH = Math.max(annSz * 2.4, lbl.length * annSz * 0.56);
+        }
+        return { ann, idx, y: desiredY, estH };
+      });
+      items.sort((a, b) => a.y - b.y || a.idx - b.idx);
+      const gap = annSz * 0.45;
+      for (let i = 1; i < items.length; i++) {
+        const prev = items[i - 1];
+        const cur = items[i];
+        const minCur = prev.y + prev.estH / 2 + gap + cur.estH / 2;
+        if (cur.y < minCur) cur.y = minCur;
+      }
+      if (items.length > 0) {
+        const last = items[items.length - 1];
+        const maxCenter = maxY - last.estH / 2;
+        if (last.y > maxCenter) last.y = maxCenter;
+        for (let i = items.length - 2; i >= 0; i--) {
+          const next = items[i + 1];
+          const cur = items[i];
+          const maxCur = next.y - next.estH / 2 - gap - cur.estH / 2;
+          if (cur.y > maxCur) cur.y = maxCur;
+        }
+        if (items[0].y < minY + items[0].estH / 2) {
+          items[0].y = minY + items[0].estH / 2;
+          for (let i = 1; i < items.length; i++) {
+            const prev = items[i - 1];
+            const cur = items[i];
+            const minCur = prev.y + prev.estH / 2 + gap + cur.estH / 2;
+            if (cur.y < minCur) cur.y = minCur;
+          }
+        }
+      }
+      return items;
     }
 
     function filterArabic(str) {
@@ -1040,8 +1189,8 @@
     }
 
     async function preloadAllAssets() {
-      const [ds, bmMeta, sbMeta, ...packs] = await Promise.all([
-        fetch("../data/pages_prototype.json").then((r) => r.json()),
+      const [mf, bmMeta, sbMeta, ...packs] = await Promise.all([
+        fetch(`${EDITION_BASE}/manifest.json`).then((r) => r.json()),
         fetch("../svg/ornaments/basmalahs.json").then((r) => r.json()),
         fetch("../svg/ornaments/surah-banners.json").then((r) => r.json()),
         ...Object.keys(PACK_META).map(async (packKey) => {
@@ -1053,9 +1202,30 @@
           svgCache.set(packKey, { corner, edgeH, edgeV });
         }),
       ]);
-      dataset = ds;
+      manifest = mf;
       basmalahsMeta = bmMeta;
       surahBannersMeta = sbMeta;
+
+      // Populate Surah (1..114) and Juz (1..30) jump selectors
+      const surahSel = document.getElementById("surah-jump");
+      surahSel.innerHTML = "";
+      for (const s of mf.surahs) {
+        const opt = document.createElement("option");
+        opt.value = String(s.start_page);
+        opt.dataset.surah = String(s.surah_number);
+        opt.textContent = `${s.surah_number}. ${s.name_simple} (${s.name_arabic})`;
+        surahSel.appendChild(opt);
+      }
+      const juzSel = document.getElementById("juz-jump");
+      juzSel.innerHTML = "";
+      for (const j of mf.juzs) {
+        const opt = document.createElement("option");
+        opt.value = String(j.start_page);
+        opt.dataset.juz = String(j.juz_number);
+        opt.textContent = `Juz ${j.juz_number} — ${j.name_header}`;
+        juzSel.appendChild(opt);
+      }
+
       await Promise.all([
         ...bmMeta.items.map(async (item) => {
           const raw = await fetch(`../svg/ornaments/${item.file}`).then((r) => r.text());
@@ -1109,7 +1279,7 @@
       }
     }
 
-    function nativeEndTokenEl(qulTok, szPx, family, endsRuku = false, waqfLazim = false) {
+    function nativeEndTokenEl(qulTok, szPx, family, endsRuku = false, waqfLazim = false, hasEmbeddedCap = false) {
       const span = document.createElement("span");
       span.className = "native-end";
       span.style.fontFamily = `"${family}"`;
@@ -1117,7 +1287,7 @@
       const glyph = document.createElement("span");
       glyph.textContent = filterArabic(qulTok);
       span.appendChild(glyph);
-      if (state.diacritics === "full" && (endsRuku || waqfLazim)) {
+      if (state.diacritics === "full" && !hasEmbeddedCap && (endsRuku || waqfLazim)) {
         const cap = document.createElement("span");
         cap.className = "waqf-cap " + (endsRuku ? "is-ruku" : "is-waqf-lazim");
         cap.setAttribute("aria-hidden", "true");
@@ -1410,10 +1580,11 @@
         activeGapRatio = 0.12 - 0.05 * scaleT;
         minScaleX = 0.82;
 
-        slotHRef = textH / pg.total_lines;
+        const gridLines = pg.grid_lines || 15;
+        slotHRef = textH / gridLines;
         const bodyLinesH = Math.min(textH, textH * state.lineTightness);
+        actualSlotH = bodyLinesH / gridLines;
         linesY0 = textY + (textH - bodyLinesH) / 2;
-        actualSlotH = bodyLinesH / pg.total_lines;
       }
 
       const lineInfos = [];
@@ -1628,7 +1799,7 @@
             bmAlt: ln.text_standard,
             family,
           });
-          if (state.showRules && li < pg.total_lines - 1) {
+          if (state.showRules && (pg.layout_kind === "final" || li < pg.total_lines - 1)) {
             const hr = document.createElement("div");
             hr.className = "h-rule";
             hr.style.left = `${ruleBoxX}px`;
@@ -1660,7 +1831,7 @@
           const w = words[i];
           if (w.char_type === "end") {
             innerEl.appendChild(
-              nativeEndTokenEl(w.text_qul, 20, family, Boolean(w.ends_ruku), Boolean(w.has_waqf_lazim))
+              nativeEndTokenEl(w.text_qul, 20, family, Boolean(w.ends_ruku), Boolean(w.has_waqf_lazim), Boolean(w.has_embedded_cap))
             );
             clusterCount++;
             i++;
@@ -1705,7 +1876,7 @@
             if (i + 1 < words.length && words[i + 1].char_type === "end") {
               const ew = words[i + 1];
               cluster.appendChild(
-                nativeEndTokenEl(ew.text_qul, 20, family, Boolean(ew.ends_ruku), Boolean(ew.has_waqf_lazim))
+                nativeEndTokenEl(ew.text_qul, 20, family, Boolean(ew.ends_ruku), Boolean(ew.has_waqf_lazim), Boolean(ew.has_embedded_cap))
               );
               i += 2;
             } else {
@@ -1724,7 +1895,7 @@
           isCentered: Boolean(ln.is_centered),
         });
 
-        if (state.showRules && (isOpening || li < pg.total_lines - 1)) {
+        if (state.showRules && (isOpening || pg.layout_kind === "final" || li < pg.total_lines - 1)) {
           const hr = document.createElement("div");
           hr.className = "h-rule";
           hr.style.left = `${ruleBoxX}px`;
@@ -1752,18 +1923,32 @@
           ? physFrameX + physFw + physSidePadPx / 2 + 0.3 * pxPerMm * aspectScaleX
           : physFrameX - physSidePadPx / 2 - 0.3 * pxPerMm * aspectScaleX;
 
-        for (const ann of pg.margin_annotations || []) {
-          const ay = linesY0 + (ann.line_anchor - 1) * actualSlotH;
+        const placed = resolveMarginYPositions(
+          pg.margin_annotations || [],
+          linesY0,
+          actualSlotH,
+          frameY + annSz * 0.5,
+          frameY + fh - annSz * 0.5,
+          annSz
+        );
+
+        for (const item of placed) {
+          const ann = item.ann;
+          const ay = item.y;
           const el = document.createElement("div");
           el.setAttribute("lang", "ar");
           el.style.fontFamily = hdrFontFamily;
           el.style.left = `${outerCenterX}px`;
           el.style.top = `${ay}px`;
 
-          if (ann.type === "manzil" || ann.type === "juz") {
+          if (ann.type === "manzil" || ann.type === "juz" || ann.type === "hizb_quarter") {
             el.className = "margin-ann rotated";
             el.style.fontSize = `${annSz}px`;
             el.textContent = easternToUrdu(ann.text);
+          } else if (ann.type === "sajdah") {
+            el.className = "margin-ann rotated sajdah-label";
+            el.style.fontSize = `${annSz * 0.88}px`;
+            el.textContent = ann.subtext ? `${ann.text} (${ann.subtext})` : ann.text;
           } else if (ann.type === "ruku") {
             el.className = "margin-ann ruku-vertical";
             el.style.fontSize = `${annSz * 0.92}px`;
@@ -2028,24 +2213,57 @@
       bar.hidden = false;
     }
 
-    function renderNow() {
-      if (!dataset || !basmalahsMeta) return;
-      const host = document.getElementById("spread-host");
-      const isSpread = state.view === "spread12" || state.view === "spread5051";
-      const basePxPerMm = (isSpread ? 2.65 : 3.45) * state.zoom;
-      const pageNums = state.view === "spread12"
-        ? [1, 2]
-        : (state.view === "spread5051" ? [50, 51] : [Number(state.view.slice(1))]);
-      const sheets = [];
-      for (const pn of pageNums) {
-        const pg = dataset.pages.find((p) => p.page_number === pn);
-        if (!pg) continue;
-        sheets.push(renderPageSheetSync(pg, basePxPerMm));
+    function syncNavUi(primaryPg) {
+      const pInput = document.getElementById("page-input");
+      if (pInput) pInput.value = String(state.currentPage);
+      document.getElementById("mode-single-btn")?.setAttribute("aria-pressed", String(state.layoutMode === "single"));
+      document.getElementById("mode-spread-btn")?.setAttribute("aria-pressed", String(state.layoutMode === "spread"));
+      const step = state.layoutMode === "spread" ? 2 : 1;
+      const vis = getVisiblePageNumbers();
+      const prevBtn = document.getElementById("prev-page-btn");
+      const nextBtn = document.getElementById("next-page-btn");
+      if (prevBtn) prevBtn.disabled = vis[0] <= 1;
+      if (nextBtn) nextBtn.disabled = vis[vis.length - 1] >= (manifest ? manifest.total_pages : 610);
+      if (primaryPg) {
+        const sSel = document.getElementById("surah-jump");
+        if (sSel) {
+          const matchOpt = Array.from(sSel.options).find((o) => Number(o.dataset.surah) === primaryPg.surah_number);
+          if (matchOpt) sSel.value = matchOpt.value;
+        }
+        const jSel = document.getElementById("juz-jump");
+        if (jSel) {
+          const matchOpt = Array.from(jSel.options).find((o) => Number(o.dataset.juz) === primaryPg.juz_number);
+          if (matchOpt) jSel.value = matchOpt.value;
+        }
       }
+      void step;
+    }
+
+    let renderSeq = 0;
+    async function renderNow() {
+      if (!manifest || !basmalahsMeta) return;
+      const mySeq = ++renderSeq;
+      const pageNums = getVisiblePageNumbers();
+      const loadedPages = await Promise.all(pageNums.map(loadPage));
+      if (mySeq !== renderSeq) return; // superseded by newer request
+
+      const host = document.getElementById("spread-host");
+      const isSpread = pageNums.length > 1;
+      const basePxPerMm = (isSpread ? 2.65 : 3.45) * state.zoom;
+      const sheets = loadedPages.map((pg) => renderPageSheetSync(pg, basePxPerMm));
       host.classList.toggle("two-up", isSpread);
       host.replaceChildren(...sheets);
       // Synchronous two-pass fit in the very same frame — zero flicker or mid-drag jumps!
       fitSheetsUniformly(sheets);
+      syncNavUi(loadedPages[0]);
+
+      // Silently prefetch immediate neighboring pages
+      const total = manifest.total_pages;
+      for (const n of [pageNums[0] - 1, pageNums[pageNums.length - 1] + 1]) {
+        if (n >= 1 && n <= total && !pageCache.has(n)) {
+          loadPage(n).catch(() => {});
+        }
+      }
     }
 
     function scheduleRender() {
@@ -2054,6 +2272,26 @@
         rafHandle = 0;
         renderNow();
       });
+    }
+
+    function goToPage(pnum) {
+      if (!manifest) return;
+      const clamped = Math.max(1, Math.min(manifest.total_pages, Math.round(Number(pnum) || 1)));
+      state.currentPage = clamped;
+      renderNow();
+    }
+
+    function getExportPageNumbers() {
+      if (state.exportScope === "full") {
+        return Array.from({ length: manifest.total_pages }, (_, i) => i + 1);
+      }
+      if (state.exportScope === "juz") {
+        const curPg = pageCache.get(getVisiblePageNumbers()[0]);
+        const jnum = curPg ? curPg.juz_number : 1;
+        const jmeta = manifest.juzs.find((j) => j.juz_number === jnum) || manifest.juzs[0];
+        return Array.from({ length: jmeta.end_page - jmeta.start_page + 1 }, (_, i) => jmeta.start_page + i);
+      }
+      return getVisiblePageNumbers();
     }
 
     let pdfBackendEngine = null; // "chromium" | "typst" | null
@@ -2082,9 +2320,11 @@
       setTimeout(() => URL.revokeObjectURL(url), 4000);
     }
 
-    function buildTypstConfig() {
+    function buildTypstConfig(pagesOverride = null) {
       const font = getFontMeta();
       return {
+        edition_id: manifest.edition_id,
+        pages: pagesOverride,
         page_width_mm: state.w,
         page_height_mm: state.h,
         page_margin_mm: state.marginMm,
@@ -2105,7 +2345,7 @@
       };
     }
 
-    function buildAllThreeFittedSheets(pxPerMm = 96 / 25.4) {
+    function buildFittedSheetsForPages(pages, pxPerMm = 96 / 25.4) {
       const scratch = document.createElement("div");
       scratch.style.position = "fixed";
       scratch.style.left = "-99999px";
@@ -2113,7 +2353,7 @@
       scratch.style.visibility = "hidden";
       scratch.style.pointerEvents = "none";
       const sheets = [];
-      for (const pg of dataset.pages) {
+      for (const pg of pages) {
         const sh = renderPageSheetSync(pg, pxPerMm);
         scratch.appendChild(sh);
         sheets.push(sh);
@@ -2126,11 +2366,11 @@
       };
     }
 
-    function preparePrintExport() {
+    function preparePrintExportForPages(pages) {
       const host = document.getElementById("print-export-pages");
       const themeBg = (THEMES[state.theme] || THEMES.eink).bg;
       document.documentElement.style.setProperty("--print-bg", themeBg);
-      const { sheets, cleanup } = buildAllThreeFittedSheets(96 / 25.4);
+      const { sheets, cleanup } = buildFittedSheetsForPages(pages, 96 / 25.4);
       const wraps = sheets.map((sh) => {
         const wrap = document.createElement("div");
         wrap.className = "print-page-wrap";
@@ -2154,7 +2394,12 @@
       return { sheetCount: sheets.length, pageCss: styleTag.textContent };
     }
 
-    async function applyConfigAndPreparePrint(cfg = {}) {
+    function clearPrintPages() {
+      const host = document.getElementById("print-export-pages");
+      if (host) host.replaceChildren();
+    }
+
+    async function applyConfigAndPreparePrint(cfg = {}, pageNumbers = null) {
       if (cfg.page_width_mm !== undefined) state.w = Number(cfg.page_width_mm);
       if (cfg.page_height_mm !== undefined) state.h = Number(cfg.page_height_mm);
       if (cfg.page_margin_mm !== undefined) state.marginMm = Number(cfg.page_margin_mm);
@@ -2171,10 +2416,10 @@
       if (cfg.show_margins !== undefined) state.showMargins = Boolean(cfg.show_margins);
 
       if (cfg.font_id) {
-        const matched = dataset.meta.fonts.find((f) => f.id === cfg.font_id);
+        const matched = manifest.fonts.find((f) => f.id === cfg.font_id);
         if (matched) state.fontId = matched.id;
       } else if (cfg.font_family) {
-        const matched = dataset.meta.fonts.find((f) => f.family === cfg.font_family);
+        const matched = manifest.fonts.find((f) => f.family === cfg.font_family);
         if (matched) state.fontId = matched.id;
       }
 
@@ -2183,12 +2428,17 @@
       await document.fonts.load(`20px "${fm.family}"`);
       await document.fonts.ready;
 
-      const res = preparePrintExport();
+      const targetNums = Array.isArray(pageNumbers) && pageNumbers.length > 0
+        ? pageNumbers
+        : getVisiblePageNumbers();
+      const loadedPages = await Promise.all(targetNums.map(loadPage));
+      const res = preparePrintExportForPages(loadedPages);
       const imgs = Array.from(document.querySelectorAll("#print-export-pages img"));
       await Promise.all(imgs.map((img) => (img.decode ? img.decode().catch(() => {}) : Promise.resolve())));
       await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
       return {
         ...res,
+        pages: targetNums,
         w_mm: state.w,
         h_mm: state.h,
         font_id: state.fontId,
@@ -2197,17 +2447,22 @@
       };
     }
 
-    async function exportEpubBlob() {
+    async function exportEpubBlob(pageNumbers = null) {
       if (!window.exportFixedLayoutEpub) {
         throw new Error("EPUB exporter script not loaded");
       }
-      const { sheets, cleanup } = buildAllThreeFittedSheets(96 / 25.4);
+      const targetNums = Array.isArray(pageNumbers) && pageNumbers.length > 0
+        ? pageNumbers
+        : getExportPageNumbers();
+      const loadedPages = await Promise.all(targetNums.map(loadPage));
+      const { sheets, cleanup } = buildFittedSheetsForPages(loadedPages, 96 / 25.4);
       try {
         return await window.exportFixedLayoutEpub({
           sheets,
+          pages: loadedPages,
+          manifest,
           state,
           fontMeta: getFontMeta(),
-          dataset,
           themes: THEMES,
           svgCache,
           basmalahCache,
@@ -2223,13 +2478,17 @@
       const btn = document.getElementById("export-pdf-btn");
       btn.disabled = true;
       try {
+        const targetNums = getExportPageNumbers();
+        const scopeLabel = targetNums.length === manifest.total_pages
+          ? "all 610 pages"
+          : (targetNums.length === 1 ? `page ${targetNums[0]}` : `${targetNums.length} pages`);
         if (pdfBackendEngine) {
-          const engineLabel = pdfBackendEngine === "chromium" ? "exact Chromium vector PDF" : "Typst vector PDF";
-          setExportStatus(`Rendering ${engineLabel} (Pages 1–3 & 50–51)…`);
+          const engineLabel = pdfBackendEngine === "chromium" ? "chunked Chromium vector PDF" : "Typst vector PDF";
+          setExportStatus(`Rendering ${engineLabel} (${scopeLabel})…`);
           const resp = await fetch("/api/export/pdf", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(buildTypstConfig()),
+            body: JSON.stringify(buildTypstConfig(targetNums)),
           });
           if (!resp.ok) {
             const err = await resp.json().catch(() => ({ error: `HTTP ${resp.status}` }));
@@ -2238,14 +2497,16 @@
           const usedEngine = resp.headers.get("X-PDF-Engine") || pdfBackendEngine;
           const usedLabel = usedEngine === "chromium" ? "exact Chromium vector PDF" : "Typst vector PDF";
           const blob = await resp.blob();
-          const fname = `hafezi-mushaf-${state.preset}-${state.frame}-${state.theme}.pdf`;
+          const tag = targetNums.length === manifest.total_pages ? "610p" : `p${targetNums[0]}-${targetNums[targetNums.length - 1]}`;
+          const fname = `hafezi-mushaf-${tag}-${state.preset}-${state.frame}-${state.theme}.pdf`;
           triggerDownload(blob, fname);
-          setExportStatus(`Downloaded ${fname} (${(blob.size / 1024).toFixed(1)} KB · ${state.w} × ${state.h} mm · ${dataset.pages.length} pages · ${usedLabel}).`);
+          setExportStatus(`Downloaded ${fname} (${(blob.size / 1024).toFixed(1)} KB · ${state.w} × ${state.h} mm · ${targetNums.length} pages · ${usedLabel}).`);
         } else {
-          preparePrintExport();
-          setExportStatus(`Using browser Print-to-PDF (${state.w} × ${state.h} mm). Note: macOS Print defaults to Letter/A4 (which adds wide blank margins around Kindle/Phone sizes). Set Margins to "None" & matching paper size, or run: uv run --with pypdf python3 prototype/serve.py for 1-click exact-size vector PDFs.`);
+          const loadedPages = await Promise.all(targetNums.slice(0, 60).map(loadPage));
+          preparePrintExportForPages(loadedPages);
+          setExportStatus(`Using browser Print-to-PDF (${state.w} × ${state.h} mm). Set Margins to "None" & matching paper size, or run: uv run --with pypdf python3 prototype/serve.py for 1-click exact-size vector PDFs.`);
           const clearPrint = () => {
-            document.getElementById("print-export-pages").replaceChildren();
+            clearPrintPages();
             window.removeEventListener("afterprint", clearPrint);
           };
           window.addEventListener("afterprint", clearPrint);
@@ -2265,10 +2526,11 @@
       const btn = document.getElementById("export-epub-btn");
       btn.disabled = true;
       try {
-        setExportStatus("Building Fixed-Layout RTL EPUB3 (Pages 1–3 & 50–51)…");
-        const res = await exportEpubBlob();
+        const targetNums = getExportPageNumbers();
+        setExportStatus(`Building Fixed-Layout RTL EPUB3 (${targetNums.length} pages)…`);
+        const res = await exportEpubBlob(targetNums);
         triggerDownload(res.blob, res.filename);
-        setExportStatus(`Downloaded ${res.filename} (${(res.bytes.length / 1024).toFixed(1)} KB · ${res.vw} × ${res.vh} px · Fixed-Layout RTL EPUB3).`);
+        setExportStatus(`Downloaded ${res.filename} (${(res.bytes.length / 1024).toFixed(1)} KB · ${res.vw} × ${res.vh} px · ${targetNums.length} pages · Fixed-Layout RTL EPUB3).`);
       } catch (err) {
         setExportStatus(`EPUB export failed: ${err.message}`, true);
       } finally {
@@ -2291,9 +2553,9 @@
       }
       pdfBtn.textContent = pdfBackendEngine ? "Export PDF" : "Print PDF (Browser)";
       if (pdfBackendEngine === "chromium") {
-        pdfBtn.title = "Export exact-size vector PDF matching this HTML preview (Pages 1–3 & 50–51, Headless Chromium)";
+        pdfBtn.title = "Export exact-size vector PDF matching this HTML preview (Headless Chromium)";
       } else if (pdfBackendEngine === "typst") {
-        pdfBtn.title = "Compile & download exact-size live Typst vector PDF (Pages 1–3 & 50–51)";
+        pdfBtn.title = "Compile & download exact-size live Typst vector PDF";
       } else {
         pdfBtn.title = "Browser Print-to-PDF fallback (run uv run --with pypdf python3 prototype/serve.py for 1-click exact-size vector PDF)";
       }
@@ -2301,21 +2563,50 @@
 
     window.__mushafExportHelpers = {
       buildTypstConfig,
-      buildAllThreeFittedSheets,
-      preparePrintExport,
+      buildFittedSheetsForPages,
+      preparePrintExportForPages,
+      clearPrintPages,
       applyConfigAndPreparePrint,
       exportEpubBlob,
+      loadPage,
+      filterArabic,
     };
 
     function wireControls() {
       document.getElementById("export-pdf-btn").addEventListener("click", handleExportPdf);
       document.getElementById("export-epub-btn").addEventListener("click", handleExportEpub);
-      document.querySelectorAll("[data-view]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          state.view = btn.dataset.view;
-          document.querySelectorAll("[data-view]").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
-          renderNow();
-        });
+
+      document.getElementById("mode-single-btn").addEventListener("click", () => {
+        state.layoutMode = "single";
+        renderNow();
+      });
+      document.getElementById("mode-spread-btn").addEventListener("click", () => {
+        state.layoutMode = "spread";
+        renderNow();
+      });
+
+      document.getElementById("prev-page-btn").addEventListener("click", () => {
+        const step = state.layoutMode === "spread" ? 2 : 1;
+        goToPage(getVisiblePageNumbers()[0] - step);
+      });
+      document.getElementById("next-page-btn").addEventListener("click", () => {
+        const step = state.layoutMode === "spread" ? 2 : 1;
+        goToPage(getVisiblePageNumbers()[0] + step);
+      });
+      document.getElementById("page-input").addEventListener("change", (e) => goToPage(e.target.value));
+      document.getElementById("surah-jump").addEventListener("change", (e) => goToPage(e.target.value));
+      document.getElementById("juz-jump").addEventListener("change", (e) => goToPage(e.target.value));
+      document.getElementById("export-scope").addEventListener("change", (e) => { state.exportScope = e.target.value; });
+
+      document.addEventListener("keydown", (e) => {
+        const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : "";
+        if (tag === "input" || tag === "select" || tag === "textarea") return;
+        const step = state.layoutMode === "spread" ? 2 : 1;
+        if (e.key === "ArrowLeft") {
+          goToPage(getVisiblePageNumbers()[0] + step); // RTL advance
+        } else if (e.key === "ArrowRight") {
+          goToPage(getVisiblePageNumbers()[0] - step); // RTL back
+        }
       });
 
       const presetSel = document.getElementById("preset-select");

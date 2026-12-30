@@ -118,9 +118,11 @@
   ),
 )
 
-// Unicode diacritic/waqf stripping for study modes (preserves QUL U+F500..U+F61E ayah medallions & U+06DF)
-#let waqf-re = regex("[\u{0614}\u{0615}\u{0617}\u{06D6}-\u{06DC}\u{06E0}-\u{06E4}\u{06E7}-\u{06E8}\u{06EA}-\u{06ED}\u{F620}-\u{F8FF}]")
-#let harakat-re = regex("[\u{0610}-\u{061A}\u{064B}-\u{065F}\u{0670}\u{06D6}-\u{06DC}\u{06E0}-\u{06E4}\u{06E7}-\u{06E8}\u{06EA}-\u{06ED}\u{F620}-\u{F8FF}]")
+// Unicode diacritic/waqf stripping for study modes (preserves all QUL ayah medallions U+F500..U+F61E,
+// U+F631..U+F63D, U+F681..U+F693, U+06DF, and letter/word PUAs U+F61F, F64B, F653, F657, F658, F65E, F664..F669)
+#let anno-pua = "\u{F63E}\u{F64A}\u{F64C}-\u{F652}\u{F654}\u{F65B}\u{F65D}\u{F662}\u{F663}\u{F66A}\u{F66B}\u{F66D}\u{F68F}\u{F697}\u{F699}"
+#let waqf-re = regex("[\u{0614}\u{0615}\u{0617}\u{06D6}-\u{06DC}\u{06E0}-\u{06E4}\u{06E7}-\u{06E8}\u{06EA}-\u{06ED}" + anno-pua + "]")
+#let harakat-re = regex("[\u{0610}-\u{061A}\u{064B}-\u{065F}\u{0670}\u{06D6}-\u{06DC}\u{06E0}-\u{06E4}\u{06E7}-\u{06E8}\u{06EA}-\u{06ED}" + anno-pua + "]")
 
 // Strip space immediately before the 19 GPOS-positioned waqf marks (patched font positions them directly)
 #let waqf-pre-space-re = regex("\s+([\u{0610}\u{0614}\u{0615}\u{0617}\u{065A}\u{06D6}-\u{06DB}\u{06E0}\u{06E3}\u{06E5}\u{06E6}\u{06E9}-\u{06EC}])")
@@ -257,6 +259,7 @@
         is-blank: w.at("is_blank_end", default: false),
         ruku: w.at("ends_ruku", default: false),
         waqf-lazim: w.at("has_waqf_lazim", default: false),
+        embedded-cap: w.at("has_embedded_cap", default: false),
       ))
       i += 1
     } else {
@@ -272,6 +275,7 @@
           is-blank: ew.at("is_blank_end", default: false),
           ruku: ew.at("ends_ruku", default: false),
           waqf-lazim: ew.at("has_waqf_lazim", default: false),
+          embedded-cap: ew.at("has_embedded_cap", default: false),
         ))
         i += 2
       } else {
@@ -284,7 +288,7 @@
 }
 
 #let render-end-token(c, sz) = {
-  let show-cap = diacritics-mode == "full"
+  let show-cap = diacritics-mode == "full" and not c.at("embedded-cap", default: false)
   if use-native-qul {
     box(baseline: 0pt)[
       #text(font: font-family, size: sz, fill: col-ink, dir: rtl, lang: "ar", c.end-qul)
@@ -504,9 +508,10 @@
   let hdr-digit-font = font-family
 
   // Precompute vertical line geometry so scaled interior & unscaled side-margin markers share anchors
-  let slot-h-ref = if is-opening { (text-h * 0.45) / pg.total_lines } else { text-h / pg.total_lines }
+  let grid-lines = pg.at("grid_lines", default: if is-opening { pg.total_lines } else { 15 })
+  let slot-h-ref = if is-opening { (text-h * 0.45) / pg.total_lines } else { text-h / grid-lines }
   let lines-area-h = if is-opening { text-h * 0.45 * line-tightness } else { calc.min(text-h, text-h * line-tightness) }
-  let actual-slot-h = lines-area-h / pg.total_lines
+  let actual-slot-h = if is-opening { lines-area-h / pg.total_lines } else { lines-area-h / grid-lines }
   let basmalah-h = if is-opening { text-h * 0.145 } else { 0pt }
   let surah-h = if is-opening { (text-h - lines-area-h - basmalah-h) * 0.78 } else { 0pt }
   let lines-y0 = if is-opening { text-y + surah-h + basmalah-h } else { text-y + (text-h - lines-area-h) / 2 }
@@ -811,7 +816,7 @@
                 fit-single-line-text(filter-arabic(ln.at(text-field, default: ln.text_standard)), font-family, active-text-w * 0.94, page-sz * 0.92)
               }
             )))
-            if show-line-rules and li < pg.total_lines - 1 {
+            if show-line-rules and (pg.at("layout_kind", default: "body") == "final" or li < pg.total_lines - 1) {
               place(top + left, dx: rule-x, dy: ly + actual-slot-h,
                 line(length: rule-w, stroke: 0.45pt + col-rule)
               )
@@ -830,7 +835,7 @@
                 min-scale-x: min-scale-x,
               )
             )
-            if show-line-rules and li < pg.total_lines - 1 {
+            if show-line-rules and (pg.at("layout_kind", default: "body") == "final" or li < pg.total_lines - 1) {
               place(top + left, dx: rule-x, dy: ly + actual-slot-h,
                 line(length: rule-w, stroke: 0.45pt + col-rule)
               )
@@ -857,10 +862,33 @@
     let ann-sz = calc.min(clamp-len(phys-fw * 0.052, 5.0pt, ann-max-pt), calc.max(4.5pt, phys-side-pad * 0.85))
     let outer-strip-x = if pg.side == "right" { phys-frame-x + phys-fw + 0.5mm * aspect-scale-x } else { phys-frame-x - phys-side-pad }
     let outer-strip-w = calc.max(2.0mm, phys-side-pad - 0.5mm * aspect-scale-x)
+    // Vertical collision-avoidance pass across annotations
+    let placed-anns = ()
+    let min-y = frame-y + ann-sz * 0.5
+    let max-y = frame-y + fh - ann-sz * 0.5
+    let ann-gap = ann-sz * 0.45
+    let prev-bottom = -9999pt
     for ann in pg.margin_annotations {
-      let ay = lines-y0 + (ann.line_anchor - 1.0) * actual-slot-h
+      let desired-y = lines-y0 + (ann.line_anchor - 1.0) * actual-slot-h
+      let est-h = if ann.type == "ruku" {
+        ann-sz * 4.8
+      } else if ann.type == "sajdah" {
+        let lbl = if ann.at("subtext", default: none) != none { ann.text + " (" + ann.subtext + ")" } else { ann.text }
+        calc.max(ann-sz * 2.4, lbl.clusters().len() * ann-sz * 0.56)
+      } else {
+        let lbl = ann.at("note", default: ann.at("text", default: ""))
+        calc.max(ann-sz * 2.4, lbl.clusters().len() * ann-sz * 0.56)
+      }
+      let y = if prev-bottom > -9000pt { calc.max(desired-y, prev-bottom + ann-gap + est-h / 2) } else { desired-y }
+      y = calc.max(min-y + est-h / 2, calc.min(max-y - est-h / 2, y))
+      placed-anns.push((ann: ann, y: y))
+      prev-bottom = y + est-h / 2
+    }
+    for pa in placed-anns {
+      let ann = pa.ann
+      let ay = pa.y
       if is-opening {
-        if ann.type == "manzil" or ann.type == "juz" {
+        if ann.type == "manzil" or ann.type == "juz" or ann.type == "hizb_quarter" {
           place(top + left, dx: outer-strip-x, dy: ay - 14mm,
             box(width: outer-strip-w, height: 28mm,
               align(center + horizon, rotate(-90deg, reflow: true,
@@ -891,6 +919,23 @@
           place(top + left, dx: outer-strip-x, dy: ay - 10mm,
             box(width: outer-strip-w, height: 20mm,
               align(center + horizon, ruku-stamp(ann.ruku_tiers, ann-sz * 0.85))
+            )
+          )
+        } else if ann.type == "sajdah" {
+          let lbl = if ann.at("subtext", default: none) != none { ann.text + " (" + ann.subtext + ")" } else { ann.text }
+          place(top + left, dx: outer-strip-x, dy: ay - 14mm,
+            box(width: outer-strip-w, height: 28mm,
+              align(center + horizon, rotate(-90deg, reflow: true,
+                text(font: hdr-digit-font, size: ann-sz * 0.88, weight: "bold", fill: col-ink, dir: rtl, lang: "ar", lbl)
+              ))
+            )
+          )
+        } else if ann.type == "manzil" or ann.type == "juz" or ann.type == "hizb_quarter" {
+          place(top + left, dx: outer-strip-x, dy: ay - 14mm,
+            box(width: outer-strip-w, height: 28mm,
+              align(center + horizon, rotate(-90deg, reflow: true,
+                text(font: hdr-digit-font, size: ann-sz, fill: col-muted, dir: rtl, lang: "ar", eastern-to-urdu(ann.text))
+              ))
             )
           )
         } else if ann.type == "waqf_note" {

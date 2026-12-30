@@ -1,0 +1,2256 @@
+{
+  "schema_version": "1.0.0",
+  "edition_id": "indopak-15-hafezi-qudratullah",
+  "title": "15-Line Hafezi Qur'an (QUL Qudratullah)",
+  "direction": "rtl",
+  "total_pages": 610,
+  "lines_per_page": 15,
+  "generated_at_utc": "2026-12-30T18:21:35Z",
+  "source": "QUL Indopak 15 lines - Qudratullah (610 pages, 15 lines/page)",
+  "attribution": "Quranic layout, word data & IndoPak Nastaleeq Waqf Lazim font provided by Quranic Universal Library (QUL) by Tarteel AI / Quran Foundation. Structural metadata cross-verified against Tanzil Project v1.0 (CC BY 3.0) and Quran Foundation API v4.",
+  "default_font_id": "indopak-nastaleeq",
+  "fonts": [
+    {
+      "id": "indopak-nastaleeq",
+      "label": "IndoPak Nastaleeq (QUL Default)",
+      "family": "AlQuran IndoPak by QuranWBW",
+      "file": "indopak-nastaleeq-waqf-lazim.ttf",
+      "woff2": "indopak-nastaleeq-waqf-lazim.woff2",
+      "text_field": "text_qul",
+      "use_native_qul_glyphs": true
+    }
+  ],
+  "counts": {
+    "pages": 610,
+    "surahs": 114,
+    "ayahs": 6236,
+    "juzs": 30,
+    "juz_quarters": 120,
+    "manzils": 7,
+    "rukus_hafezi": 558,
+    "rukus_tanzil": 556,
+    "sajdahs": 15,
+    "sajdahs_hanafi_wajib": 14,
+    "sajdahs_shafii_only": 1
+  },
+  "surahs": [
+    {
+      "surah_number": 1,
+      "name_arabic": "الفاتحة",
+      "name_simple": "Al-Fatihah",
+      "start_page": 1,
+      "verses_count": 7,
+      "rukus_hafezi": 1,
+      "juz_number": 1
+    },
+    {
+      "surah_number": 2,
+      "name_arabic": "البقرة",
+      "name_simple": "Al-Baqarah",
+      "start_page": 2,
+      "verses_count": 286,
+      "rukus_hafezi": 40,
+      "juz_number": 1
+    },
+    {
+      "surah_number": 3,
+      "name_arabic": "آل عمران",
+      "name_simple": "Ali 'Imran",
+      "start_page": 50,
+      "verses_count": 200,
+      "rukus_hafezi": 20,
+      "juz_number": 3
+    },
+    {
+      "surah_number": 4,
+      "name_arabic": "النساء",
+      "name_simple": "An-Nisa",
+      "start_page": 77,
+      "verses_count": 176,
+      "rukus_hafezi": 24,
+      "juz_number": 4
+    },
+    {
+      "surah_number": 5,
+      "name_arabic": "المائدة",
+      "name_simple": "Al-Ma'idah",
+      "start_page": 106,
+      "verses_count": 120,
+      "rukus_hafezi": 16,
+      "juz_number": 6
+    },
+    {
+      "surah_number": 6,
+      "name_arabic": "الأنعام",
+      "name_simple": "Al-An'am",
+      "start_page": 128,
+      "verses_count": 165,
+      "rukus_hafezi": 20,
+      "juz_number": 7
+    },
+    {
+      "surah_number": 7,
+      "name_arabic": "الأعراف",
+      "name_simple": "Al-A'raf",
+      "start_page": 151,
+      "verses_count": 206,
+      "rukus_hafezi": 24,
+      "juz_number": 8
+    },
+    {
+      "surah_number": 8,
+      "name_arabic": "الأنفال",
+      "name_simple": "Al-Anfal",
+      "start_page": 177,
+      "verses_count": 75,
+      "rukus_hafezi": 10,
+      "juz_number": 9
+    },
+    {
+      "surah_number": 9,
+      "name_arabic": "التوبة",
+      "name_simple": "At-Tawbah",
+      "start_page": 187,
+      "verses_count": 129,
+      "rukus_hafezi": 16,
+      "juz_number": 10
+    },
+    {
+      "surah_number": 10,
+      "name_arabic": "يونس",
+      "name_simple": "Yunus",
+      "start_page": 208,
+      "verses_count": 109,
+      "rukus_hafezi": 11,
+      "juz_number": 11
+    },
+    {
+      "surah_number": 11,
+      "name_arabic": "هود",
+      "name_simple": "Hud",
+      "start_page": 221,
+      "verses_count": 123,
+      "rukus_hafezi": 10,
+      "juz_number": 11
+    },
+    {
+      "surah_number": 12,
+      "name_arabic": "يوسف",
+      "name_simple": "Yusuf",
+      "start_page": 235,
+      "verses_count": 111,
+      "rukus_hafezi": 12,
+      "juz_number": 12
+    },
+    {
+      "surah_number": 13,
+      "name_arabic": "الرعد",
+      "name_simple": "Ar-Ra'd",
+      "start_page": 249,
+      "verses_count": 43,
+      "rukus_hafezi": 6,
+      "juz_number": 13
+    },
+    {
+      "surah_number": 14,
+      "name_arabic": "ابراهيم",
+      "name_simple": "Ibrahim",
+      "start_page": 255,
+      "verses_count": 52,
+      "rukus_hafezi": 7,
+      "juz_number": 13
+    },
+    {
+      "surah_number": 15,
+      "name_arabic": "الحجر",
+      "name_simple": "Al-Hijr",
+      "start_page": 261,
+      "verses_count": 99,
+      "rukus_hafezi": 6,
+      "juz_number": 13
+    },
+    {
+      "surah_number": 16,
+      "name_arabic": "النحل",
+      "name_simple": "An-Nahl",
+      "start_page": 267,
+      "verses_count": 128,
+      "rukus_hafezi": 16,
+      "juz_number": 14
+    },
+    {
+      "surah_number": 17,
+      "name_arabic": "الإسراء",
+      "name_simple": "Al-Isra",
+      "start_page": 282,
+      "verses_count": 111,
+      "rukus_hafezi": 12,
+      "juz_number": 15
+    },
+    {
+      "surah_number": 18,
+      "name_arabic": "الكهف",
+      "name_simple": "Al-Kahf",
+      "start_page": 293,
+      "verses_count": 110,
+      "rukus_hafezi": 12,
+      "juz_number": 15
+    },
+    {
+      "surah_number": 19,
+      "name_arabic": "مريم",
+      "name_simple": "Maryam",
+      "start_page": 305,
+      "verses_count": 98,
+      "rukus_hafezi": 6,
+      "juz_number": 16
+    },
+    {
+      "surah_number": 20,
+      "name_arabic": "طه",
+      "name_simple": "Taha",
+      "start_page": 312,
+      "verses_count": 135,
+      "rukus_hafezi": 8,
+      "juz_number": 16
+    },
+    {
+      "surah_number": 21,
+      "name_arabic": "الأنبياء",
+      "name_simple": "Al-Anbya",
+      "start_page": 322,
+      "verses_count": 112,
+      "rukus_hafezi": 7,
+      "juz_number": 17
+    },
+    {
+      "surah_number": 22,
+      "name_arabic": "الحج",
+      "name_simple": "Al-Hajj",
+      "start_page": 331,
+      "verses_count": 78,
+      "rukus_hafezi": 10,
+      "juz_number": 17
+    },
+    {
+      "surah_number": 23,
+      "name_arabic": "المؤمنون",
+      "name_simple": "Al-Mu'minun",
+      "start_page": 342,
+      "verses_count": 118,
+      "rukus_hafezi": 6,
+      "juz_number": 18
+    },
+    {
+      "surah_number": 24,
+      "name_arabic": "النور",
+      "name_simple": "An-Nur",
+      "start_page": 350,
+      "verses_count": 64,
+      "rukus_hafezi": 9,
+      "juz_number": 18
+    },
+    {
+      "surah_number": 25,
+      "name_arabic": "الفرقان",
+      "name_simple": "Al-Furqan",
+      "start_page": 359,
+      "verses_count": 77,
+      "rukus_hafezi": 6,
+      "juz_number": 18
+    },
+    {
+      "surah_number": 26,
+      "name_arabic": "الشعراء",
+      "name_simple": "Ash-Shu'ara",
+      "start_page": 366,
+      "verses_count": 227,
+      "rukus_hafezi": 11,
+      "juz_number": 19
+    },
+    {
+      "surah_number": 27,
+      "name_arabic": "النمل",
+      "name_simple": "An-Naml",
+      "start_page": 376,
+      "verses_count": 93,
+      "rukus_hafezi": 7,
+      "juz_number": 19
+    },
+    {
+      "surah_number": 28,
+      "name_arabic": "القصص",
+      "name_simple": "Al-Qasas",
+      "start_page": 385,
+      "verses_count": 88,
+      "rukus_hafezi": 9,
+      "juz_number": 20
+    },
+    {
+      "surah_number": 29,
+      "name_arabic": "العنكبوت",
+      "name_simple": "Al-'Ankabut",
+      "start_page": 396,
+      "verses_count": 69,
+      "rukus_hafezi": 7,
+      "juz_number": 20
+    },
+    {
+      "surah_number": 30,
+      "name_arabic": "الروم",
+      "name_simple": "Ar-Rum",
+      "start_page": 404,
+      "verses_count": 60,
+      "rukus_hafezi": 6,
+      "juz_number": 21
+    },
+    {
+      "surah_number": 31,
+      "name_arabic": "لقمان",
+      "name_simple": "Luqman",
+      "start_page": 411,
+      "verses_count": 34,
+      "rukus_hafezi": 4,
+      "juz_number": 21
+    },
+    {
+      "surah_number": 32,
+      "name_arabic": "السجدة",
+      "name_simple": "As-Sajdah",
+      "start_page": 415,
+      "verses_count": 30,
+      "rukus_hafezi": 3,
+      "juz_number": 21
+    },
+    {
+      "surah_number": 33,
+      "name_arabic": "الأحزاب",
+      "name_simple": "Al-Ahzab",
+      "start_page": 418,
+      "verses_count": 73,
+      "rukus_hafezi": 9,
+      "juz_number": 21
+    },
+    {
+      "surah_number": 34,
+      "name_arabic": "سبإ",
+      "name_simple": "Saba",
+      "start_page": 428,
+      "verses_count": 54,
+      "rukus_hafezi": 6,
+      "juz_number": 22
+    },
+    {
+      "surah_number": 35,
+      "name_arabic": "فاطر",
+      "name_simple": "Fatir",
+      "start_page": 434,
+      "verses_count": 45,
+      "rukus_hafezi": 5,
+      "juz_number": 22
+    },
+    {
+      "surah_number": 36,
+      "name_arabic": "يس",
+      "name_simple": "Ya-Sin",
+      "start_page": 440,
+      "verses_count": 83,
+      "rukus_hafezi": 5,
+      "juz_number": 22
+    },
+    {
+      "surah_number": 37,
+      "name_arabic": "الصافات",
+      "name_simple": "As-Saffat",
+      "start_page": 445,
+      "verses_count": 182,
+      "rukus_hafezi": 5,
+      "juz_number": 23
+    },
+    {
+      "surah_number": 38,
+      "name_arabic": "ص",
+      "name_simple": "Sad",
+      "start_page": 452,
+      "verses_count": 88,
+      "rukus_hafezi": 5,
+      "juz_number": 23
+    },
+    {
+      "surah_number": 39,
+      "name_arabic": "الزمر",
+      "name_simple": "Az-Zumar",
+      "start_page": 458,
+      "verses_count": 75,
+      "rukus_hafezi": 8,
+      "juz_number": 23
+    },
+    {
+      "surah_number": 40,
+      "name_arabic": "غافر",
+      "name_simple": "Ghafir",
+      "start_page": 467,
+      "verses_count": 85,
+      "rukus_hafezi": 9,
+      "juz_number": 24
+    },
+    {
+      "surah_number": 41,
+      "name_arabic": "فصلت",
+      "name_simple": "Fussilat",
+      "start_page": 477,
+      "verses_count": 54,
+      "rukus_hafezi": 6,
+      "juz_number": 24
+    },
+    {
+      "surah_number": 42,
+      "name_arabic": "الشورى",
+      "name_simple": "Ash-Shuraa",
+      "start_page": 483,
+      "verses_count": 53,
+      "rukus_hafezi": 5,
+      "juz_number": 25
+    },
+    {
+      "surah_number": 43,
+      "name_arabic": "الزخرف",
+      "name_simple": "Az-Zukhruf",
+      "start_page": 489,
+      "verses_count": 89,
+      "rukus_hafezi": 7,
+      "juz_number": 25
+    },
+    {
+      "surah_number": 44,
+      "name_arabic": "الدخان",
+      "name_simple": "Ad-Dukhan",
+      "start_page": 495,
+      "verses_count": 59,
+      "rukus_hafezi": 3,
+      "juz_number": 25
+    },
+    {
+      "surah_number": 45,
+      "name_arabic": "الجاثية",
+      "name_simple": "Al-Jathiyah",
+      "start_page": 498,
+      "verses_count": 37,
+      "rukus_hafezi": 4,
+      "juz_number": 25
+    },
+    {
+      "surah_number": 46,
+      "name_arabic": "الأحقاف",
+      "name_simple": "Al-Ahqaf",
+      "start_page": 502,
+      "verses_count": 35,
+      "rukus_hafezi": 4,
+      "juz_number": 26
+    },
+    {
+      "surah_number": 47,
+      "name_arabic": "محمد",
+      "name_simple": "Muhammad",
+      "start_page": 506,
+      "verses_count": 38,
+      "rukus_hafezi": 4,
+      "juz_number": 26
+    },
+    {
+      "surah_number": 48,
+      "name_arabic": "الفتح",
+      "name_simple": "Al-Fath",
+      "start_page": 511,
+      "verses_count": 29,
+      "rukus_hafezi": 4,
+      "juz_number": 26
+    },
+    {
+      "surah_number": 49,
+      "name_arabic": "الحجرات",
+      "name_simple": "Al-Hujurat",
+      "start_page": 515,
+      "verses_count": 18,
+      "rukus_hafezi": 2,
+      "juz_number": 26
+    },
+    {
+      "surah_number": 50,
+      "name_arabic": "ق",
+      "name_simple": "Qaf",
+      "start_page": 518,
+      "verses_count": 45,
+      "rukus_hafezi": 3,
+      "juz_number": 26
+    },
+    {
+      "surah_number": 51,
+      "name_arabic": "الذاريات",
+      "name_simple": "Adh-Dhariyat",
+      "start_page": 520,
+      "verses_count": 60,
+      "rukus_hafezi": 3,
+      "juz_number": 26
+    },
+    {
+      "surah_number": 52,
+      "name_arabic": "الطور",
+      "name_simple": "At-Tur",
+      "start_page": 523,
+      "verses_count": 49,
+      "rukus_hafezi": 2,
+      "juz_number": 27
+    },
+    {
+      "surah_number": 53,
+      "name_arabic": "النجم",
+      "name_simple": "An-Najm",
+      "start_page": 526,
+      "verses_count": 62,
+      "rukus_hafezi": 3,
+      "juz_number": 27
+    },
+    {
+      "surah_number": 54,
+      "name_arabic": "القمر",
+      "name_simple": "Al-Qamar",
+      "start_page": 528,
+      "verses_count": 55,
+      "rukus_hafezi": 3,
+      "juz_number": 27
+    },
+    {
+      "surah_number": 55,
+      "name_arabic": "الرحمن",
+      "name_simple": "Ar-Rahman",
+      "start_page": 531,
+      "verses_count": 78,
+      "rukus_hafezi": 3,
+      "juz_number": 27
+    },
+    {
+      "surah_number": 56,
+      "name_arabic": "الواقعة",
+      "name_simple": "Al-Waqi'ah",
+      "start_page": 534,
+      "verses_count": 96,
+      "rukus_hafezi": 3,
+      "juz_number": 27
+    },
+    {
+      "surah_number": 57,
+      "name_arabic": "الحديد",
+      "name_simple": "Al-Hadid",
+      "start_page": 537,
+      "verses_count": 29,
+      "rukus_hafezi": 4,
+      "juz_number": 27
+    },
+    {
+      "surah_number": 58,
+      "name_arabic": "المجادلة",
+      "name_simple": "Al-Mujadila",
+      "start_page": 542,
+      "verses_count": 22,
+      "rukus_hafezi": 3,
+      "juz_number": 28
+    },
+    {
+      "surah_number": 59,
+      "name_arabic": "الحشر",
+      "name_simple": "Al-Hashr",
+      "start_page": 545,
+      "verses_count": 24,
+      "rukus_hafezi": 3,
+      "juz_number": 28
+    },
+    {
+      "surah_number": 60,
+      "name_arabic": "الممتحنة",
+      "name_simple": "Al-Mumtahanah",
+      "start_page": 549,
+      "verses_count": 13,
+      "rukus_hafezi": 2,
+      "juz_number": 28
+    },
+    {
+      "surah_number": 61,
+      "name_arabic": "الصف",
+      "name_simple": "As-Saf",
+      "start_page": 551,
+      "verses_count": 14,
+      "rukus_hafezi": 2,
+      "juz_number": 28
+    },
+    {
+      "surah_number": 62,
+      "name_arabic": "الجمعة",
+      "name_simple": "Al-Jumu'ah",
+      "start_page": 553,
+      "verses_count": 11,
+      "rukus_hafezi": 2,
+      "juz_number": 28
+    },
+    {
+      "surah_number": 63,
+      "name_arabic": "المنافقون",
+      "name_simple": "Al-Munafiqun",
+      "start_page": 554,
+      "verses_count": 11,
+      "rukus_hafezi": 2,
+      "juz_number": 28
+    },
+    {
+      "surah_number": 64,
+      "name_arabic": "التغابن",
+      "name_simple": "At-Taghabun",
+      "start_page": 556,
+      "verses_count": 18,
+      "rukus_hafezi": 2,
+      "juz_number": 28
+    },
+    {
+      "surah_number": 65,
+      "name_arabic": "الطلاق",
+      "name_simple": "At-Talaq",
+      "start_page": 558,
+      "verses_count": 12,
+      "rukus_hafezi": 2,
+      "juz_number": 28
+    },
+    {
+      "surah_number": 66,
+      "name_arabic": "التحريم",
+      "name_simple": "At-Tahrim",
+      "start_page": 560,
+      "verses_count": 12,
+      "rukus_hafezi": 2,
+      "juz_number": 28
+    },
+    {
+      "surah_number": 67,
+      "name_arabic": "الملك",
+      "name_simple": "Al-Mulk",
+      "start_page": 562,
+      "verses_count": 30,
+      "rukus_hafezi": 2,
+      "juz_number": 29
+    },
+    {
+      "surah_number": 68,
+      "name_arabic": "القلم",
+      "name_simple": "Al-Qalam",
+      "start_page": 564,
+      "verses_count": 52,
+      "rukus_hafezi": 2,
+      "juz_number": 29
+    },
+    {
+      "surah_number": 69,
+      "name_arabic": "الحاقة",
+      "name_simple": "Al-Haqqah",
+      "start_page": 567,
+      "verses_count": 52,
+      "rukus_hafezi": 2,
+      "juz_number": 29
+    },
+    {
+      "surah_number": 70,
+      "name_arabic": "المعارج",
+      "name_simple": "Al-Ma'arij",
+      "start_page": 569,
+      "verses_count": 44,
+      "rukus_hafezi": 2,
+      "juz_number": 29
+    },
+    {
+      "surah_number": 71,
+      "name_arabic": "نوح",
+      "name_simple": "Nuh",
+      "start_page": 571,
+      "verses_count": 28,
+      "rukus_hafezi": 2,
+      "juz_number": 29
+    },
+    {
+      "surah_number": 72,
+      "name_arabic": "الجن",
+      "name_simple": "Al-Jinn",
+      "start_page": 573,
+      "verses_count": 28,
+      "rukus_hafezi": 2,
+      "juz_number": 29
+    },
+    {
+      "surah_number": 73,
+      "name_arabic": "المزمل",
+      "name_simple": "Al-Muzzammil",
+      "start_page": 576,
+      "verses_count": 20,
+      "rukus_hafezi": 2,
+      "juz_number": 29
+    },
+    {
+      "surah_number": 74,
+      "name_arabic": "المدثر",
+      "name_simple": "Al-Muddaththir",
+      "start_page": 578,
+      "verses_count": 56,
+      "rukus_hafezi": 2,
+      "juz_number": 29
+    },
+    {
+      "surah_number": 75,
+      "name_arabic": "القيامة",
+      "name_simple": "Al-Qiyamah",
+      "start_page": 580,
+      "verses_count": 40,
+      "rukus_hafezi": 2,
+      "juz_number": 29
+    },
+    {
+      "surah_number": 76,
+      "name_arabic": "الانسان",
+      "name_simple": "Al-Insan",
+      "start_page": 582,
+      "verses_count": 31,
+      "rukus_hafezi": 2,
+      "juz_number": 29
+    },
+    {
+      "surah_number": 77,
+      "name_arabic": "المرسلات",
+      "name_simple": "Al-Mursalat",
+      "start_page": 584,
+      "verses_count": 50,
+      "rukus_hafezi": 2,
+      "juz_number": 29
+    },
+    {
+      "surah_number": 78,
+      "name_arabic": "النبإ",
+      "name_simple": "An-Naba",
+      "start_page": 586,
+      "verses_count": 40,
+      "rukus_hafezi": 2,
+      "juz_number": 30
+    },
+    {
+      "surah_number": 79,
+      "name_arabic": "النازعات",
+      "name_simple": "An-Nazi'at",
+      "start_page": 587,
+      "verses_count": 46,
+      "rukus_hafezi": 2,
+      "juz_number": 30
+    },
+    {
+      "surah_number": 80,
+      "name_arabic": "عبس",
+      "name_simple": "'Abasa",
+      "start_page": 589,
+      "verses_count": 42,
+      "rukus_hafezi": 1,
+      "juz_number": 30
+    },
+    {
+      "surah_number": 81,
+      "name_arabic": "التكوير",
+      "name_simple": "At-Takwir",
+      "start_page": 590,
+      "verses_count": 29,
+      "rukus_hafezi": 1,
+      "juz_number": 30
+    },
+    {
+      "surah_number": 82,
+      "name_arabic": "الإنفطار",
+      "name_simple": "Al-Infitar",
+      "start_page": 591,
+      "verses_count": 19,
+      "rukus_hafezi": 1,
+      "juz_number": 30
+    },
+    {
+      "surah_number": 83,
+      "name_arabic": "المطففين",
+      "name_simple": "Al-Mutaffifin",
+      "start_page": 592,
+      "verses_count": 36,
+      "rukus_hafezi": 1,
+      "juz_number": 30
+    },
+    {
+      "surah_number": 84,
+      "name_arabic": "الإنشقاق",
+      "name_simple": "Al-Inshiqaq",
+      "start_page": 594,
+      "verses_count": 25,
+      "rukus_hafezi": 1,
+      "juz_number": 30
+    },
+    {
+      "surah_number": 85,
+      "name_arabic": "البروج",
+      "name_simple": "Al-Buruj",
+      "start_page": 595,
+      "verses_count": 22,
+      "rukus_hafezi": 1,
+      "juz_number": 30
+    },
+    {
+      "surah_number": 86,
+      "name_arabic": "الطارق",
+      "name_simple": "At-Tariq",
+      "start_page": 596,
+      "verses_count": 17,
+      "rukus_hafezi": 1,
+      "juz_number": 30
+    },
+    {
+      "surah_number": 87,
+      "name_arabic": "الأعلى",
+      "name_simple": "Al-A'la",
+      "start_page": 597,
+      "verses_count": 19,
+      "rukus_hafezi": 1,
+      "juz_number": 30
+    },
+    {
+      "surah_number": 88,
+      "name_arabic": "الغاشية",
+      "name_simple": "Al-Ghashiyah",
+      "start_page": 597,
+      "verses_count": 26,
+      "rukus_hafezi": 1,
+      "juz_number": 30
+    },
+    {
+      "surah_number": 89,
+      "name_arabic": "الفجر",
+      "name_simple": "Al-Fajr",
+      "start_page": 598,
+      "verses_count": 30,
+      "rukus_hafezi": 1,
+      "juz_number": 30
+    },
+    {
+      "surah_number": 90,
+      "name_arabic": "البلد",
+      "name_simple": "Al-Balad",
+      "start_page": 600,
+      "verses_count": 20,
+      "rukus_hafezi": 1,
+      "juz_number": 30
+    },
+    {
+      "surah_number": 91,
+      "name_arabic": "الشمس",
+      "name_simple": "Ash-Shams",
+      "start_page": 600,
+      "verses_count": 15,
+      "rukus_hafezi": 1,
+      "juz_number": 30
+    },
+    {
+      "surah_number": 92,
+      "name_arabic": "الليل",
+      "name_simple": "Al-Layl",
+      "start_page": 601,
+      "verses_count": 21,
+      "rukus_hafezi": 1,
+      "juz_number": 30
+    },
+    {
+      "surah_number": 93,
+      "name_arabic": "الضحى",
+      "name_simple": "Ad-Duhaa",
+      "start_page": 602,
+      "verses_count": 11,
+      "rukus_hafezi": 1,
+      "juz_number": 30
+    },
+    {
+      "surah_number": 94,
+      "name_arabic": "الشرح",
+      "name_simple": "Ash-Sharh",
+      "start_page": 602,
+      "verses_count": 8,
+      "rukus_hafezi": 1,
+      "juz_number": 30
+    },
+    {
+      "surah_number": 95,
+      "name_arabic": "التين",
+      "name_simple": "At-Tin",
+      "start_page": 603,
+      "verses_count": 8,
+      "rukus_hafezi": 1,
+      "juz_number": 30
+    },
+    {
+      "surah_number": 96,
+      "name_arabic": "العلق",
+      "name_simple": "Al-'Alaq",
+      "start_page": 603,
+      "verses_count": 19,
+      "rukus_hafezi": 1,
+      "juz_number": 30
+    },
+    {
+      "surah_number": 97,
+      "name_arabic": "القدر",
+      "name_simple": "Al-Qadr",
+      "start_page": 604,
+      "verses_count": 5,
+      "rukus_hafezi": 1,
+      "juz_number": 30
+    },
+    {
+      "surah_number": 98,
+      "name_arabic": "البينة",
+      "name_simple": "Al-Bayyinah",
+      "start_page": 604,
+      "verses_count": 8,
+      "rukus_hafezi": 1,
+      "juz_number": 30
+    },
+    {
+      "surah_number": 99,
+      "name_arabic": "الزلزلة",
+      "name_simple": "Az-Zalzalah",
+      "start_page": 605,
+      "verses_count": 8,
+      "rukus_hafezi": 1,
+      "juz_number": 30
+    },
+    {
+      "surah_number": 100,
+      "name_arabic": "العاديات",
+      "name_simple": "Al-'Adiyat",
+      "start_page": 605,
+      "verses_count": 11,
+      "rukus_hafezi": 1,
+      "juz_number": 30
+    },
+    {
+      "surah_number": 101,
+      "name_arabic": "القارعة",
+      "name_simple": "Al-Qari'ah",
+      "start_page": 606,
+      "verses_count": 11,
+      "rukus_hafezi": 1,
+      "juz_number": 30
+    },
+    {
+      "surah_number": 102,
+      "name_arabic": "التكاثر",
+      "name_simple": "At-Takathur",
+      "start_page": 606,
+      "verses_count": 8,
+      "rukus_hafezi": 1,
+      "juz_number": 30
+    },
+    {
+      "surah_number": 103,
+      "name_arabic": "العصر",
+      "name_simple": "Al-'Asr",
+      "start_page": 607,
+      "verses_count": 3,
+      "rukus_hafezi": 1,
+      "juz_number": 30
+    },
+    {
+      "surah_number": 104,
+      "name_arabic": "الهمزة",
+      "name_simple": "Al-Humazah",
+      "start_page": 607,
+      "verses_count": 9,
+      "rukus_hafezi": 1,
+      "juz_number": 30
+    },
+    {
+      "surah_number": 105,
+      "name_arabic": "الفيل",
+      "name_simple": "Al-Fil",
+      "start_page": 607,
+      "verses_count": 5,
+      "rukus_hafezi": 1,
+      "juz_number": 30
+    },
+    {
+      "surah_number": 106,
+      "name_arabic": "قريش",
+      "name_simple": "Quraysh",
+      "start_page": 608,
+      "verses_count": 4,
+      "rukus_hafezi": 1,
+      "juz_number": 30
+    },
+    {
+      "surah_number": 107,
+      "name_arabic": "الماعون",
+      "name_simple": "Al-Ma'un",
+      "start_page": 608,
+      "verses_count": 7,
+      "rukus_hafezi": 1,
+      "juz_number": 30
+    },
+    {
+      "surah_number": 108,
+      "name_arabic": "الكوثر",
+      "name_simple": "Al-Kawthar",
+      "start_page": 608,
+      "verses_count": 3,
+      "rukus_hafezi": 1,
+      "juz_number": 30
+    },
+    {
+      "surah_number": 109,
+      "name_arabic": "الكافرون",
+      "name_simple": "Al-Kafirun",
+      "start_page": 608,
+      "verses_count": 6,
+      "rukus_hafezi": 1,
+      "juz_number": 30
+    },
+    {
+      "surah_number": 110,
+      "name_arabic": "النصر",
+      "name_simple": "An-Nasr",
+      "start_page": 609,
+      "verses_count": 3,
+      "rukus_hafezi": 1,
+      "juz_number": 30
+    },
+    {
+      "surah_number": 111,
+      "name_arabic": "المسد",
+      "name_simple": "Al-Masad",
+      "start_page": 609,
+      "verses_count": 5,
+      "rukus_hafezi": 1,
+      "juz_number": 30
+    },
+    {
+      "surah_number": 112,
+      "name_arabic": "الإخلاص",
+      "name_simple": "Al-Ikhlas",
+      "start_page": 609,
+      "verses_count": 4,
+      "rukus_hafezi": 1,
+      "juz_number": 30
+    },
+    {
+      "surah_number": 113,
+      "name_arabic": "الفلق",
+      "name_simple": "Al-Falaq",
+      "start_page": 610,
+      "verses_count": 5,
+      "rukus_hafezi": 1,
+      "juz_number": 30
+    },
+    {
+      "surah_number": 114,
+      "name_arabic": "الناس",
+      "name_simple": "An-Nas",
+      "start_page": 610,
+      "verses_count": 6,
+      "rukus_hafezi": 1,
+      "juz_number": 30
+    }
+  ],
+  "juzs": [
+    {
+      "juz_number": 1,
+      "name_header": "الٓمّٓ",
+      "name_translit": "Alif Lam Meem",
+      "start_page": 1,
+      "end_page": 21
+    },
+    {
+      "juz_number": 2,
+      "name_header": "سیقول",
+      "name_translit": "Sayaqul",
+      "start_page": 22,
+      "end_page": 41
+    },
+    {
+      "juz_number": 3,
+      "name_header": "تلك الرسل",
+      "name_translit": "Tilkar-Rusul",
+      "start_page": 42,
+      "end_page": 61
+    },
+    {
+      "juz_number": 4,
+      "name_header": "لن تنالوا",
+      "name_translit": "Lan Tanalu",
+      "start_page": 62,
+      "end_page": 81
+    },
+    {
+      "juz_number": 5,
+      "name_header": "والمحصنات",
+      "name_translit": "Wal-Muhsanat",
+      "start_page": 82,
+      "end_page": 101
+    },
+    {
+      "juz_number": 6,
+      "name_header": "لا یحب الله",
+      "name_translit": "La Yuhibbullah",
+      "start_page": 102,
+      "end_page": 121
+    },
+    {
+      "juz_number": 7,
+      "name_header": "واذا سمعوا",
+      "name_translit": "Wa Idha Sami'u",
+      "start_page": 122,
+      "end_page": 141
+    },
+    {
+      "juz_number": 8,
+      "name_header": "ولو اننا",
+      "name_translit": "Wa Law Annana",
+      "start_page": 142,
+      "end_page": 161
+    },
+    {
+      "juz_number": 9,
+      "name_header": "قال الملا",
+      "name_translit": "Qalal-Mala'u",
+      "start_page": 162,
+      "end_page": 181
+    },
+    {
+      "juz_number": 10,
+      "name_header": "واعلموا",
+      "name_translit": "Wa'lamu",
+      "start_page": 182,
+      "end_page": 201
+    },
+    {
+      "juz_number": 11,
+      "name_header": "یعتذرون",
+      "name_translit": "Ya'tadhirun",
+      "start_page": 202,
+      "end_page": 221
+    },
+    {
+      "juz_number": 12,
+      "name_header": "وما من دابة",
+      "name_translit": "Wa Ma Min Dabbah",
+      "start_page": 222,
+      "end_page": 241
+    },
+    {
+      "juz_number": 13,
+      "name_header": "وما ابرئ",
+      "name_translit": "Wa Ma Ubarri'u",
+      "start_page": 242,
+      "end_page": 261
+    },
+    {
+      "juz_number": 14,
+      "name_header": "ربما",
+      "name_translit": "Rubama",
+      "start_page": 262,
+      "end_page": 281
+    },
+    {
+      "juz_number": 15,
+      "name_header": "سبحان الذی",
+      "name_translit": "Subhanalladhi",
+      "start_page": 282,
+      "end_page": 301
+    },
+    {
+      "juz_number": 16,
+      "name_header": "قال الم",
+      "name_translit": "Qala Alam",
+      "start_page": 302,
+      "end_page": 321
+    },
+    {
+      "juz_number": 17,
+      "name_header": "اقترب",
+      "name_translit": "Iqtaraba",
+      "start_page": 322,
+      "end_page": 341
+    },
+    {
+      "juz_number": 18,
+      "name_header": "قد افلح",
+      "name_translit": "Qad Aflaha",
+      "start_page": 342,
+      "end_page": 361
+    },
+    {
+      "juz_number": 19,
+      "name_header": "وقال الذین",
+      "name_translit": "Wa Qalalladhina",
+      "start_page": 362,
+      "end_page": 381
+    },
+    {
+      "juz_number": 20,
+      "name_header": "امن خلق",
+      "name_translit": "Amman Khalaqa",
+      "start_page": 382,
+      "end_page": 401
+    },
+    {
+      "juz_number": 21,
+      "name_header": "اتل ما اوحی",
+      "name_translit": "Utlu Ma Uhiya",
+      "start_page": 402,
+      "end_page": 421
+    },
+    {
+      "juz_number": 22,
+      "name_header": "ومن یقنت",
+      "name_translit": "Wa Man Yaqnut",
+      "start_page": 422,
+      "end_page": 441
+    },
+    {
+      "juz_number": 23,
+      "name_header": "وما لی",
+      "name_translit": "Wa Mali",
+      "start_page": 442,
+      "end_page": 461
+    },
+    {
+      "juz_number": 24,
+      "name_header": "فمن اظلم",
+      "name_translit": "Faman Azlamu",
+      "start_page": 462,
+      "end_page": 481
+    },
+    {
+      "juz_number": 25,
+      "name_header": "الیه یرد",
+      "name_translit": "Ilayhi Yuraddu",
+      "start_page": 482,
+      "end_page": 501
+    },
+    {
+      "juz_number": 26,
+      "name_header": "حٰمٓ",
+      "name_translit": "Ha Meem",
+      "start_page": 502,
+      "end_page": 521
+    },
+    {
+      "juz_number": 27,
+      "name_header": "قال فما خطبکم",
+      "name_translit": "Qala Fama Khatbukum",
+      "start_page": 522,
+      "end_page": 541
+    },
+    {
+      "juz_number": 28,
+      "name_header": "قد سمع الله",
+      "name_translit": "Qad Sami'allah",
+      "start_page": 542,
+      "end_page": 561
+    },
+    {
+      "juz_number": 29,
+      "name_header": "تبارك الذی",
+      "name_translit": "Tabarakalladhi",
+      "start_page": 562,
+      "end_page": 585
+    },
+    {
+      "juz_number": 30,
+      "name_header": "عمّ",
+      "name_translit": "Amma",
+      "start_page": 586,
+      "end_page": 610
+    }
+  ],
+  "bookmarks": [
+    {
+      "page": 1,
+      "level": 1,
+      "juz_number": 1,
+      "title": "Juz 1 — الٓمّٓ"
+    },
+    {
+      "page": 1,
+      "level": 2,
+      "parent_juz": 1,
+      "surah_number": 1,
+      "title": "1. Al-Fatihah — الفاتحة"
+    },
+    {
+      "page": 2,
+      "level": 2,
+      "parent_juz": 1,
+      "surah_number": 2,
+      "title": "2. Al-Baqarah — البقرة"
+    },
+    {
+      "page": 22,
+      "level": 1,
+      "juz_number": 2,
+      "title": "Juz 2 — سیقول"
+    },
+    {
+      "page": 42,
+      "level": 1,
+      "juz_number": 3,
+      "title": "Juz 3 — تلك الرسل"
+    },
+    {
+      "page": 50,
+      "level": 2,
+      "parent_juz": 3,
+      "surah_number": 3,
+      "title": "3. Ali 'Imran — آل عمران"
+    },
+    {
+      "page": 62,
+      "level": 1,
+      "juz_number": 4,
+      "title": "Juz 4 — لن تنالوا"
+    },
+    {
+      "page": 77,
+      "level": 2,
+      "parent_juz": 4,
+      "surah_number": 4,
+      "title": "4. An-Nisa — النساء"
+    },
+    {
+      "page": 82,
+      "level": 1,
+      "juz_number": 5,
+      "title": "Juz 5 — والمحصنات"
+    },
+    {
+      "page": 102,
+      "level": 1,
+      "juz_number": 6,
+      "title": "Juz 6 — لا یحب الله"
+    },
+    {
+      "page": 106,
+      "level": 2,
+      "parent_juz": 6,
+      "surah_number": 5,
+      "title": "5. Al-Ma'idah — المائدة"
+    },
+    {
+      "page": 122,
+      "level": 1,
+      "juz_number": 7,
+      "title": "Juz 7 — واذا سمعوا"
+    },
+    {
+      "page": 128,
+      "level": 2,
+      "parent_juz": 7,
+      "surah_number": 6,
+      "title": "6. Al-An'am — الأنعام"
+    },
+    {
+      "page": 142,
+      "level": 1,
+      "juz_number": 8,
+      "title": "Juz 8 — ولو اننا"
+    },
+    {
+      "page": 151,
+      "level": 2,
+      "parent_juz": 8,
+      "surah_number": 7,
+      "title": "7. Al-A'raf — الأعراف"
+    },
+    {
+      "page": 162,
+      "level": 1,
+      "juz_number": 9,
+      "title": "Juz 9 — قال الملا"
+    },
+    {
+      "page": 177,
+      "level": 2,
+      "parent_juz": 9,
+      "surah_number": 8,
+      "title": "8. Al-Anfal — الأنفال"
+    },
+    {
+      "page": 182,
+      "level": 1,
+      "juz_number": 10,
+      "title": "Juz 10 — واعلموا"
+    },
+    {
+      "page": 187,
+      "level": 2,
+      "parent_juz": 10,
+      "surah_number": 9,
+      "title": "9. At-Tawbah — التوبة"
+    },
+    {
+      "page": 202,
+      "level": 1,
+      "juz_number": 11,
+      "title": "Juz 11 — یعتذرون"
+    },
+    {
+      "page": 208,
+      "level": 2,
+      "parent_juz": 11,
+      "surah_number": 10,
+      "title": "10. Yunus — يونس"
+    },
+    {
+      "page": 221,
+      "level": 2,
+      "parent_juz": 11,
+      "surah_number": 11,
+      "title": "11. Hud — هود"
+    },
+    {
+      "page": 222,
+      "level": 1,
+      "juz_number": 12,
+      "title": "Juz 12 — وما من دابة"
+    },
+    {
+      "page": 235,
+      "level": 2,
+      "parent_juz": 12,
+      "surah_number": 12,
+      "title": "12. Yusuf — يوسف"
+    },
+    {
+      "page": 242,
+      "level": 1,
+      "juz_number": 13,
+      "title": "Juz 13 — وما ابرئ"
+    },
+    {
+      "page": 249,
+      "level": 2,
+      "parent_juz": 13,
+      "surah_number": 13,
+      "title": "13. Ar-Ra'd — الرعد"
+    },
+    {
+      "page": 255,
+      "level": 2,
+      "parent_juz": 13,
+      "surah_number": 14,
+      "title": "14. Ibrahim — ابراهيم"
+    },
+    {
+      "page": 261,
+      "level": 2,
+      "parent_juz": 13,
+      "surah_number": 15,
+      "title": "15. Al-Hijr — الحجر"
+    },
+    {
+      "page": 262,
+      "level": 1,
+      "juz_number": 14,
+      "title": "Juz 14 — ربما"
+    },
+    {
+      "page": 267,
+      "level": 2,
+      "parent_juz": 14,
+      "surah_number": 16,
+      "title": "16. An-Nahl — النحل"
+    },
+    {
+      "page": 282,
+      "level": 1,
+      "juz_number": 15,
+      "title": "Juz 15 — سبحان الذی"
+    },
+    {
+      "page": 282,
+      "level": 2,
+      "parent_juz": 15,
+      "surah_number": 17,
+      "title": "17. Al-Isra — الإسراء"
+    },
+    {
+      "page": 293,
+      "level": 2,
+      "parent_juz": 15,
+      "surah_number": 18,
+      "title": "18. Al-Kahf — الكهف"
+    },
+    {
+      "page": 302,
+      "level": 1,
+      "juz_number": 16,
+      "title": "Juz 16 — قال الم"
+    },
+    {
+      "page": 305,
+      "level": 2,
+      "parent_juz": 16,
+      "surah_number": 19,
+      "title": "19. Maryam — مريم"
+    },
+    {
+      "page": 312,
+      "level": 2,
+      "parent_juz": 16,
+      "surah_number": 20,
+      "title": "20. Taha — طه"
+    },
+    {
+      "page": 322,
+      "level": 1,
+      "juz_number": 17,
+      "title": "Juz 17 — اقترب"
+    },
+    {
+      "page": 322,
+      "level": 2,
+      "parent_juz": 17,
+      "surah_number": 21,
+      "title": "21. Al-Anbya — الأنبياء"
+    },
+    {
+      "page": 331,
+      "level": 2,
+      "parent_juz": 17,
+      "surah_number": 22,
+      "title": "22. Al-Hajj — الحج"
+    },
+    {
+      "page": 342,
+      "level": 1,
+      "juz_number": 18,
+      "title": "Juz 18 — قد افلح"
+    },
+    {
+      "page": 342,
+      "level": 2,
+      "parent_juz": 18,
+      "surah_number": 23,
+      "title": "23. Al-Mu'minun — المؤمنون"
+    },
+    {
+      "page": 350,
+      "level": 2,
+      "parent_juz": 18,
+      "surah_number": 24,
+      "title": "24. An-Nur — النور"
+    },
+    {
+      "page": 359,
+      "level": 2,
+      "parent_juz": 18,
+      "surah_number": 25,
+      "title": "25. Al-Furqan — الفرقان"
+    },
+    {
+      "page": 362,
+      "level": 1,
+      "juz_number": 19,
+      "title": "Juz 19 — وقال الذین"
+    },
+    {
+      "page": 366,
+      "level": 2,
+      "parent_juz": 19,
+      "surah_number": 26,
+      "title": "26. Ash-Shu'ara — الشعراء"
+    },
+    {
+      "page": 376,
+      "level": 2,
+      "parent_juz": 19,
+      "surah_number": 27,
+      "title": "27. An-Naml — النمل"
+    },
+    {
+      "page": 382,
+      "level": 1,
+      "juz_number": 20,
+      "title": "Juz 20 — امن خلق"
+    },
+    {
+      "page": 385,
+      "level": 2,
+      "parent_juz": 20,
+      "surah_number": 28,
+      "title": "28. Al-Qasas — القصص"
+    },
+    {
+      "page": 396,
+      "level": 2,
+      "parent_juz": 20,
+      "surah_number": 29,
+      "title": "29. Al-'Ankabut — العنكبوت"
+    },
+    {
+      "page": 402,
+      "level": 1,
+      "juz_number": 21,
+      "title": "Juz 21 — اتل ما اوحی"
+    },
+    {
+      "page": 404,
+      "level": 2,
+      "parent_juz": 21,
+      "surah_number": 30,
+      "title": "30. Ar-Rum — الروم"
+    },
+    {
+      "page": 411,
+      "level": 2,
+      "parent_juz": 21,
+      "surah_number": 31,
+      "title": "31. Luqman — لقمان"
+    },
+    {
+      "page": 415,
+      "level": 2,
+      "parent_juz": 21,
+      "surah_number": 32,
+      "title": "32. As-Sajdah — السجدة"
+    },
+    {
+      "page": 418,
+      "level": 2,
+      "parent_juz": 21,
+      "surah_number": 33,
+      "title": "33. Al-Ahzab — الأحزاب"
+    },
+    {
+      "page": 422,
+      "level": 1,
+      "juz_number": 22,
+      "title": "Juz 22 — ومن یقنت"
+    },
+    {
+      "page": 428,
+      "level": 2,
+      "parent_juz": 22,
+      "surah_number": 34,
+      "title": "34. Saba — سبإ"
+    },
+    {
+      "page": 434,
+      "level": 2,
+      "parent_juz": 22,
+      "surah_number": 35,
+      "title": "35. Fatir — فاطر"
+    },
+    {
+      "page": 440,
+      "level": 2,
+      "parent_juz": 22,
+      "surah_number": 36,
+      "title": "36. Ya-Sin — يس"
+    },
+    {
+      "page": 442,
+      "level": 1,
+      "juz_number": 23,
+      "title": "Juz 23 — وما لی"
+    },
+    {
+      "page": 445,
+      "level": 2,
+      "parent_juz": 23,
+      "surah_number": 37,
+      "title": "37. As-Saffat — الصافات"
+    },
+    {
+      "page": 452,
+      "level": 2,
+      "parent_juz": 23,
+      "surah_number": 38,
+      "title": "38. Sad — ص"
+    },
+    {
+      "page": 458,
+      "level": 2,
+      "parent_juz": 23,
+      "surah_number": 39,
+      "title": "39. Az-Zumar — الزمر"
+    },
+    {
+      "page": 462,
+      "level": 1,
+      "juz_number": 24,
+      "title": "Juz 24 — فمن اظلم"
+    },
+    {
+      "page": 467,
+      "level": 2,
+      "parent_juz": 24,
+      "surah_number": 40,
+      "title": "40. Ghafir — غافر"
+    },
+    {
+      "page": 477,
+      "level": 2,
+      "parent_juz": 24,
+      "surah_number": 41,
+      "title": "41. Fussilat — فصلت"
+    },
+    {
+      "page": 482,
+      "level": 1,
+      "juz_number": 25,
+      "title": "Juz 25 — الیه یرد"
+    },
+    {
+      "page": 483,
+      "level": 2,
+      "parent_juz": 25,
+      "surah_number": 42,
+      "title": "42. Ash-Shuraa — الشورى"
+    },
+    {
+      "page": 489,
+      "level": 2,
+      "parent_juz": 25,
+      "surah_number": 43,
+      "title": "43. Az-Zukhruf — الزخرف"
+    },
+    {
+      "page": 495,
+      "level": 2,
+      "parent_juz": 25,
+      "surah_number": 44,
+      "title": "44. Ad-Dukhan — الدخان"
+    },
+    {
+      "page": 498,
+      "level": 2,
+      "parent_juz": 25,
+      "surah_number": 45,
+      "title": "45. Al-Jathiyah — الجاثية"
+    },
+    {
+      "page": 502,
+      "level": 1,
+      "juz_number": 26,
+      "title": "Juz 26 — حٰمٓ"
+    },
+    {
+      "page": 502,
+      "level": 2,
+      "parent_juz": 26,
+      "surah_number": 46,
+      "title": "46. Al-Ahqaf — الأحقاف"
+    },
+    {
+      "page": 506,
+      "level": 2,
+      "parent_juz": 26,
+      "surah_number": 47,
+      "title": "47. Muhammad — محمد"
+    },
+    {
+      "page": 511,
+      "level": 2,
+      "parent_juz": 26,
+      "surah_number": 48,
+      "title": "48. Al-Fath — الفتح"
+    },
+    {
+      "page": 515,
+      "level": 2,
+      "parent_juz": 26,
+      "surah_number": 49,
+      "title": "49. Al-Hujurat — الحجرات"
+    },
+    {
+      "page": 518,
+      "level": 2,
+      "parent_juz": 26,
+      "surah_number": 50,
+      "title": "50. Qaf — ق"
+    },
+    {
+      "page": 520,
+      "level": 2,
+      "parent_juz": 26,
+      "surah_number": 51,
+      "title": "51. Adh-Dhariyat — الذاريات"
+    },
+    {
+      "page": 522,
+      "level": 1,
+      "juz_number": 27,
+      "title": "Juz 27 — قال فما خطبکم"
+    },
+    {
+      "page": 523,
+      "level": 2,
+      "parent_juz": 27,
+      "surah_number": 52,
+      "title": "52. At-Tur — الطور"
+    },
+    {
+      "page": 526,
+      "level": 2,
+      "parent_juz": 27,
+      "surah_number": 53,
+      "title": "53. An-Najm — النجم"
+    },
+    {
+      "page": 528,
+      "level": 2,
+      "parent_juz": 27,
+      "surah_number": 54,
+      "title": "54. Al-Qamar — القمر"
+    },
+    {
+      "page": 531,
+      "level": 2,
+      "parent_juz": 27,
+      "surah_number": 55,
+      "title": "55. Ar-Rahman — الرحمن"
+    },
+    {
+      "page": 534,
+      "level": 2,
+      "parent_juz": 27,
+      "surah_number": 56,
+      "title": "56. Al-Waqi'ah — الواقعة"
+    },
+    {
+      "page": 537,
+      "level": 2,
+      "parent_juz": 27,
+      "surah_number": 57,
+      "title": "57. Al-Hadid — الحديد"
+    },
+    {
+      "page": 542,
+      "level": 1,
+      "juz_number": 28,
+      "title": "Juz 28 — قد سمع الله"
+    },
+    {
+      "page": 542,
+      "level": 2,
+      "parent_juz": 28,
+      "surah_number": 58,
+      "title": "58. Al-Mujadila — المجادلة"
+    },
+    {
+      "page": 545,
+      "level": 2,
+      "parent_juz": 28,
+      "surah_number": 59,
+      "title": "59. Al-Hashr — الحشر"
+    },
+    {
+      "page": 549,
+      "level": 2,
+      "parent_juz": 28,
+      "surah_number": 60,
+      "title": "60. Al-Mumtahanah — الممتحنة"
+    },
+    {
+      "page": 551,
+      "level": 2,
+      "parent_juz": 28,
+      "surah_number": 61,
+      "title": "61. As-Saf — الصف"
+    },
+    {
+      "page": 553,
+      "level": 2,
+      "parent_juz": 28,
+      "surah_number": 62,
+      "title": "62. Al-Jumu'ah — الجمعة"
+    },
+    {
+      "page": 554,
+      "level": 2,
+      "parent_juz": 28,
+      "surah_number": 63,
+      "title": "63. Al-Munafiqun — المنافقون"
+    },
+    {
+      "page": 556,
+      "level": 2,
+      "parent_juz": 28,
+      "surah_number": 64,
+      "title": "64. At-Taghabun — التغابن"
+    },
+    {
+      "page": 558,
+      "level": 2,
+      "parent_juz": 28,
+      "surah_number": 65,
+      "title": "65. At-Talaq — الطلاق"
+    },
+    {
+      "page": 560,
+      "level": 2,
+      "parent_juz": 28,
+      "surah_number": 66,
+      "title": "66. At-Tahrim — التحريم"
+    },
+    {
+      "page": 562,
+      "level": 1,
+      "juz_number": 29,
+      "title": "Juz 29 — تبارك الذی"
+    },
+    {
+      "page": 562,
+      "level": 2,
+      "parent_juz": 29,
+      "surah_number": 67,
+      "title": "67. Al-Mulk — الملك"
+    },
+    {
+      "page": 564,
+      "level": 2,
+      "parent_juz": 29,
+      "surah_number": 68,
+      "title": "68. Al-Qalam — القلم"
+    },
+    {
+      "page": 567,
+      "level": 2,
+      "parent_juz": 29,
+      "surah_number": 69,
+      "title": "69. Al-Haqqah — الحاقة"
+    },
+    {
+      "page": 569,
+      "level": 2,
+      "parent_juz": 29,
+      "surah_number": 70,
+      "title": "70. Al-Ma'arij — المعارج"
+    },
+    {
+      "page": 571,
+      "level": 2,
+      "parent_juz": 29,
+      "surah_number": 71,
+      "title": "71. Nuh — نوح"
+    },
+    {
+      "page": 573,
+      "level": 2,
+      "parent_juz": 29,
+      "surah_number": 72,
+      "title": "72. Al-Jinn — الجن"
+    },
+    {
+      "page": 576,
+      "level": 2,
+      "parent_juz": 29,
+      "surah_number": 73,
+      "title": "73. Al-Muzzammil — المزمل"
+    },
+    {
+      "page": 578,
+      "level": 2,
+      "parent_juz": 29,
+      "surah_number": 74,
+      "title": "74. Al-Muddaththir — المدثر"
+    },
+    {
+      "page": 580,
+      "level": 2,
+      "parent_juz": 29,
+      "surah_number": 75,
+      "title": "75. Al-Qiyamah — القيامة"
+    },
+    {
+      "page": 582,
+      "level": 2,
+      "parent_juz": 29,
+      "surah_number": 76,
+      "title": "76. Al-Insan — الانسان"
+    },
+    {
+      "page": 584,
+      "level": 2,
+      "parent_juz": 29,
+      "surah_number": 77,
+      "title": "77. Al-Mursalat — المرسلات"
+    },
+    {
+      "page": 586,
+      "level": 1,
+      "juz_number": 30,
+      "title": "Juz 30 — عمّ"
+    },
+    {
+      "page": 586,
+      "level": 2,
+      "parent_juz": 30,
+      "surah_number": 78,
+      "title": "78. An-Naba — النبإ"
+    },
+    {
+      "page": 587,
+      "level": 2,
+      "parent_juz": 30,
+      "surah_number": 79,
+      "title": "79. An-Nazi'at — النازعات"
+    },
+    {
+      "page": 589,
+      "level": 2,
+      "parent_juz": 30,
+      "surah_number": 80,
+      "title": "80. 'Abasa — عبس"
+    },
+    {
+      "page": 590,
+      "level": 2,
+      "parent_juz": 30,
+      "surah_number": 81,
+      "title": "81. At-Takwir — التكوير"
+    },
+    {
+      "page": 591,
+      "level": 2,
+      "parent_juz": 30,
+      "surah_number": 82,
+      "title": "82. Al-Infitar — الإنفطار"
+    },
+    {
+      "page": 592,
+      "level": 2,
+      "parent_juz": 30,
+      "surah_number": 83,
+      "title": "83. Al-Mutaffifin — المطففين"
+    },
+    {
+      "page": 594,
+      "level": 2,
+      "parent_juz": 30,
+      "surah_number": 84,
+      "title": "84. Al-Inshiqaq — الإنشقاق"
+    },
+    {
+      "page": 595,
+      "level": 2,
+      "parent_juz": 30,
+      "surah_number": 85,
+      "title": "85. Al-Buruj — البروج"
+    },
+    {
+      "page": 596,
+      "level": 2,
+      "parent_juz": 30,
+      "surah_number": 86,
+      "title": "86. At-Tariq — الطارق"
+    },
+    {
+      "page": 597,
+      "level": 2,
+      "parent_juz": 30,
+      "surah_number": 87,
+      "title": "87. Al-A'la — الأعلى"
+    },
+    {
+      "page": 597,
+      "level": 2,
+      "parent_juz": 30,
+      "surah_number": 88,
+      "title": "88. Al-Ghashiyah — الغاشية"
+    },
+    {
+      "page": 598,
+      "level": 2,
+      "parent_juz": 30,
+      "surah_number": 89,
+      "title": "89. Al-Fajr — الفجر"
+    },
+    {
+      "page": 600,
+      "level": 2,
+      "parent_juz": 30,
+      "surah_number": 90,
+      "title": "90. Al-Balad — البلد"
+    },
+    {
+      "page": 600,
+      "level": 2,
+      "parent_juz": 30,
+      "surah_number": 91,
+      "title": "91. Ash-Shams — الشمس"
+    },
+    {
+      "page": 601,
+      "level": 2,
+      "parent_juz": 30,
+      "surah_number": 92,
+      "title": "92. Al-Layl — الليل"
+    },
+    {
+      "page": 602,
+      "level": 2,
+      "parent_juz": 30,
+      "surah_number": 93,
+      "title": "93. Ad-Duhaa — الضحى"
+    },
+    {
+      "page": 602,
+      "level": 2,
+      "parent_juz": 30,
+      "surah_number": 94,
+      "title": "94. Ash-Sharh — الشرح"
+    },
+    {
+      "page": 603,
+      "level": 2,
+      "parent_juz": 30,
+      "surah_number": 95,
+      "title": "95. At-Tin — التين"
+    },
+    {
+      "page": 603,
+      "level": 2,
+      "parent_juz": 30,
+      "surah_number": 96,
+      "title": "96. Al-'Alaq — العلق"
+    },
+    {
+      "page": 604,
+      "level": 2,
+      "parent_juz": 30,
+      "surah_number": 97,
+      "title": "97. Al-Qadr — القدر"
+    },
+    {
+      "page": 604,
+      "level": 2,
+      "parent_juz": 30,
+      "surah_number": 98,
+      "title": "98. Al-Bayyinah — البينة"
+    },
+    {
+      "page": 605,
+      "level": 2,
+      "parent_juz": 30,
+      "surah_number": 99,
+      "title": "99. Az-Zalzalah — الزلزلة"
+    },
+    {
+      "page": 605,
+      "level": 2,
+      "parent_juz": 30,
+      "surah_number": 100,
+      "title": "100. Al-'Adiyat — العاديات"
+    },
+    {
+      "page": 606,
+      "level": 2,
+      "parent_juz": 30,
+      "surah_number": 101,
+      "title": "101. Al-Qari'ah — القارعة"
+    },
+    {
+      "page": 606,
+      "level": 2,
+      "parent_juz": 30,
+      "surah_number": 102,
+      "title": "102. At-Takathur — التكاثر"
+    },
+    {
+      "page": 607,
+      "level": 2,
+      "parent_juz": 30,
+      "surah_number": 103,
+      "title": "103. Al-'Asr — العصر"
+    },
+    {
+      "page": 607,
+      "level": 2,
+      "parent_juz": 30,
+      "surah_number": 104,
+      "title": "104. Al-Humazah — الهمزة"
+    },
+    {
+      "page": 607,
+      "level": 2,
+      "parent_juz": 30,
+      "surah_number": 105,
+      "title": "105. Al-Fil — الفيل"
+    },
+    {
+      "page": 608,
+      "level": 2,
+      "parent_juz": 30,
+      "surah_number": 106,
+      "title": "106. Quraysh — قريش"
+    },
+    {
+      "page": 608,
+      "level": 2,
+      "parent_juz": 30,
+      "surah_number": 107,
+      "title": "107. Al-Ma'un — الماعون"
+    },
+    {
+      "page": 608,
+      "level": 2,
+      "parent_juz": 30,
+      "surah_number": 108,
+      "title": "108. Al-Kawthar — الكوثر"
+    },
+    {
+      "page": 608,
+      "level": 2,
+      "parent_juz": 30,
+      "surah_number": 109,
+      "title": "109. Al-Kafirun — الكافرون"
+    },
+    {
+      "page": 609,
+      "level": 2,
+      "parent_juz": 30,
+      "surah_number": 110,
+      "title": "110. An-Nasr — النصر"
+    },
+    {
+      "page": 609,
+      "level": 2,
+      "parent_juz": 30,
+      "surah_number": 111,
+      "title": "111. Al-Masad — المسد"
+    },
+    {
+      "page": 609,
+      "level": 2,
+      "parent_juz": 30,
+      "surah_number": 112,
+      "title": "112. Al-Ikhlas — الإخلاص"
+    },
+    {
+      "page": 610,
+      "level": 2,
+      "parent_juz": 30,
+      "surah_number": 113,
+      "title": "113. Al-Falaq — الفلق"
+    },
+    {
+      "page": 610,
+      "level": 2,
+      "parent_juz": 30,
+      "surah_number": 114,
+      "title": "114. An-Nas — الناس"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # Project Progress — GetYourMushaf (Unicode 15-Line Hafezi Qur'an)
 
-_Last updated: 2026-12-27_
+_Last updated: 2026-12-31_
 
 ## 1. Project Vision & Goal
 
@@ -9,11 +9,24 @@ Build a configurable, word-selectable Unicode **15-line Hafezi Qur'an** (Banglad
 1. **Web Configurator (e.g., Cloudflare Pages):** Readers customize screen size (Kindle, iPad, phone, A5 print), margins, ornamental borders, fonts, themes, Basmalah calligraphy, and diacritic/study modes, then download exact-size vector PDFs or Fixed-Layout EPUBs.
 2. **Developer Dataset / API:** A clean, canonical `page → line → word` schema (preserving `surah:ayah:word` indices) so Quran apps such as GreenTech's GTAF can render word-selectable Unicode Mushaf views instead of scanned PDFs.
 
-**Current scope:** A **5-page vector emulation prototype (Pages 1–3 & 50–51, Surah Ale Imran)** visually verified against the scanned Hafezi reference PDF. The full 610-page source dump is already placed locally in `indopak-qudratullah-json/` (`1.json`–`610.json` + `info.json`).
+**Current scope:** **v0.2 Complete — Full 610-Page 15-Line Hafezi Qur'an (`indopak-15-hafezi-qudratullah`)!** The full normalized edition JSON (`data/editions/indopak-15-hafezi-qudratullah/`), authoritative cross-verified metadata (`data/metadata/hafezi-15-line-metadata.json`), 610-page lazy preview configurator, and chunked 610-page vector PDF export (`prototype/output/hafezi-classic-print-610.pdf`, `26.34 MB`, `12.0s` render) are built and verified.
 
 ---
 
 ## 2. Completed Milestones
+
+### Full 610-Page Edition & Authoritative Metadata (v0.2 — `data/`, `docs/`)
+- Built pinned upstream metadata snapshots & generator ([`data/metadata/build_hafezi_metadata.py`](file:///Users/saifullahbinyusuf/Desktop/Unicode%20Mushaf/data/metadata/build_hafezi_metadata.py)) → [`data/metadata/hafezi-15-line-metadata.json`](file:///Users/saifullahbinyusuf/Desktop/Unicode%20Mushaf/data/metadata/hafezi-15-line-metadata.json) (`424 KB`), documented with SHA-256 digests and reconciliation notes in [`docs/METADATA_SOURCES.md`](file:///Users/saifullahbinyusuf/Desktop/Unicode%20Mushaf/docs/METADATA_SOURCES.md):
+  - `114` Surahs (`100%` agreement across Tanzil v1.0 CC BY 3.0, Quran Foundation API v4, and QUL), `6,236` ayahs, `30` Juzs (`U+F650`, 7 documented diffs vs Tanzil), `120` Quarter-Juz marks (`119` QUL + `1` Tanzil Q215 fill for Juz 27 ¾), `7` Manzils, `558` Rukus (`552 U+06E0 + 6 combined PUA`; matches Quran Foundation v4), `15` Sajdahs (`14` Hanafi wajib + `22:77` Shafi'i), `0` missing font glyphs.
+- Built [`data/build_edition.py`](file:///Users/saifullahbinyusuf/Desktop/Unicode%20Mushaf/data/build_edition.py) → `data/editions/indopak-15-hafezi-qudratullah/` (`manifest.json` + `pages/1..610.json`, `15.08 MB`):
+  - Exhaustive disjoint PUA allowlist gate (`unknown_pua=0`) handling all 28 special combined end tokens (`U+F631–F63D`, `U+F681–F693`), 6 folded Rukus, `has_embedded_cap` flags (preventing duplicate `.waqf-cap`), and expanded inverted-box stripping (`U+06D8/06E0/F651/F652/F662/F663` + `U+F64C–F650`).
+  - Lossless `text_standard` expansion (0 PUA chars, verified `18:19` `وَلْیَتَلَطَّفْ`).
+  - All integrity assertions passed: `610` pages, `114` `surah_name`, `112` `basmallah`, `8,905` `ayah` lines, `83,668` tokens, `558` rukus, `15` sajdahs, `88` waqf lazim lines, `30 Juz + 114 Surah` bookmarks.
+- Fixed critical study-mode regex bug across `index.html`, `epub-exporter.js`, and `mushaf.typ`: replaced broad `[\uF620-\uF8FF]` strip with explicit non-letter annotation PUA allowlist so `full`, `no-waqf`, and `hifz-blank` preserve real Quranic letter/word PUAs (`U+F658`, `U+F664`, etc.) and special medallions (`U+F68E`, etc.).
+- Upgraded all renderers for `layout_kind: "final"` (Page 610 anchored to canonical `15`-line grid with closing bottom rule), `sajdah` & `hizb_quarter` margin annotations, vertical collision-avoidance stacking (verified on p. 176 L15 and p. 567 L4), lazy 610-page UI navigator (page input, prev/next, Single/Spread RTL, Surah 1–114 & Juz 1–30 jump, Export Scope selector), and chunked Chromium PDF export (`32` pages/chunk) with two-pass nested `Juz → Surah` bookmarks & `pypdf` deduplication/compression.
+- Rebuilt & strictly verified:
+  - **`prototype/output/hafezi-classic-print-610.pdf`** — `26.34 MB` (`12.0s` render, `148.00 × 210.00 mm`, `610` pages, `images=0`, `30 Juz + 114 Surah` nested bookmarks, `/Direction /R2L`, clean `pdftotext` incl. `p.295` `U+F658`).
+  - 9-page stress matrix (`[1, 2, 3, 50, 51, 176, 187, 608, 610]`) passed across Classic A5 (`1.64 MB`, `0.41s`), Kindle 6.8" (`735 KB`, `0.23s`), and Phone Sepia (`359 KB`, `0.15s`).
 
 ### Data Foundation (`prototype/data/`)
 - Confirmed QUL's downloadable `indopak-qudratullah-json/` matches Bangladeshi Hafezi pagination on Pages 1–3 (Page 1 Al-Fatihah, Page 2 ends at Al-Baqarah `2:4`, Page 3 spans `2:5–2:15` across 15/15 lines).

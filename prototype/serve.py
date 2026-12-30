@@ -29,7 +29,7 @@ PROTO_ROOT = Path(__file__).resolve().parent
 if str(PROTO_ROOT) not in sys.path:
     sys.path.insert(0, str(PROTO_ROOT))
 
-from pdf_engine import ChromiumPdfRenderer, find_chromium_binary, postprocess_pdf
+from pdf_engine import ChromiumPdfRenderer, find_chromium_binary, parse_pages_spec, postprocess_pdf
 
 try:
     import typst  # type: ignore[import-not-found]
@@ -46,6 +46,8 @@ ALLOWED_BASMALAHS = {"basmalah-10", "basmalah-03", "basmalah-16", "basmalah-29",
 ALLOWED_SURAH_BANNERS = {"banner-1414h", "banner-warsh", "banner-botanical", "minimal", "none"}
 ALLOWED_TEXT_FIELDS = {"text_qul"}
 ALLOWED_ENGINES = {"auto", "chromium", "typst"}
+ALLOWED_EDITIONS = {"indopak-15-hafezi-qudratullah"}
+EDITIONS_ROOT = (PROTO_ROOT.parent / "data" / "editions").resolve()
 ALLOWED_FONTS = {
     "AlQuran IndoPak by QuranWBW",
 }
@@ -67,7 +69,11 @@ def validate_config(raw: dict[str, Any]) -> tuple[dict[str, Any], str]:
         return val
 
     requested_engine = choice("engine", "auto", ALLOWED_ENGINES)
+    edition_id = choice("edition_id", "indopak-15-hafezi-qudratullah", ALLOWED_EDITIONS)
+    pages_spec = parse_pages_spec(raw.get("pages"), total_pages=610)
     cfg = {
+        "edition_id": edition_id,
+        "pages": pages_spec,
         "page_width_mm": num("page_width_mm", 148.0, 50.0, 300.0),
         "page_height_mm": num("page_height_mm", 210.0, 80.0, 400.0),
         "page_margin_mm": num("page_margin_mm", 7.0, 0.0, 35.0),
@@ -93,6 +99,20 @@ class MushafRequestHandler(SimpleHTTPRequestHandler):
     pdf_renderer: ChromiumPdfRenderer | None = None
     available_engines: list[str] = []
     primary_engine: str | None = None
+
+    def translate_path(self, path: str) -> str:
+        clean = path.split("?", 1)[0].split("#", 1)[0]
+        if clean.startswith("/data/editions/"):
+            rel = clean[len("/data/editions/"):]
+            candidate = (EDITIONS_ROOT / rel).resolve()
+            try:
+                is_inside = candidate.is_relative_to(EDITIONS_ROOT)
+            except AttributeError:
+                is_inside = str(candidate).startswith(str(EDITIONS_ROOT))
+            if is_inside:
+                return str(candidate)
+            return str(EDITIONS_ROOT / "__forbidden__")
+        return super().translate_path(path)
 
     def _send_json(self, code: int, payload: dict[str, Any]) -> None:
         body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
@@ -168,7 +188,9 @@ class MushafRequestHandler(SimpleHTTPRequestHandler):
             self._send_json(500, {"error": f"{use_engine} PDF export failed: {exc}"})
             return
 
-        fname = f"hafezi-mushaf-{cfg['frame_style']}-{cfg['theme']}.pdf"
+        pages_list = cfg["pages"]
+        tag = "610p" if len(pages_list) == 610 else f"p{pages_list[0]}-{pages_list[-1]}"
+        fname = f"hafezi-mushaf-{tag}-{cfg['frame_style']}-{cfg['theme']}.pdf"
         self.send_response(200)
         self.send_header("Content-Type", "application/pdf")
         self.send_header("Content-Length", str(len(pdf_bytes)))

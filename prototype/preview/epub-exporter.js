@@ -29,8 +29,56 @@
   // Strip space immediately before the 19 GPOS-positioned waqf marks so WebKit (Safari / Apple Books)
   // never splits runs at U+0020; patched GPOS lookups apply identical +350 X & downward stacking.
   const WAQF_PRE_SPACE_RE = /\s+([\u0610\u0614\u0615\u0617\u065A\u06D6-\u06DB\u06E0\u06E3\u06E5\u06E6\u06E9-\u06EC])/g;
-  const WAQF_RE = /[\u0614\u0615\u0617\u06D6-\u06DC\u06E0-\u06E4\u06E7-\u06E8\u06EA-\u06ED\uF620-\uF8FF]/g;
-  const HARAKAT_RE = /[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06DC\u06E0-\u06E4\u06E7-\u06E8\u06EA-\u06ED\uF620-\uF8FF]/g;
+  // Preserve QUL ayah medallions (U+F500..U+F61E, U+F631..U+F63D, U+F681..U+F693), U+06DF, and
+  // letter/word PUAs (U+F61F, U+F64B, U+F653, U+F657, U+F658, U+F65E, U+F664..U+F669) when stripping!
+  const ANNO_PUA_STR = "\\uF63E\\uF64A\\uF64C-\\uF652\\uF654\\uF65B\\uF65D\\uF662\\uF663\\uF66A\\uF66B\\uF66D\\uF68F\\uF697\\uF699";
+  const WAQF_RE = new RegExp(`[\\u0614\\u0615\\u0617\\u06D6-\\u06DC\\u06E0-\\u06E4\\u06E7-\\u06E8\\u06EA-\\u06ED${ANNO_PUA_STR}]`, "g");
+  const HARAKAT_RE = new RegExp(`[\\u0610-\\u061A\\u064B-\\u065F\\u0670\\u06D6-\\u06DC\\u06E0-\\u06E4\\u06E7-\\u06E8\\u06EA-\\u06ED${ANNO_PUA_STR}]`, "g");
+
+  function resolveMarginYPositions(annotations, linesY0, actualSlotH, minY, maxY, annSz) {
+    const items = annotations.map((ann, idx) => {
+      const desiredY = linesY0 + (ann.line_anchor - 1) * actualSlotH;
+      let estH;
+      if (ann.type === "ruku") {
+        estH = annSz * 4.8;
+      } else {
+        const lbl = ann.type === "sajdah"
+          ? (ann.subtext ? `${ann.text} (${ann.subtext})` : ann.text)
+          : (ann.type === "ruku_waqf" ? `— ${ann.note} ع` : (ann.note || ann.text || ""));
+        estH = Math.max(annSz * 2.4, lbl.length * annSz * 0.56);
+      }
+      return { ann, idx, y: desiredY, estH };
+    });
+    items.sort((a, b) => a.y - b.y || a.idx - b.idx);
+    const gap = annSz * 0.45;
+    for (let i = 1; i < items.length; i++) {
+      const prev = items[i - 1];
+      const cur = items[i];
+      const minCur = prev.y + prev.estH / 2 + gap + cur.estH / 2;
+      if (cur.y < minCur) cur.y = minCur;
+    }
+    if (items.length > 0) {
+      const last = items[items.length - 1];
+      const maxCenter = maxY - last.estH / 2;
+      if (last.y > maxCenter) last.y = maxCenter;
+      for (let i = items.length - 2; i >= 0; i--) {
+        const next = items[i + 1];
+        const cur = items[i];
+        const maxCur = next.y - next.estH / 2 - gap - cur.estH / 2;
+        if (cur.y > maxCur) cur.y = maxCur;
+      }
+      if (items[0].y < minY + items[0].estH / 2) {
+        items[0].y = minY + items[0].estH / 2;
+        for (let i = 1; i < items.length; i++) {
+          const prev = items[i - 1];
+          const cur = items[i];
+          const minCur = prev.y + prev.estH / 2 + gap + cur.estH / 2;
+          if (cur.y < minCur) cur.y = minCur;
+        }
+      }
+    }
+    return items;
+  }
 
   const easternToUrdu = (s) => s.replace(/[\u0660-\u0669]/g, (ch) => String.fromCharCode(ch.charCodeAt(0) + 0x90));
   const clampNum = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
@@ -344,7 +392,7 @@ ${uses.join("\n")}
   }
 
   function buildEndTokenHtml(endWord, diacritics, extraClass = "") {
-    const hasCap = diacritics === "full" && (endWord.ends_ruku || endWord.has_waqf_lazim);
+    const hasCap = diacritics === "full" && !endWord.has_embedded_cap && (endWord.ends_ruku || endWord.has_waqf_lazim);
     const capTxt = endWord.ends_ruku ? "ع" : "م";
     const capCls = endWord.ends_ruku ? "is-ruku" : "is-waqf-lazim";
     const capHtml = hasCap ? `<span class="waqf-cap ${capCls}" aria-hidden="true">${capTxt}</span>` : "";
@@ -440,10 +488,11 @@ ${uses.join("\n")}
       activeW = fw - 2 * activeInsetX;
       ruleBoxX = ruleX;
       ruleBoxW = ruleW;
-      slotHRef = textH / pg.total_lines;
+      const gridLines = pg.grid_lines || 15;
+      slotHRef = textH / gridLines;
       const bodyLinesH = Math.min(textH, textH * state.lineTightness);
       linesY0 = textY + (textH - bodyLinesH) / 2;
-      actualSlotH = bodyLinesH / pg.total_lines;
+      actualSlotH = bodyLinesH / gridLines;
     }
 
     return {
@@ -801,7 +850,7 @@ body.cover-body {
   }
 
   // Generate crisp theme-matched Hafezi cover PNG via offscreen <canvas>
-  async function generateCoverPng(vw, vh, state, primaryFamily) {
+  async function generateCoverPng(vw, vh, state, primaryFamily, subtitleLabel = "FULL 610-PAGE MUSHAF") {
     const canvas = document.createElement("canvas");
     canvas.width = vw;
     canvas.height = vh;
@@ -885,7 +934,7 @@ body.cover-body {
     ctx.font = `600 ${metaSz}px ui-sans-serif, system-ui, -apple-system, sans-serif`;
     ctx.fillText("15-LINE HAFEZI QUR'AN  ·  FIXED-LAYOUT RTL", vw / 2, vh * 0.80);
     ctx.font = `400 ${Math.round(metaSz * 0.88)}px ui-sans-serif, system-ui, -apple-system, sans-serif`;
-    ctx.fillText(`${state.preset.toUpperCase()}  ·  SAMPLE PROTOTYPE`, vw / 2, vh * 0.80 + metaSz * 1.9);
+    ctx.fillText(`${state.preset.toUpperCase()}  ·  ${subtitleLabel}`, vw / 2, vh * 0.80 + metaSz * 1.9);
     ctx.globalAlpha = 1;
 
     const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/jpeg", 0.9));
@@ -1000,7 +1049,7 @@ ${points}
 `;
   }
 
-  function buildContentOpf({ uid, title, orientation, manifestItems, spineItems }) {
+  function buildContentOpf({ uid, title, orientation, manifestItems, spineItems, firstPageHref = "page-1.xhtml" }) {
     const nowIso = new Date().toISOString().replace(/\.\d{3}Z$/, "Z");
     const manifestXml = manifestItems.map((it) => {
       const props = it.properties ? ` properties="${it.properties}"` : "";
@@ -1034,7 +1083,7 @@ ${spineXml}
   <guide>
     <reference type="cover" title="Cover" href="cover.xhtml"/>
     <reference type="toc" title="Table of Contents" href="nav.xhtml"/>
-    <reference type="text" title="Start of Mushaf" href="page-1.xhtml"/>
+    <reference type="text" title="Start of Mushaf" href="${escapeXml(firstPageHref)}"/>
   </guide>
 </package>
 `;
@@ -1047,6 +1096,8 @@ ${spineXml}
       state,
       fontMeta,
       dataset,
+      manifest,
+      pages: explicitPages,
       themes,
       svgCache,
       basmalahCache,
@@ -1056,6 +1107,8 @@ ${spineXml}
     const pal = themes[state.theme] || themes.eink;
     const primaryFamily = fontMeta.family;
     const textField = fontMeta.text_field || "text_qul";
+    const metaRoot = manifest || (dataset && dataset.meta) || { bookmarks: [], total_pages: 610 };
+    const pages = explicitPages || (dataset && dataset.pages) || [];
 
     // High-res canonical viewport: long edge fixed at 1260px preserving exact physical W:H ratio
     const epubPxPerMm = 1260 / Math.max(state.w, state.h);
@@ -1104,7 +1157,6 @@ ${spineXml}
     // Compose deduplicated vector frame SVGs and compute per-page geometry
     const frameSvgCache = new Map();
     const bannerSvgCache = new Map();
-    const pages = dataset.pages;
     const pageInfos = pages.map((pg) => {
       const geom = computePageGeometry(pg, state, epubPxPerMm, frameSvgCache, svgCache, pal);
       const linesHtml = pg.lines.map((ln) => {
@@ -1421,7 +1473,11 @@ ${spineXml}
     }
 
     // Render cover PNG
-    const coverPng = await generateCoverPng(vw, vh, state, primaryFamily);
+    const totalInEdition = metaRoot.total_pages || 610;
+    const coverSubtitle = pages.length === totalInEdition
+      ? `FULL ${totalInEdition}-PAGE MUSHAF`
+      : (pages.length === 1 ? `PAGE ${pages[0].page_number}` : `PAGES ${pages[0].page_number}–${pages[pages.length - 1].page_number}`);
+    const coverPng = await generateCoverPng(vw, vh, state, primaryFamily, coverSubtitle);
 
     // Serialize all XHTML pages
     const pageEntries = [];
@@ -1599,7 +1655,7 @@ ${spineXml}
           parts.push(
             `    <div class="surah-banner-basmalah" style="left:${f1(geom.activeX)}px;top:${f1(ly)}px;width:${f1(geom.activeW)}px;height:${f1(geom.actualSlotH)}px;">${renderEpubBasmalahInner(geom.activeW, geom.actualSlotH, plan.bmTxt, plan.bmAlt, plan.plainBmSz)}</div>`
           );
-          if (state.showRules && li < pg.total_lines - 1) {
+          if (state.showRules && (pg.layout_kind === "final" || li < pg.total_lines - 1)) {
             parts.push(
               `    <div class="h-rule" style="left:${f1(geom.ruleBoxX)}px;top:${f1(ly + geom.actualSlotH)}px;width:${f1(geom.ruleBoxW)}px;"></div>`
             );
@@ -1613,7 +1669,7 @@ ${spineXml}
         parts.push(
           `    <div class="${cls}" style="left:${f1(geom.activeX)}px;top:${f1(ly)}px;width:${f1(geom.activeW)}px;height:${f1(geom.actualSlotH)}px;line-height:${f1(geom.actualSlotH)}px;">${lh.html}</div>`
         );
-        if (state.showRules && (geom.isOpening || li < pg.total_lines - 1)) {
+        if (state.showRules && (geom.isOpening || pg.layout_kind === "final" || li < pg.total_lines - 1)) {
           parts.push(
             `    <div class="h-rule" style="left:${f1(geom.ruleBoxX)}px;top:${f1(ly + geom.actualSlotH)}px;width:${f1(geom.ruleBoxW)}px;"></div>`
           );
@@ -1630,13 +1686,31 @@ ${spineXml}
           ? geom.frameX + geom.fw + sidePadPx / 2 + 0.3 * epubPxPerMm
           : geom.frameX - sidePadPx / 2 - 0.3 * epubPxPerMm;
 
-        for (const ann of pg.margin_annotations || []) {
-          const ay = geom.linesY0 + (ann.line_anchor - 1) * geom.actualSlotH;
-          if (ann.type === "manzil" || ann.type === "juz") {
+        const placed = resolveMarginYPositions(
+          pg.margin_annotations || [],
+          geom.linesY0,
+          geom.actualSlotH,
+          geom.frameY + annSz * 0.5,
+          geom.frameY + geom.fh - annSz * 0.5,
+          annSz
+        );
+
+        for (const item of placed) {
+          const ann = item.ann;
+          const ay = item.y;
+          if (ann.type === "manzil" || ann.type === "juz" || ann.type === "hizb_quarter") {
             const boxW = annSz * 6.0;
             const boxH = annSz * 1.8;
             parts.push(
               `  <div class="margin-rot" style="left:${f1(outerCenterX - boxW / 2)}px;top:${f1(ay - boxH / 2)}px;width:${f1(boxW)}px;height:${f1(boxH)}px;line-height:${f1(boxH)}px;font-size:${f1(annSz)}px;">${escapeXml(easternToUrdu(ann.text))}</div>`
+            );
+          } else if (ann.type === "sajdah") {
+            const sSz = annSz * 0.88;
+            const lbl = ann.subtext ? `${ann.text} (${ann.subtext})` : ann.text;
+            const boxW = sSz * Math.max(5.5, lbl.length * 0.85);
+            const boxH = sSz * 1.8;
+            parts.push(
+              `  <div class="margin-rot" style="left:${f1(outerCenterX - boxW / 2)}px;top:${f1(ay - boxH / 2)}px;width:${f1(boxW)}px;height:${f1(boxH)}px;line-height:${f1(boxH)}px;font-size:${f1(sSz)}px;font-weight:bold;color:${pal.ink};">${escapeXml(lbl)}</div>`
             );
           } else if (ann.type === "ruku") {
             const rSz = annSz * 0.92;
@@ -1702,15 +1776,24 @@ ${parts.join("\n")}
       imgZipEntries.push({ path: `OEBPS/${img.href}`, data: img.data });
     }
 
-    const pageRangeLabel = pageNums.length === 5 && pageNums[0] === 1 && pageNums[4] === 51
-      ? "Pages 1–3 & 50–51"
-      : `${pageNums.length} Pages`;
-    const uid = `urn:uuid:getyourmushaf-hafezi-proto-${state.preset}-${state.frame}-${state.theme}`;
+    const pageSet = new Set(pageNums);
+    const filteredBookmarks = (metaRoot.bookmarks || []).filter((bm) => pageSet.has(Number(bm.page)));
+    const pageRangeLabel = pageNums.length === totalInEdition
+      ? `Full ${totalInEdition} Pages`
+      : (pageNums.length === 1 ? `Page ${pageNums[0]}` : `Pages ${pageNums[0]}–${pageNums[pageNums.length - 1]}`);
+    const uid = `urn:uuid:getyourmushaf-hafezi-${state.preset}-${state.frame}-${state.theme}-${pageNums[0]}-${pageNums[pageNums.length - 1]}`;
     const title = `Hafezi Qur'an (${state.preset.toUpperCase()} · ${state.frame} · ${pageRangeLabel})`;
     const stylesCss = buildStylesCss(vw, vh, pal, fontDeclarations, primaryFamily);
-    const navXhtml = buildNavXhtml(dataset.meta.bookmarks, pageNums);
-    const tocNcx = buildTocNcx(dataset.meta.bookmarks, pageNums.length, uid, title);
-    const contentOpf = buildContentOpf({ uid, title, orientation, manifestItems, spineItems });
+    const navXhtml = buildNavXhtml(filteredBookmarks, pageNums);
+    const tocNcx = buildTocNcx(filteredBookmarks, pageNums.length, uid, title);
+    const contentOpf = buildContentOpf({
+      uid,
+      title,
+      orientation,
+      manifestItems,
+      spineItems,
+      firstPageHref: `page-${pageNums[0]}.xhtml`,
+    });
 
     const zipEntries = [
       // OCF invariant: `mimetype` MUST be entry 0, uncompressed (method 0), empty extra field
