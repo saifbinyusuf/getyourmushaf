@@ -412,6 +412,7 @@
       box-shadow: 0 12px 34px rgba(0, 0, 0, 0.16), 0 1px 4px rgba(0, 0, 0, 0.12);
       border-radius: 2px;
       overflow: hidden;
+      contain: strict;
       flex-shrink: 0;
       user-select: text;
       transition: background-color 160ms ease, color 160ms ease;
@@ -439,6 +440,13 @@
       --paper-muted: #C4BEB3;
       --word-hl: rgba(74, 222, 128, 0.18);
       --word-hl-border: rgba(74, 222, 128, 0.65);
+    }
+
+    .sheet-scale-x {
+      position: absolute;
+      left: 0;
+      top: 0;
+      transform-origin: top left;
     }
 
     .frame-layer {
@@ -965,6 +973,9 @@
       "modern-islamic":  { ruleInset: 0.79, textInset: 0.96, tileDivisor: 15.0 },
     };
 
+    const REF_ASPECT_RATIO = 0.695;
+    const MIN_ASPECT_SCALE_X = 0.60;
+
     // All 19 waqf marks that overhang left in AlQuran IndoPak by QuranWBW (negative xMin even after +350 GPOS shift)
     const OVERHANG_WAQF_RE = /[\u0610\u0614\u0615\u0617\u065A\u06D6-\u06DB\u06E0\u06E3\u06E5\u06E6\u06E9-\u06EC]/;
     // Extra-wide marks (e.g., صلے U+06D6, ۥ U+06E5, ۩ U+06E9, ۪ U+06EA, ۫ U+06EB) overhanging -0.35em..-0.41em
@@ -1148,14 +1159,20 @@
       const clampNum = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
       const scaleT = clampNum((state.fontScale - 1.0) / 0.30, 0.0, 1.0);
 
+      // Reference-aspect virtual canvas: narrow portrait screens render as a horizontally narrowed standard layout.
+      const rawAspectScaleX = (state.w / state.h) / REF_ASPECT_RATIO;
+      const aspectScaleX = clampNum(rawAspectScaleX, MIN_ASPECT_SCALE_X, 1.0);
+      const virtualW = state.w / aspectScaleX;
+
       // Dead-centered by default! Symmetric slim sidePad holds margin text snugly beside the border.
       const isOdd = pg.page_number % 2 === 1;
-      const sidePadMm = state.showMargins ? clampNum(state.w * 0.036, 3.6, 5.2) : 0;
+      const sidePadMm = state.showMargins ? clampNum(virtualW * 0.036, 3.6, 5.2) : 0;
       const bindMm = state.mirrorBinding ? 4.0 : 0;
       const mLeftMm = state.marginMm + sidePadMm + (isOdd ? bindMm : 0);
       const mRightMm = state.marginMm + sidePadMm + (!isOdd ? bindMm : 0);
 
       const sheetW = state.w * pxPerMm;
+      const virtualSheetW = virtualW * pxPerMm;
       const sheetH = state.h * pxPerMm;
       const sheet = document.createElement("article");
       sheet.className = "mushaf-sheet";
@@ -1165,13 +1182,23 @@
       sheet.style.height = `${sheetH}px`;
       sheet.setAttribute("aria-label", `Mushaf page ${pg.page_number}`);
 
+      const scaleHost = document.createElement("div");
+      scaleHost.className = "sheet-scale-x";
+      scaleHost.style.width = `${virtualSheetW}px`;
+      scaleHost.style.height = `${sheetH}px`;
+      scaleHost.style.transform = "none";
+      sheet.appendChild(scaleHost);
+      sheet._aspectScaleX = aspectScaleX;
+      sheet._scaleHost = scaleHost;
+      sheet.dataset.aspectScaleX = aspectScaleX.toFixed(4);
+
       const isOpening = pg.layout_kind === "opening";
       const hdrReserve = state.showHeaders && !isOpening ? clampNum(sheetH * 0.034, 4.6 * pxPerMm, 6.4 * pxPerMm) : 0;
       const ftrReserve = state.showHeaders && !isOpening ? clampNum(sheetH * 0.028, 4.0 * pxPerMm, 5.6 * pxPerMm) : 0;
 
       const frameX = mLeftMm * pxPerMm;
       const frameY = state.marginMm * pxPerMm + hdrReserve;
-      const fw = sheetW - (mLeftMm + mRightMm) * pxPerMm;
+      const fw = virtualSheetW - (mLeftMm + mRightMm) * pxPerMm;
       const fh = sheetH - 2 * state.marginMm * pxPerMm - hdrReserve - ftrReserve;
 
       // 1. Border frame layer (synchronous from preloaded cache)
@@ -1188,7 +1215,7 @@
         div.style.top = `${frameY}px`;
         div.style.width = `${fw}px`;
         div.style.height = `${fh}px`;
-        sheet.appendChild(div);
+        scaleHost.appendChild(div);
         ruleInset = 0.6 * pxPerMm;
         textInsetX = 2.2 * pxPerMm;
         textInsetY = 1.8 * pxPerMm;
@@ -1248,7 +1275,7 @@
         addTile(cUri, "corner", fw - tileW, 0, tileW, tileW, 90);
         addTile(cUri, "corner", fw - tileW, fh - tileW, tileW, tileW, 180);
         addTile(cUri, "corner", 0, fh - tileW, tileW, tileW, 270);
-        sheet.appendChild(layer);
+        scaleHost.appendChild(layer);
         ruleInset = tileW * meta.ruleInset;
         textInsetX = tileW * meta.textInset;
         textInsetY = tileW * meta.textInset;
@@ -1275,7 +1302,7 @@
         hdr.style.fontFamily = hdrFontFamily;
         hdr.style.fontSize = `${hdrSz}px`;
         hdr.innerHTML = `<span lang="ar">${hdrDigits(pg.header.right)}</span><span lang="ar" style="font-size:1.1em">${hdrDigits(pg.header.center)}</span><span lang="ar">${hdrDigits(pg.header.left)}</span>`;
-        sheet.appendChild(hdr);
+        scaleHost.appendChild(hdr);
       }
       if (state.showHeaders && !isOpening && pg.footer) {
         const ftrSz = Math.min(Math.max(7.8, Math.min(14.5, fw * 0.052)), ftrReserve * 0.58);
@@ -1289,7 +1316,7 @@
         ftr.style.fontFamily = hdrFontFamily;
         ftr.style.fontSize = `${ftrSz}px`;
         ftr.textContent = hdrDigits(pg.footer);
-        sheet.appendChild(ftr);
+        scaleHost.appendChild(ftr);
       }
 
       // 3. Layout geometry matching prototype/typst/mushaf.typ identically
@@ -1337,7 +1364,7 @@
           sb.appendChild(d);
           return { el: d, factor: ml.factor };
         });
-        sheet.appendChild(sb);
+        scaleHost.appendChild(sb);
 
         const bm = document.createElement("div");
         bm.className = "basmalah-block";
@@ -1346,7 +1373,7 @@
         bm.style.width = `${activeW}px`;
         bm.style.height = `${basmalahH}px`;
         bm.setAttribute("lang", "ar");
-        sheet.appendChild(bm);
+        scaleHost.appendChild(bm);
 
         if (state.showRules) {
           const hr = document.createElement("div");
@@ -1354,7 +1381,7 @@
           hr.style.left = `${ruleBoxX}px`;
           hr.style.top = `${linesY0}px`;
           hr.style.width = `${ruleBoxW}px`;
-          sheet.appendChild(hr);
+          scaleHost.appendChild(hr);
         }
 
         sheet._openingMeta = {
@@ -1552,7 +1579,7 @@
           }
 
           block.appendChild(band);
-          sheet.appendChild(block);
+          scaleHost.appendChild(block);
 
           surahBanners.push({
             slotW: bnW * slots.center.w,
@@ -1576,7 +1603,7 @@
             hr.style.left = `${ruleBoxX}px`;
             hr.style.top = `${linesY0 + (li + span) * actualSlotH}px`;
             hr.style.width = `${ruleBoxW}px`;
-            sheet.appendChild(hr);
+            scaleHost.appendChild(hr);
           }
 
           li += span;
@@ -1592,7 +1619,7 @@
           bmEl.style.top = `${ly.toFixed(2)}px`;
           bmEl.style.width = `${activeW.toFixed(2)}px`;
           bmEl.style.height = `${actualSlotH.toFixed(2)}px`;
-          sheet.appendChild(bmEl);
+          scaleHost.appendChild(bmEl);
           standaloneBasmalahs.push({
             bmEl,
             bmW: activeW,
@@ -1607,7 +1634,7 @@
             hr.style.left = `${ruleBoxX}px`;
             hr.style.top = `${ly + actualSlotH}px`;
             hr.style.width = `${ruleBoxW}px`;
-            sheet.appendChild(hr);
+            scaleHost.appendChild(hr);
           }
           li += 1;
           continue;
@@ -1689,7 +1716,7 @@
           }
         }
         lineEl.appendChild(innerEl);
-        sheet.appendChild(lineEl);
+        scaleHost.appendChild(lineEl);
         lineInfos.push({
           el: lineEl,
           innerEl,
@@ -1703,7 +1730,7 @@
           hr.style.left = `${ruleBoxX}px`;
           hr.style.top = `${ly + actualSlotH}px`;
           hr.style.width = `${ruleBoxW}px`;
-          sheet.appendChild(hr);
+          scaleHost.appendChild(hr);
         }
 
         li += 1;
@@ -1712,13 +1739,18 @@
       sheet._surahBanners = surahBanners;
       sheet._standaloneBasmalahs = standaloneBasmalahs;
 
-      // 4. Outer side-margin annotations (snugly hugging the frame!)
+      // 4. Outer side-margin annotations (mounted outside scaleHost so rotated labels keep full height!)
       if (state.showMargins) {
-        const annSz = Math.max(7.5, Math.min(12, fw * 0.050));
-        const sidePadPx = sidePadMm * pxPerMm;
+        const physFrameX = frameX * aspectScaleX;
+        const physFw = fw * aspectScaleX;
+        const physSidePadPx = sidePadMm * pxPerMm * aspectScaleX;
+        const annSz = Math.min(
+          Math.max(6.5, Math.min(12, physFw * 0.050)),
+          Math.max(5.5, physSidePadPx * 0.95)
+        );
         const outerCenterX = pg.side === "right"
-          ? frameX + fw + sidePadPx / 2 + 0.3 * pxPerMm
-          : frameX - sidePadPx / 2 - 0.3 * pxPerMm;
+          ? physFrameX + physFw + physSidePadPx / 2 + 0.3 * pxPerMm * aspectScaleX
+          : physFrameX - physSidePadPx / 2 - 0.3 * pxPerMm * aspectScaleX;
 
         for (const ann of pg.margin_annotations || []) {
           const ay = linesY0 + (ann.line_anchor - 1) * actualSlotH;
@@ -1774,6 +1806,13 @@
     // Two-pass uniform page-fit typography (identical math to prototype/typst/mushaf.typ)
     function fitSheetsUniformly(sheets) {
       const refSz = 20;
+
+      // Ensure scaleHost is un-transformed before measuring widths via getBoundingClientRect().
+      for (const sheet of sheets) {
+        if (sheet._scaleHost) {
+          sheet._scaleHost.style.transform = "none";
+        }
+      }
 
       // Pass 1: Measure every line at refSz = 20px and compute per-sheet uniform pageSz
       for (const sheet of sheets) {
@@ -1970,6 +2009,13 @@
 
         for (const sbm of sheet._standaloneBasmalahs || []) {
           renderBasmalahInto(sbm.bmEl, sbm.bmW, sbm.bmH, sbm.bmText, sbm.bmAlt, sbm.family, pageSz * 0.96, 0.86);
+        }
+      }
+
+      // Apply horizontal reference-aspect scaling only after all virtual-width measurements complete.
+      for (const sheet of sheets) {
+        if (sheet._scaleHost && sheet._aspectScaleX < 0.9999) {
+          sheet._scaleHost.style.transform = `scaleX(${sheet._aspectScaleX.toFixed(6)})`;
         }
       }
     }
